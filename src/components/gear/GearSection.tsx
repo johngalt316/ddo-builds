@@ -61,7 +61,10 @@ export function GearSection() {
   // FindGearDialog state. When non-null, the dialog is open. `slotFilter` is
   // the canonical item-slot tag (e.g. "Helmet", "Weapon1") to pre-filter, or
   // undefined for the toolbar's "any" search.
-  const [findOpen, setFindOpen] = useState<{ slotFilter?: string } | null>(null);
+  // `targetSlot` is the build-side slot the user actually clicked (Ring2, OffHand,
+  // …). It must be carried through so the picker equips there — `slotFilter` alone
+  // collapses Ring1/Ring2 → "Ring" and Main/OffHand → weapon tags, losing which one.
+  const [findOpen, setFindOpen] = useState<{ slotFilter?: string; targetSlot?: GearSlot } | null>(null);
   const [filPicker, setFilPicker] = useState<{ target: 'weapon' | 'artifact'; slotIdx: number } | null>(null);
 
   const sets = build.gearSets;
@@ -148,7 +151,7 @@ export function GearSection() {
   function handleSlotEdit(slot: GearSlot) {
     if (!isViewingActive) return;
     setSelectedSlot(slot);
-    setFindOpen({ slotFilter: slotToItemTag(slot) });
+    setFindOpen({ slotFilter: slotToItemTag(slot), targetSlot: slot });
   }
   function handleSlotRemove(slot: GearSlot) {
     if (!isViewingActive) return;
@@ -186,7 +189,7 @@ export function GearSection() {
               <SlotGrid
                 items={[]}
                 onSlotSelect={() => { /* no-op: nothing to select yet */ }}
-                onSlotEdit={(s) => setFindOpen({ slotFilter: slotToItemTag(s) })}
+                onSlotEdit={(s) => setFindOpen({ slotFilter: slotToItemTag(s), targetSlot: s })}
                 selectedSlot={null}
               />
             </div>
@@ -316,6 +319,7 @@ export function GearSection() {
       <FindGearDialog
         open={findOpen !== null}
         initialSlot={findOpen?.slotFilter}
+        targetSlot={findOpen?.targetSlot}
         onClose={() => setFindOpen(null)}
       />
 
