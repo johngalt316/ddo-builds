@@ -49,7 +49,6 @@ Energy types available are: Acid, Cold, Electricity, Fire, or Sonic.</Descriptio
 Resistance bonus on saves (+2 at 6th level, +3 at 9th level).</Description>
     <Icon>Resistance</Icon>
     <School>Abjuration</School>
-    <Enlarge/>
     <Extend/>
     <Quicken/>
     <Effect>
@@ -100,8 +99,9 @@ This infusion is affected by Artificer Knowledge: Potions.</Description>
     <School>Conjuration</School>
     <Primer>Gildleaf</Primer>
     <Accelerate/>
-    <EmpowerHealing/>
     <Empower/>
+    <EmpowerHealing/>
+    <Intensify/>
     <Maximize/>
     <MaxCasterLevel>5</MaxCasterLevel>
     <SpellDamage>
@@ -181,9 +181,11 @@ On a failed save, the target must make a successful Will save or be dazed for
 a short period of time or until they take damage.</Description>
     <Icon>StaticShock</Icon>
     <School>Evocation</School>
+    <Embolden/>
     <Empower/>
     <Enlarge/>
     <Heighten/>
+    <Intensify/>
     <Maximize/>
     <Quicken/>
     <MaxCasterLevel>10</MaxCasterLevel>
@@ -239,6 +241,7 @@ An item can have only one temporary item enchantment at a time.</Description>
     <School>Transmutation</School>
     <Empower/>
     <Enlarge/>
+    <Intensify/>
     <Maximize/>
     <Quicken/>
     <MaxCasterLevel>5</MaxCasterLevel>
@@ -265,6 +268,7 @@ An item can have only one temporary item enchantment at a time.</Description>
     <School>Transmutation</School>
     <Empower/>
     <Enlarge/>
+    <Intensify/>
     <Maximize/>
     <Quicken/>
     <MaxCasterLevel>5</MaxCasterLevel>
@@ -291,9 +295,12 @@ area, a fiery explosion does 1d6+4 Fire damage per caster level.
 (Maximum caster level 20.) A successful Reflex save reduces the damage by half.</Description>
     <Icon>FireTrap</Icon>
     <School>Abjuration</School>
+    <Embolden/>
+    <Empower/>
     <Enlarge/>
-    <Extend/>
     <Heighten/>
+    <Intensify/>
+    <Maximize/>
     <Quicken/>
     <MaxCasterLevel>20</MaxCasterLevel>
     <SpellDamage>
@@ -361,8 +368,9 @@ enemy undead. Special material component: Potion of Cure Moderate Wounds.</Descr
     <Icon>CurativeAdmixtureCureModerateWounds</Icon>
     <School>Conjuration</School>
     <Accelerate/>
-    <EmpowerHealing/>
     <Empower/>
+    <EmpowerHealing/>
+    <Intensify/>
     <Maximize/>
     <MaxCasterLevel>10</MaxCasterLevel>
     <SpellDamage>
@@ -422,8 +430,10 @@ The item is temporarily bound to character while this effect is active.</Descrip
 (Fire, Force, or Electric) chosen randomly each time. Elementals are also Dazed.</Description>
     <Icon>ElementalProd</Icon>
     <School>Evocation</School>
+    <Embolden/>
     <Empower/>
     <Heighten/>
+    <Intensify/>
     <Maximize/>
     <Quicken/>
     <MaxCasterLevel>20</MaxCasterLevel>
@@ -494,8 +504,10 @@ the damage by half and negates the daze. Unlike most other projectile spells,
 the caster can arc the orb if no target is selected.</Description>
     <Icon>LightningSphere</Icon>
     <School>Abjuration</School>
+    <Embolden/>
     <Empower/>
     <Heighten/>
+    <Intensify/>
     <Maximize/>
     <Quicken/>
     <MaxCasterLevel>10</MaxCasterLevel>
@@ -624,6 +636,7 @@ An item can have only one temporary item enchantment at a time.</Description>
     <School>Transmutation</School>
     <Empower/>
     <Enlarge/>
+    <Intensify/>
     <Maximize/>
     <Quicken/>
     <MaxCasterLevel>15</MaxCasterLevel>
@@ -674,6 +687,7 @@ hit points plus 1 additional one per caster level up to caster level 10. </Descr
     <School>Transmutation</School>
     <Empower/>
     <Enlarge/>
+    <Intensify/>
     <Maximize/>
     <Quicken/>
     <MaxCasterLevel>10</MaxCasterLevel>
@@ -762,8 +776,9 @@ This infusion is affected by Artificer Knowledge: Potions.</Description>
     <Icon>CurativeAdmixtureCureSeriousWounds</Icon>
     <School>Conjuration</School>
     <Accelerate/>
-    <EmpowerHealing/>
     <Empower/>
+    <EmpowerHealing/>
+    <Intensify/>
     <Maximize/>
     <MaxCasterLevel>15</MaxCasterLevel>
     <SpellDamage>
@@ -831,8 +846,10 @@ damage per caster level (up to a max of 10d6+30 damage at caster level 10) to
 targets in its path. A successful Reflex save reduces the damage by half.</Description>
     <Icon>BlastRod</Icon>
     <School>Evocation</School>
+    <Embolden/>
     <Empower/>
     <Heighten/>
+    <Intensify/>
     <Maximize/>
     <Quicken/>
     <MaxCasterLevel>10</MaxCasterLevel>
@@ -862,8 +879,10 @@ target in its path. A successful Reflex save reduces the damage by half. Has a
 save allowed to halve the damage from the second bolt.</Description>
     <Icon>LightningBolt</Icon>
     <School>Evocation</School>
+    <Embolden/>
     <Empower/>
     <Heighten/>
+    <Intensify/>
     <Maximize/>
     <Quicken/>
     <MaxCasterLevel>10</MaxCasterLevel>
@@ -908,6 +927,7 @@ additional 1d4 for every caster level up to caster level 25.</Description>
     <School>Transmutation</School>
     <Empower/>
     <Enlarge/>
+    <Intensify/>
     <Maximize/>
     <Quicken/>
     <MaxCasterLevel>25</MaxCasterLevel>
@@ -936,6 +956,7 @@ additional 1d4 for every caster level up to caster level 25.</Description>
     <School>Transmutation</School>
     <Empower/>
     <Enlarge/>
+    <Intensify/>
     <Maximize/>
     <Quicken/>
     <MaxCasterLevel>15</MaxCasterLevel>
@@ -974,6 +995,7 @@ time this spell has been cast. The effect lasts for five minutes before expiring
     <School>Transmutation</School>
     <Empower/>
     <Enlarge/>
+    <Intensify/>
     <Maximize/>
     <Quicken/>
     <MaxCasterLevel>25</MaxCasterLevel>
@@ -1001,6 +1023,7 @@ time this spell has been cast. The effect lasts for five minutes before expiring
     <School>Transmutation</School>
     <Empower/>
     <Enlarge/>
+    <Intensify/>
     <Maximize/>
     <Quicken/>
     <MaxCasterLevel>15</MaxCasterLevel>
@@ -1163,6 +1186,7 @@ reduction. An item can have only one temporary item enchantment at a time.</Desc
     <School>Transmutation</School>
     <Empower/>
     <Enlarge/>
+    <Intensify/>
     <Maximize/>
     <Quicken/>
     <MaxCasterLevel>20</MaxCasterLevel>
@@ -1191,6 +1215,7 @@ constructs.</Description>
     <School>Transmutation</School>
     <Empower/>
     <Enlarge/>
+    <Intensify/>
     <Maximize/>
     <Quicken/>
     <MaxCasterLevel>20</MaxCasterLevel>
@@ -1219,6 +1244,7 @@ constructs.</Description>
     <School>Transmutation</School>
     <Empower/>
     <Enlarge/>
+    <Intensify/>
     <Maximize/>
     <Quicken/>
     <MaxCasterLevel>20</MaxCasterLevel>
@@ -1246,6 +1272,7 @@ constructs.</Description>
     <School>Transmutation</School>
     <Empower/>
     <Enlarge/>
+    <Intensify/>
     <Maximize/>
     <Quicken/>
     <MaxCasterLevel>30</MaxCasterLevel>
@@ -1281,8 +1308,10 @@ chosen randomly each time. The enemy is also subject to 2 of 3 CC effects
 (from the original Prismatic Strike) chosen randomly each time.</Description>
     <Icon>PrismaticStrike</Icon>
     <School>Evocation</School>
+    <Embolden/>
     <Empower/>
     <Heighten/>
+    <Intensify/>
     <Maximize/>
     <Quicken/>
     <MaxCasterLevel>20</MaxCasterLevel>
@@ -1415,6 +1444,7 @@ to each of them for 1 minute per caster level.</Description>
     <School>Transmutation</School>
     <Empower/>
     <Enlarge/>
+    <Intensify/>
     <Maximize/>
     <Quicken/>
     <MaxCasterLevel>35</MaxCasterLevel>
@@ -1497,6 +1527,7 @@ damage reduction. An item can have only one temporary item enchantment at a time
     <School>Transmutation</School>
     <Empower/>
     <Enlarge/>
+    <Intensify/>
     <Maximize/>
     <Quicken/>
     <MaxCasterLevel>35</MaxCasterLevel>
@@ -1542,6 +1573,7 @@ spell DCs, -2 to your rolls to bypass enemy Spell Resistance, and doubling the
 cooldown of your spells.</Description>
     <Icon>TensersTransformation</Icon>
     <School>Transmutation</School>
+    <Embolden/>
     <Extend/>
     <Heighten/>
     <Quicken/>
@@ -1629,8 +1661,10 @@ per caster level (Maximum caster level 10) for each energy type has been absorbe
 save reduces this damage by half.</Description>
     <Icon>BladeBarrier</Icon>
     <School>Evocation</School>
+    <Embolden/>
     <Empower/>
     <Heighten/>
+    <Intensify/>
     <Maximize/>
     <Quicken/>
     <MaxCasterLevel>15</MaxCasterLevel>
@@ -1659,8 +1693,10 @@ Reflex save reduces the Fire damage by half and negates the knockdown effect)
 and 1d6+3 force damage per caster level (no save) to targets in the area.</Description>
     <Icon>TacticalDetonation</Icon>
     <School>Evocation</School>
+    <Embolden/>
     <Empower/>
     <Heighten/>
+    <Intensify/>
     <Maximize/>
     <Quicken/>
     <MaxCasterLevel>20</MaxCasterLevel>
@@ -1719,6 +1755,7 @@ to Repair effects. Reconstruction will remove this penalty.
 A successful Will save halves this damage and prevents the debuff portion.</Description>
     <Icon>Deconstruct</Icon>
     <School>Transmutation</School>
+    <Embolden/>
     <Enlarge/>
     <Quicken/>
     <MaxCasterLevel>15</MaxCasterLevel>
@@ -1740,6 +1777,7 @@ A successful Will save halves this damage and prevents the debuff portion.</Desc
     <School>Transmutation</School>
     <Empower/>
     <Enlarge/>
+    <Intensify/>
     <Maximize/>
     <Quicken/>
     <MaxCasterLevel>40</MaxCasterLevel>
@@ -1787,6 +1825,7 @@ while simultaneously granting the Construct an increase in attack speed for a sh
     <School>Transmutation</School>
     <Empower/>
     <Enlarge/>
+    <Intensify/>
     <Maximize/>
     <Quicken/>
     <MaxCasterLevel>40</MaxCasterLevel>
@@ -1831,9 +1870,10 @@ hit points, or deals the same amount of damage to an Undead creature.
 A successful Will save takes half damage (undead only).</Description>
     <Icon>CureLightWounds</Icon>
     <School>Conjuration</School>
-    <EmpowerHealing/>
     <Empower/>
+    <EmpowerHealing/>
     <Enlarge/>
+    <Intensify/>
     <Maximize/>
     <Quicken/>
     <MaxCasterLevel>5</MaxCasterLevel>
@@ -1890,6 +1930,7 @@ negates this effect. Humanoids include kobolds, goblinoids, player races except
 for warforged, and more creatures.</Description>
     <Icon>CharmPerson</Icon>
     <School>Enchantment</School>
+    <Embolden/>
     <Enlarge/>
     <Heighten/>
     <Quicken/>
@@ -1923,6 +1964,7 @@ confers a -3 Will Save on all targets for 15 seconds, even if the targets make
 their save.</Description>
     <Icon>Hypnotism</Icon>
     <School>Enchantment</School>
+    <Embolden/>
     <Enlarge/>
     <Heighten/>
     <Quicken/>
@@ -1939,6 +1981,7 @@ their save.</Description>
 Will save negates this effect.</Description>
     <Icon>OttosResistibleDance</Icon>
     <School>Enchantment</School>
+    <Embolden/>
     <Enlarge/>
     <Heighten/>
     <Quicken/>
@@ -1955,6 +1998,7 @@ Will save negates this effect.</Description>
 Constructs, or Oozes. A successful Will save negates this effect.</Description>
     <Icon>Sleep</Icon>
     <School>Enchantment</School>
+    <Embolden/>
     <Enlarge/>
     <Heighten/>
     <Quicken/>
@@ -2004,6 +2048,7 @@ Creatures with 6 or more Hit Dice are immune to this spell. This spell counters
 and dispels Remove Fear.</Description>
     <Icon>CauseFear</Icon>
     <School>Necromancy</School>
+    <Embolden/>
     <Enlarge/>
     <Heighten/>
     <Quicken/>
@@ -2069,9 +2114,10 @@ or deals the same amount of damage to an undead creature.
 (A Will save reduces this damage by half.)</Description>
     <Icon>CureModerateWounds</Icon>
     <School>Conjuration</School>
-    <EmpowerHealing/>
     <Empower/>
+    <EmpowerHealing/>
     <Enlarge/>
+    <Intensify/>
     <Maximize/>
     <Quicken/>
     <MaxCasterLevel>10</MaxCasterLevel>
@@ -2104,6 +2150,7 @@ outlining Invisible creatures. (-40 to Hide checks, and visually affects party
 members.) A successful Will save negates Blinded.</Description>
     <Icon>Glitterdust</Icon>
     <School>Conjuration</School>
+    <Embolden/>
     <Enlarge/>
     <Heighten/>
     <Quicken/>
@@ -2131,6 +2178,7 @@ Die are not affected. A successful Will save negates this effect. It weakens the
 Will save for a brief period of time even in a successful save.</Description>
     <Icon>DazeMonster</Icon>
     <School>Enchantment</School>
+    <Embolden/>
     <Enlarge/>
     <Heighten/>
     <Quicken/>
@@ -2170,6 +2218,7 @@ Warforged, and more creatures. Attacks against a held opponent are treated as
 if the opponent is helpless.</Description>
     <Icon>HoldPerson</Icon>
     <School>Enchantment</School>
+    <Embolden/>
     <Enlarge/>
     <Heighten/>
     <Quicken/>
@@ -2236,9 +2285,11 @@ for 30+2 seconds per caster level. A successful Will save negates this effect.</
 save to avoid being stunned for 6 seconds. Max caster level 15</Description>
     <Icon>Soundburst</Icon>
     <School>Evocation</School>
+    <Embolden/>
     <Empower/>
     <Enlarge/>
     <Heighten/>
+    <Intensify/>
     <Maximize/>
     <Quicken/>
     <MaxCasterLevel>15</MaxCasterLevel>
@@ -2286,8 +2337,8 @@ Will save by 3 for a brief period of time even in a successful save.
 The spell's duration is 30 seconds.</Description>
     <Icon>HypnoticPattern</Icon>
     <School>Illusion</School>
+    <Embolden/>
     <Enlarge/>
-    <Extend/>
     <Heighten/>
     <Quicken/>
     <SpellDC>
@@ -2312,6 +2363,7 @@ target, or using an object (door, lever, etc.) removes this condition.</Descript
     <Description>Renders an enemy blinded. A successful Fortitude save negates this effect.</Description>
     <Icon>Blindness</Icon>
     <School>Necromancy</School>
+    <Embolden/>
     <Enlarge/>
     <Heighten/>
     <Quicken/>
@@ -2329,8 +2381,8 @@ Hit Die are immune to this effect. Affected enemies become frightened.
 A successful Will save causes the target to become Shaken instead.</Description>
     <Icon>Scare</Icon>
     <School>Necromancy</School>
+    <Embolden/>
     <Enlarge/>
-    <Extend/>
     <Heighten/>
     <Quicken/>
     <SpellDC>
@@ -2375,9 +2427,10 @@ level 15.) hit points, or deals the same amount of damage to an undead creature.
 (A Will save reduces this damage by half.)</Description>
     <Icon>CureSeriousWounds</Icon>
     <School>Conjuration</School>
-    <EmpowerHealing/>
     <Empower/>
+    <EmpowerHealing/>
     <Enlarge/>
+    <Intensify/>
     <Maximize/>
     <Quicken/>
     <MaxCasterLevel>15</MaxCasterLevel>
@@ -2418,7 +2471,7 @@ one to its home plane.</Description>
     <Description>Reveals Invisible creatures, or objects.</Description>
     <Icon>SeeInvisibility</Icon>
     <School>Divination</School>
-    <Enlarge/>
+    <Extend/>
     <Quicken/>
   </Spell>
   <Spell>
@@ -2447,6 +2500,7 @@ This spell also applies a Weaken Will effect on all targets (-5 to will save
 for 15 seconds) whether they succeed or fail their saving throw.</Description>
     <Icon>CrushingDespair</Icon>
     <School>Enchantment</School>
+    <Embolden/>
     <Enlarge/>
     <Heighten/>
     <Quicken/>
@@ -2466,8 +2520,8 @@ Ineffective on Undead, Constructs, Elves and other creatures immune to sleep.
 A successful Will save negates this effect.</Description>
     <Icon>DeepSlumber</Icon>
     <School>Enchantment</School>
+    <Embolden/>
     <Enlarge/>
-    <Extend/>
     <Heighten/>
     <Quicken/>
     <SpellDC>
@@ -2503,7 +2557,6 @@ rolls.</Description>
 attacking.</Description>
     <Icon>Displacement</Icon>
     <School>Illusion</School>
-    <Enlarge/>
     <Extend/>
     <Quicken/>
     <Effect>
@@ -2521,6 +2574,7 @@ area to become panicked. A successful Will save causes enemies to become shaken.
 Creatures that fail their save are also slowed 35% by necrotic energy.</Description>
     <Icon>Fear</Icon>
     <School>Necromancy</School>
+    <Embolden/>
     <Heighten/>
     <Quicken/>
     <SpellDC>
@@ -2583,8 +2637,8 @@ to AC and Reflex saves.</Description>
 Armor Class, and Reflex saves. A successful Will save negates this effect.</Description>
     <Icon>Slow</Icon>
     <School>Transmutation</School>
+    <Embolden/>
     <Enlarge/>
-    <Extend/>
     <Heighten/>
     <Quicken/>
     <SpellDC>
@@ -2637,9 +2691,10 @@ such as Entangled, Paralyzed, or Solid Fog.</Description>
 (A Will save reduces this damage by half.)</Description>
     <Icon>CureCriticalWounds</Icon>
     <School>Conjuration</School>
-    <EmpowerHealing/>
     <Empower/>
+    <EmpowerHealing/>
     <Enlarge/>
+    <Intensify/>
     <Maximize/>
     <Quicken/>
     <MaxCasterLevel>20</MaxCasterLevel>
@@ -2703,8 +2758,8 @@ like Charm Person, with additional Will saves every 15 to 30 seconds, but the
 creature will follow you throughout the dungeon.</Description>
     <Icon>DominatePerson</Icon>
     <School>Enchantment</School>
+    <Embolden/>
     <Enlarge/>
-    <Extend/>
     <Heighten/>
     <Quicken/>
     <SpellDC>
@@ -2722,8 +2777,8 @@ a maximum of 6 seconds per caster level. The enemy may attempt to make a new
 Will save every 3 seconds.</Description>
     <Icon>HoldMonster</Icon>
     <School>Enchantment</School>
+    <Embolden/>
     <Enlarge/>
-    <Extend/>
     <Heighten/>
     <Quicken/>
     <SpellDC>
@@ -2739,6 +2794,7 @@ Will save every 3 seconds.</Description>
 save negates this effect.</Description>
     <Icon>OttosSphereOfDancing</Icon>
     <School>Enchantment</School>
+    <Embolden/>
     <Enlarge/>
     <Heighten/>
     <Quicken/>
@@ -2755,9 +2811,10 @@ save negates this effect.</Description>
 to all targets in its path. A successful Fortitude save halves the damage.</Description>
     <Icon>Shout</Icon>
     <School>Evocation</School>
+    <Embolden/>
     <Empower/>
-    <Enlarge/>
     <Heighten/>
+    <Intensify/>
     <Maximize/>
     <Quicken/>
     <MaxCasterLevel>15</MaxCasterLevel>
@@ -2809,9 +2866,10 @@ light wounds of allies or damage undead for 1d6+2 plus 1 per caster level
 an undead creature. (A Will save reduces this damage by half.)</Description>
     <Icon>CureLightWoundsMass</Icon>
     <School>Conjuration</School>
-    <EmpowerHealing/>
     <Empower/>
+    <EmpowerHealing/>
     <Enlarge/>
+    <Intensify/>
     <Maximize/>
     <Quicken/>
     <MaxCasterLevel>25</MaxCasterLevel>
@@ -2899,8 +2957,8 @@ it, giving a -10 competence penalty to Will saves. A successful Will save
 negates this effect.</Description>
     <Icon>MindFog</Icon>
     <School>Enchantment</School>
+    <Embolden/>
     <Enlarge/>
-    <Extend/>
     <Heighten/>
     <Quicken/>
     <SpellDC>
@@ -2933,9 +2991,10 @@ an undead creature.
 (A Will save reduces this damage by half.)</Description>
     <Icon>CureModerateWoundsMass</Icon>
     <School>Conjuration</School>
-    <EmpowerHealing/>
     <Empower/>
+    <EmpowerHealing/>
     <Enlarge/>
+    <Intensify/>
     <Maximize/>
     <Quicken/>
     <MaxCasterLevel>30</MaxCasterLevel>
@@ -2996,10 +3055,7 @@ Charmed monsters get additional saves every 3d6+12 seconds. A successful Will
 save negates this effect.</Description>
     <Icon>CharmMonsterMass</Icon>
     <School>Enchantment</School>
-    <Embolden/>
     <Enlarge/>
-    <Extend/>
-    <Heighten/>
     <Quicken/>
     <SpellDC>
       <DCType>Negates</DCType>
@@ -3033,6 +3089,7 @@ Fortitude save halves the damage and negates stun.</Description>
     <Embolden/>
     <Empower/>
     <Heighten/>
+    <Intensify/>
     <Maximize/>
     <Quicken/>
     <MaxCasterLevel>20</MaxCasterLevel>
@@ -3117,7 +3174,6 @@ the fog concealment. (Attackers have 20% miss chance.) Obscuring Mist can be
 burned away with Fire spells that hit the area of the mist.</Description>
     <Icon>ObscuringMist</Icon>
     <School>Conjuration</School>
-    <Enlarge/>
     <Quicken/>
   </Spell>
   <Spell>
@@ -3127,6 +3183,7 @@ saves against fear on all affected targets. A successful Will save negates
 this effect. Bane counters and dispels Bless.</Description>
     <Icon>Bane</Icon>
     <School>Enchantment</School>
+    <Embolden/>
     <Enlarge/>
     <Heighten/>
     <Quicken/>
@@ -3144,7 +3201,6 @@ rolls and saving throws against fear, with an additional +1 per 5 caster levels,
 max 5 at caster level 20. Bless counters and dispels Bane.</Description>
     <Icon>Bless</Icon>
     <School>Enchantment</School>
-    <Enlarge/>
     <Extend/>
     <Quicken/>
     <MaxCasterLevel>20</MaxCasterLevel>
@@ -3171,6 +3227,7 @@ max 5 at caster level 20. Bless counters and dispels Bane.</Description>
 A successful Will save negates.</Description>
     <Icon>Command</Icon>
     <School>Enchantment</School>
+    <Embolden/>
     <Enlarge/>
     <Heighten/>
     <Quicken/>
@@ -3207,7 +3264,7 @@ damage per caster level, max caster level 15.</Description>
     <Icon>NimbusOfLight</Icon>
     <School>Evocation</School>
     <Empower/>
-    <Enlarge/>
+    <Intensify/>
     <Maximize/>
     <Quicken/>
     <MaxCasterLevel>15</MaxCasterLevel>
@@ -3229,6 +3286,7 @@ causes it to become shaken, penalizing all saves, attack rolls, and skill
 rolls by -2. A successful Will save negates this effect. This is a fear effect.</Description>
     <Icon>Doom</Icon>
     <School>Necromancy</School>
+    <Embolden/>
     <Enlarge/>
     <Heighten/>
     <Quicken/>
@@ -3246,9 +3304,11 @@ target for 1d6+2 per caster level (Maximum caster level 5.), or to heal Undead.
 A successful Will save reduces the damage by half.</Description>
     <Icon>InflictLightWounds</Icon>
     <School>Necromancy</School>
+    <Embolden/>
     <Empower/>
     <Enlarge/>
     <Heighten/>
+    <Intensify/>
     <Maximize/>
     <Quicken/>
     <MaxCasterLevel>5</MaxCasterLevel>
@@ -3278,11 +3338,12 @@ Undead for 1d3+1 Hit Points plus 1 per caster level. (Maximum caster level 5.)
 This spell has faster casting speed than normal and minimal cooldown.</Description>
     <Icon>CloseWounds</Icon>
     <School>Conjuration</School>
-    <EmpowerHealing/>
     <Empower/>
-    <Extend/>
-    <Heighten/>
+    <EmpowerHealing/>
+    <Enlarge/>
+    <Intensify/>
     <Maximize/>
+    <Quicken/>
     <MaxCasterLevel>5</MaxCasterLevel>
     <SpellDamage>
       <SpellDice>
@@ -3315,9 +3376,11 @@ level (Maximum damage 5d6+20.), or 1d6+4 points of good damage per caster level
 reduces this damage by half.</Description>
     <Icon>DeificVengeance</Icon>
     <School>Conjuration</School>
+    <Embolden/>
     <Empower/>
     <Enlarge/>
     <Heighten/>
+    <Intensify/>
     <Maximize/>
     <Quicken/>
     <MaxCasterLevel>5</MaxCasterLevel>
@@ -3408,9 +3471,11 @@ the target for 1d6+6 damage per caster level (Maximum caster level 10.), or
 to heal Undead. A successful Will save reduces the damage by half.</Description>
     <Icon>InflictModerateWounds</Icon>
     <School>Necromancy</School>
+    <Embolden/>
     <Empower/>
     <Enlarge/>
     <Heighten/>
+    <Intensify/>
     <Maximize/>
     <Quicken/>
     <MaxCasterLevel>10</MaxCasterLevel>
@@ -3450,9 +3515,11 @@ levels (Maximum damage 5d4+20.) to the intruder and all nearby targets.
 A successful Reflex save reduces the damage by half.</Description>
     <Icon>GlyphOfWarding</Icon>
     <School>Abjuration</School>
+    <Embolden/>
     <Empower/>
     <Enlarge/>
     <Heighten/>
+    <Intensify/>
     <Maximize/>
     <Quicken/>
     <MaxCasterLevel>5</MaxCasterLevel>
@@ -3531,7 +3598,6 @@ Skill checks, and a -1 penalty to enemies for the same rolls. This bonuses
 increase every 5 caster levels - max total of 5 at caster level 20.</Description>
     <Icon>Prayer</Icon>
     <School>Enchantment</School>
-    <Enlarge/>
     <Extend/>
     <Quicken/>
     <Effect>
@@ -3553,6 +3619,7 @@ Light damage per caster level. (Maximum damage 10d6+60)</Description>
     <School>Evocation</School>
     <Empower/>
     <Enlarge/>
+    <Intensify/>
     <Maximize/>
     <Quicken/>
     <MaxCasterLevel>10</MaxCasterLevel>
@@ -3574,6 +3641,7 @@ Light damage per caster level. (Maximum damage 10d6+60)</Description>
 A successful Will save negates this effect.</Description>
     <Icon>BestowCurse</Icon>
     <School>Necromancy</School>
+    <Embolden/>
     <Enlarge/>
     <Heighten/>
     <Quicken/>
@@ -3592,7 +3660,9 @@ negates the damage. Affected creatures can only recover if they make two
 consecutive Fortitude saves.</Description>
     <Icon>Contagion</Icon>
     <School>Necromancy</School>
+    <Embolden/>
     <Enlarge/>
+    <Heighten/>
     <Quicken/>
     <SpellDC>
       <DCType>Negates</DCType>
@@ -3608,8 +3678,11 @@ the target for 1d6+6 damage per caster level (Maximum caster level 15.), or
 to heal Undead. A successful Will save reduces the damage by half.</Description>
     <Icon>InflictSeriousWounds</Icon>
     <School>Necromancy</School>
+    <Embolden/>
     <Empower/>
+    <Enlarge/>
     <Heighten/>
+    <Intensify/>
     <Maximize/>
     <Quicken/>
     <MaxCasterLevel>15</MaxCasterLevel>
@@ -3655,7 +3728,6 @@ A successful Will save negates this effect.
     <Icon>Dismissal</Icon>
     <School>Abjuration</School>
     <Enlarge/>
-    <Heighten/>
     <Quicken/>
     <SpellDC>
       <DCType>Negates</DCType>
@@ -3675,6 +3747,7 @@ Against Undead this spell will damage 1d6+2 Hit Points plus 1 per caster level.
 Undead who make a successful Will save reduce the damage by half.</Description>
     <Icon>Panacea</Icon>
     <School>Conjuration</School>
+    <Embolden/>
     <EmpowerHealing/>
     <Enlarge/>
     <Heighten/>
@@ -3745,6 +3818,7 @@ Lawful casters.</Description>
     <Empower/>
     <Enlarge/>
     <Heighten/>
+    <Intensify/>
     <Maximize/>
     <Quicken/>
     <MaxCasterLevel>10</MaxCasterLevel>
@@ -3803,6 +3877,7 @@ Evil caster.</Description>
     <Empower/>
     <Enlarge/>
     <Heighten/>
+    <Intensify/>
     <Maximize/>
     <Quicken/>
     <MaxCasterLevel>10</MaxCasterLevel>
@@ -3839,6 +3914,7 @@ or Neutral casters, it has no effect when cast by a Chaotic caster.</Description
     <Empower/>
     <Enlarge/>
     <Heighten/>
+    <Intensify/>
     <Maximize/>
     <Quicken/>
     <MaxCasterLevel>10</MaxCasterLevel>
@@ -3873,6 +3949,7 @@ being triggered, or in 5 minutes otherwise.</Description>
     <Enlarge/>
     <Extend/>
     <Heighten/>
+    <Intensify/>
     <Maximize/>
     <Quicken/>
     <SpellDamage>
@@ -3909,6 +3986,7 @@ effect when cast by a Good caster.</Description>
     <Empower/>
     <Enlarge/>
     <Heighten/>
+    <Intensify/>
     <Maximize/>
     <Quicken/>
     <MaxCasterLevel>10</MaxCasterLevel>
@@ -3937,9 +4015,11 @@ the target for 1d6+10 damage per caster level (Maximum caster level 20.), or
 to heal Undead. A successful Will save reduces the damage by half.</Description>
     <Icon>InflictCriticalWounds</Icon>
     <School>Necromancy</School>
+    <Embolden/>
     <Empower/>
     <Enlarge/>
     <Heighten/>
+    <Intensify/>
     <Maximize/>
     <Quicken/>
     <MaxCasterLevel>20</MaxCasterLevel>
@@ -3969,9 +4049,11 @@ temporary Constitution damage 1 minute later. Each instance of damage can be
 negated by a Fortitude save.</Description>
     <Icon>Poison</Icon>
     <School>Necromancy</School>
+    <Embolden/>
     <Empower/>
     <Enlarge/>
     <Heighten/>
+    <Intensify/>
     <Maximize/>
     <Quicken/>
     <SpellDC>
@@ -4054,8 +4136,8 @@ or objects normally.</Description>
 to fall to the ground and lie Prone. A successful Will save negates.</Description>
     <Icon>GreaterCommand</Icon>
     <School>Enchantment</School>
+    <Embolden/>
     <Enlarge/>
-    <Extend/>
     <Heighten/>
     <Quicken/>
     <SpellDC>
@@ -4105,6 +4187,7 @@ based attacks. A successful Reflex save reduces the damage by half.</Description
     <Empower/>
     <Enlarge/>
     <Heighten/>
+    <Intensify/>
     <Maximize/>
     <Quicken/>
     <MaxCasterLevel>15</MaxCasterLevel>
@@ -4141,9 +4224,11 @@ energy damage per caster level (Maximum caster level 25.), or healing Undead.
 A successful Will save reduces the damage by half.</Description>
     <Icon>InflictLightWoundsMass</Icon>
     <School>Necromancy</School>
+    <Embolden/>
     <Empower/>
     <Enlarge/>
     <Heighten/>
+    <Intensify/>
     <Maximize/>
     <Quicken/>
     <MaxCasterLevel>25</MaxCasterLevel>
@@ -4171,6 +4256,7 @@ A successful Will save reduces the damage by half.</Description>
 successful Fortitude save.</Description>
     <Icon>SlayLiving</Icon>
     <School>Necromancy</School>
+    <Embolden/>
     <Enlarge/>
     <Heighten/>
     <Quicken/>
@@ -4203,8 +4289,8 @@ to negate the effect. The symbol dissolves 20 seconds after being triggered,
 or in 5 minutes otherwise.</Description>
     <Icon>SymbolOfPain</Icon>
     <School>Necromancy</School>
+    <Embolden/>
     <Enlarge/>
-    <Extend/>
     <Heighten/>
     <Quicken/>
     <SpellDC>
@@ -4223,7 +4309,6 @@ A successful Will save negates this effect.
     <Icon>Banishment</Icon>
     <School>Abjuration</School>
     <Enlarge/>
-    <Heighten/>
     <Quicken/>
     <SpellDC>
       <DCType>Negates</DCType>
@@ -4239,9 +4324,11 @@ levels (Maximum damage 10d4+40) to the intruder and all nearby targets.
 A successful Reflex save reduces the damage by half.</Description>
     <Icon>GreaterGlyphOfWarding</Icon>
     <School>Abjuration</School>
+    <Embolden/>
     <Empower/>
     <Enlarge/>
     <Heighten/>
+    <Intensify/>
     <Maximize/>
     <Quicken/>
     <MaxCasterLevel>10</MaxCasterLevel>
@@ -4317,7 +4404,6 @@ successful Will save reduce the damage by half.</Description>
     <School>Conjuration</School>
     <EmpowerHealing/>
     <Enlarge/>
-    <Heighten/>
     <Quicken/>
     <MaxCasterLevel>15</MaxCasterLevel>
     <SpellDamage>
@@ -4354,6 +4440,7 @@ Will save to negate the effect. The symbol dissipates 20 seconds after being
 triggered, or in 5 minutes otherwise.</Description>
     <Icon>SymbolOfPersuasion</Icon>
     <School>Enchantment</School>
+    <Embolden/>
     <Enlarge/>
     <Extend/>
     <Heighten/>
@@ -4381,6 +4468,8 @@ Harm cannot reduce the target's Hit points to less than 1. Against Undead
 targets this spell heals like Heal.</Description>
     <Icon>Harm</Icon>
     <School>Necromancy</School>
+    <Embolden/>
+    <EmpowerHealing/>
     <Enlarge/>
     <Heighten/>
     <Quicken/>
@@ -4408,9 +4497,11 @@ energy damage per every caster level (Maximum caster level 30.), or healing
 Undead. A successful Will save reduces the damage by half.</Description>
     <Icon>InflictModerateWoundsMass</Icon>
     <School>Necromancy</School>
+    <Embolden/>
     <Empower/>
     <Enlarge/>
     <Heighten/>
+    <Intensify/>
     <Maximize/>
     <Quicken/>
     <MaxCasterLevel>30</MaxCasterLevel>
@@ -4439,6 +4530,7 @@ is affected for every 4 caster levels. (Maximum Undead 4)
 A successful Will save negates this effect.</Description>
     <Icon>UndeathToDeath</Icon>
     <School>Necromancy</School>
+    <Embolden/>
     <Enlarge/>
     <Heighten/>
     <Quicken/>
@@ -4478,6 +4570,7 @@ level 35.) hit points, or deals the same amount of damage to an undead creature.
     <EmpowerHealing/>
     <Empower/>
     <Enlarge/>
+    <Intensify/>
     <Maximize/>
     <Quicken/>
     <MaxCasterLevel>35</MaxCasterLevel>
@@ -4550,6 +4643,7 @@ the symbol expires. A successful Will save negates this condition. The symbol
 dissolves 20 seconds after being triggered, or in 5 minutes otherwise.</Description>
     <Icon>SymbolOfStunning</Icon>
     <School>Enchantment</School>
+    <Embolden/>
     <Enlarge/>
     <Heighten/>
     <Quicken/>
@@ -4595,9 +4689,11 @@ energy damage per caster level (Maximum caster level 35.), or healing Undead.
 A successful Will save reduces the damage by half.</Description>
     <Icon>InflictSeriousWoundsMass</Icon>
     <School>Necromancy</School>
+    <Embolden/>
     <Empower/>
     <Enlarge/>
     <Heighten/>
+    <Intensify/>
     <Maximize/>
     <Quicken/>
     <MaxCasterLevel>35</MaxCasterLevel>
@@ -4627,6 +4723,7 @@ penalty to Strength. Each enemy can make a Fortitude save to negate the effect.
 The symbol dissolves 20 seconds after being triggered, or in 5 minutes otherwise.</Description>
     <Icon>SymbolOfWeakness</Icon>
     <School>Necromancy</School>
+    <Embolden/>
     <Enlarge/>
     <Heighten/>
     <Quicken/>
@@ -4645,7 +4742,7 @@ compulsions for 1 minute per caster level. Nearby enemies must make a Fortitude
 save or be blinded.</Description>
     <Icon>HolyAura</Icon>
     <School>Abjuration</School>
-    <Enlarge/>
+    <Embolden/>
     <Extend/>
     <Heighten/>
     <Quicken/>
@@ -4686,6 +4783,7 @@ an undead creature. (A Will save reduces this damage by half).</Description>
     <EmpowerHealing/>
     <Empower/>
     <Enlarge/>
+    <Intensify/>
     <Maximize/>
     <Quicken/>
     <MaxCasterLevel>40</MaxCasterLevel>
@@ -4769,9 +4867,11 @@ energy damage per caster level (Maximum caster level 40.), or healing Undead.
 A successful Will save reduces the damage by half.</Description>
     <Icon>InflictCriticalWoundsMass</Icon>
     <School>Necromancy</School>
+    <Embolden/>
     <Empower/>
     <Enlarge/>
     <Heighten/>
+    <Intensify/>
     <Maximize/>
     <Quicken/>
     <MaxCasterLevel>40</MaxCasterLevel>
@@ -4822,7 +4922,6 @@ successful Will save reduce the damage by half.</Description>
     <School>Conjuration</School>
     <EmpowerHealing/>
     <Enlarge/>
-    <Heighten/>
     <Quicken/>
     <MaxCasterLevel>25</MaxCasterLevel>
     <SpellDamage>
@@ -4936,6 +5035,7 @@ A successful Will save negates this effect. Mindless targets cannot save, but
 the duration is halved.</Description>
     <Icon>CharmAnimal</Icon>
     <School>Enchantment</School>
+    <Embolden/>
     <Enlarge/>
     <Heighten/>
     <Quicken/>

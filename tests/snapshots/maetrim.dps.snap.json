@@ -339,16 +339,16 @@
     }
   ],
   "melee": {
-    "avgPerHit": 1201.38,
-    "avgBaseDamage": 176.73,
-    "avgScaledDamage": 728.11,
+    "avgPerHit": 1187.78,
+    "avgBaseDamage": 174.73,
+    "avgScaledDamage": 719.87,
     "critThreatFaces": 4,
     "critChance": 0.2,
     "critMultOnAll": 3,
     "critMultOn1920": 6,
     "totalW": 13.35,
     "damageStat": "WIS",
-    "damageStatMod": 44,
+    "damageStatMod": 43,
     "meleePower": 312,
     "doublestrike": 101,
     "mhAttacksPerMin": 126.5,
@@ -356,8 +356,8 @@
     "effectiveMHPerMin": 254.26,
     "effectiveOHPerMin": 254.26,
     "totalEffectivePerMin": 508.53,
-    "mhDPS": 5091.13,
-    "ohDPS": 5091.13,
-    "totalAutoDPS": 10182.27
+    "mhDPS": 5033.52,
+    "ohDPS": 5033.52,
+    "totalAutoDPS": 10067.03
   }
 }

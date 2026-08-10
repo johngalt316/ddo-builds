@@ -13,13 +13,13 @@
       "Slider": 3
     },
     "requirementsFailedCount": 99,
-    "totalSourcedEffects": 1093,
-    "totalAppliedBonuses": 1290
+    "totalSourcedEffects": 1091,
+    "totalAppliedBonuses": 1288
   },
   "abilityScores": {
     "STR": {
-      "total": 30,
-      "appliedCount": 9,
+      "total": 28,
+      "appliedCount": 8,
       "dominatedCount": 0,
       "sources": [
         {
@@ -36,12 +36,6 @@
         },
         {
           "source": "[F] Completionist",
-          "bonusType": "Feat",
-          "value": 2,
-          "target": "All"
-        },
-        {
-          "source": "[F] Racial Completionist",
           "bonusType": "Feat",
           "value": 2,
           "target": "All"
@@ -78,8 +72,8 @@
       ]
     },
     "DEX": {
-      "total": 40,
-      "appliedCount": 13,
+      "total": 38,
+      "appliedCount": 12,
       "dominatedCount": 0,
       "sources": [
         {
@@ -96,12 +90,6 @@
         },
         {
           "source": "[F] Completionist",
-          "bonusType": "Feat",
-          "value": 2,
-          "target": "All"
-        },
-        {
-          "source": "[F] Racial Completionist",
           "bonusType": "Feat",
           "value": 2,
           "target": "All"
@@ -162,8 +150,8 @@
       ]
     },
     "CON": {
-      "total": 69,
-      "appliedCount": 16,
+      "total": 67,
+      "appliedCount": 15,
       "dominatedCount": 0,
       "sources": [
         {
@@ -204,12 +192,6 @@
         },
         {
           "source": "[F] Completionist",
-          "bonusType": "Feat",
-          "value": 2,
-          "target": "All"
-        },
-        {
-          "source": "[F] Racial Completionist",
           "bonusType": "Feat",
           "value": 2,
           "target": "All"
@@ -264,8 +246,8 @@
       ]
     },
     "INT": {
-      "total": 73,
-      "appliedCount": 15,
+      "total": 71,
+      "appliedCount": 14,
       "dominatedCount": 0,
       "sources": [
         {
@@ -311,12 +293,6 @@
           "target": "Intelligence"
         },
         {
-          "source": "[F] Racial Completionist",
-          "bonusType": "Feat",
-          "value": 2,
-          "target": "All"
-        },
-        {
           "source": "[G] Belt: Legendary Belt of Bold Brilliance (AbilityBonus: Intelligence)",
           "bonusType": "Insightful",
           "value": 6,
@@ -360,8 +336,8 @@
       ]
     },
     "WIS": {
-      "total": 28,
-      "appliedCount": 9,
+      "total": 26,
+      "appliedCount": 8,
       "dominatedCount": 0,
       "sources": [
         {
@@ -378,12 +354,6 @@
         },
         {
           "source": "[F] Completionist",
-          "bonusType": "Feat",
-          "value": 2,
-          "target": "All"
-        },
-        {
-          "source": "[F] Racial Completionist",
           "bonusType": "Feat",
           "value": 2,
           "target": "All"
@@ -420,8 +390,8 @@
       ]
     },
     "CHA": {
-      "total": 31,
-      "appliedCount": 10,
+      "total": 29,
+      "appliedCount": 9,
       "dominatedCount": 0,
       "sources": [
         {
@@ -438,12 +408,6 @@
         },
         {
           "source": "[F] Completionist",
-          "bonusType": "Feat",
-          "value": 2,
-          "target": "All"
-        },
-        {
-          "source": "[F] Racial Completionist",
           "bonusType": "Feat",
           "value": 2,
           "target": "All"
@@ -487,7 +451,7 @@
     }
   },
   "hitPoints": {
-    "total": 2729,
+    "total": 2682,
     "appliedCount": 32,
     "dominatedCount": 0,
     "sources": [
@@ -642,9 +606,9 @@
         "value": 300
       },
       {
-        "source": "Constitution mod (+29) × 34 levels",
+        "source": "Constitution mod (+28) × 34 levels",
         "bonusType": "Stacking",
-        "value": 986
+        "value": 952
       },
       {
         "source": "Fate Points (×2 HP each, 60 fate points)",
@@ -2178,7 +2142,7 @@
   },
   "spellDCs": {
     "Abjuration": {
-      "total": 37,
+      "total": 36,
       "appliedCount": 5,
       "dominatedCount": 12,
       "sources": [
@@ -2207,14 +2171,14 @@
           "target": "All"
         },
         {
-          "source": "casting stat mod (+31)",
+          "source": "casting stat mod (+30)",
           "bonusType": "(untyped)",
-          "value": 31
+          "value": 30
         }
       ]
     },
     "Conjuration": {
-      "total": 40,
+      "total": 39,
       "appliedCount": 6,
       "dominatedCount": 12,
       "sources": [
@@ -2249,14 +2213,14 @@
           "target": "Conjuration"
         },
         {
-          "source": "casting stat mod (+31)",
+          "source": "casting stat mod (+30)",
           "bonusType": "(untyped)",
-          "value": 31
+          "value": 30
         }
       ]
     },
     "Divination": {
-      "total": 37,
+      "total": 36,
       "appliedCount": 5,
       "dominatedCount": 12,
       "sources": [
@@ -2285,14 +2249,14 @@
           "target": "All"
         },
         {
-          "source": "casting stat mod (+31)",
+          "source": "casting stat mod (+30)",
           "bonusType": "(untyped)",
-          "value": 31
+          "value": 30
         }
       ]
     },
     "Enchantment": {
-      "total": 39,
+      "total": 38,
       "appliedCount": 6,
       "dominatedCount": 12,
       "sources": [
@@ -2327,14 +2291,14 @@
           "target": "All"
         },
         {
-          "source": "casting stat mod (+31)",
+          "source": "casting stat mod (+30)",
           "bonusType": "(untyped)",
-          "value": 31
+          "value": 30
         }
       ]
     },
     "Evocation": {
-      "total": 40,
+      "total": 39,
       "appliedCount": 6,
       "dominatedCount": 12,
       "sources": [
@@ -2369,14 +2333,14 @@
           "target": "Evocation"
         },
         {
-          "source": "casting stat mod (+31)",
+          "source": "casting stat mod (+30)",
           "bonusType": "(untyped)",
-          "value": 31
+          "value": 30
         }
       ]
     },
     "Illusion": {
-      "total": 44,
+      "total": 43,
       "appliedCount": 8,
       "dominatedCount": 12,
       "sources": [
@@ -2423,14 +2387,14 @@
           "target": "Illusion"
         },
         {
-          "source": "casting stat mod (+31)",
+          "source": "casting stat mod (+30)",
           "bonusType": "(untyped)",
-          "value": 31
+          "value": 30
         }
       ]
     },
     "Necromancy": {
-      "total": 37,
+      "total": 36,
       "appliedCount": 5,
       "dominatedCount": 12,
       "sources": [
@@ -2459,14 +2423,14 @@
           "target": "All"
         },
         {
-          "source": "casting stat mod (+31)",
+          "source": "casting stat mod (+30)",
           "bonusType": "(untyped)",
-          "value": 31
+          "value": 30
         }
       ]
     },
     "Transmutation": {
-      "total": 40,
+      "total": 39,
       "appliedCount": 6,
       "dominatedCount": 12,
       "sources": [
@@ -2501,9 +2465,9 @@
           "target": "Transmutation"
         },
         {
-          "source": "casting stat mod (+31)",
+          "source": "casting stat mod (+30)",
           "bonusType": "(untyped)",
-          "value": 31
+          "value": 30
         }
       ]
     }
@@ -2976,7 +2940,7 @@
   },
   "spellPowers": {
     "Acid": {
-      "total": 986,
+      "total": 983,
       "appliedCount": 11,
       "dominatedCount": 1,
       "sources": [
@@ -3035,9 +2999,9 @@
           "target": "Acid"
         },
         {
-          "source": "[Skill] Spellcraft (total 133)",
+          "source": "[Skill] Spellcraft (total 130)",
           "bonusType": "(untyped)",
-          "value": 133,
+          "value": 130,
           "target": "Acid"
         },
         {
@@ -3049,7 +3013,7 @@
       ]
     },
     "Chaos": {
-      "total": 962,
+      "total": 959,
       "appliedCount": 13,
       "dominatedCount": 1,
       "sources": [
@@ -3120,9 +3084,9 @@
           "target": "All"
         },
         {
-          "source": "[Skill] Spellcraft (total 133)",
+          "source": "[Skill] Spellcraft (total 130)",
           "bonusType": "(untyped)",
-          "value": 133,
+          "value": 130,
           "target": "Chaos"
         },
         {
@@ -3134,7 +3098,7 @@
       ]
     },
     "Cold": {
-      "total": 955,
+      "total": 952,
       "appliedCount": 9,
       "dominatedCount": 1,
       "sources": [
@@ -3181,9 +3145,9 @@
           "target": "Cold"
         },
         {
-          "source": "[Skill] Spellcraft (total 133)",
+          "source": "[Skill] Spellcraft (total 130)",
           "bonusType": "(untyped)",
-          "value": 133,
+          "value": 130,
           "target": "Cold"
         },
         {
@@ -3195,7 +3159,7 @@
       ]
     },
     "Electric": {
-      "total": 967,
+      "total": 964,
       "appliedCount": 13,
       "dominatedCount": 1,
       "sources": [
@@ -3266,9 +3230,9 @@
           "target": "Electric"
         },
         {
-          "source": "[Skill] Spellcraft (total 133)",
+          "source": "[Skill] Spellcraft (total 130)",
           "bonusType": "(untyped)",
-          "value": 133,
+          "value": 130,
           "target": "Electric"
         },
         {
@@ -3280,7 +3244,7 @@
       ]
     },
     "Evil": {
-      "total": 922,
+      "total": 919,
       "appliedCount": 6,
       "dominatedCount": 1,
       "sources": [
@@ -3309,9 +3273,9 @@
           "target": "All"
         },
         {
-          "source": "[Skill] Spellcraft (total 133)",
+          "source": "[Skill] Spellcraft (total 130)",
           "bonusType": "(untyped)",
-          "value": 133,
+          "value": 130,
           "target": "Evil"
         },
         {
@@ -3323,7 +3287,7 @@
       ]
     },
     "Fire": {
-      "total": 1126,
+      "total": 1123,
       "appliedCount": 11,
       "dominatedCount": 1,
       "sources": [
@@ -3382,9 +3346,9 @@
           "target": "Fire"
         },
         {
-          "source": "[Skill] Spellcraft (total 133)",
+          "source": "[Skill] Spellcraft (total 130)",
           "bonusType": "(untyped)",
-          "value": 133,
+          "value": 130,
           "target": "Fire"
         },
         {
@@ -3396,7 +3360,7 @@
       ]
     },
     "Force": {
-      "total": 1263,
+      "total": 1260,
       "appliedCount": 23,
       "dominatedCount": 2,
       "sources": [
@@ -3527,9 +3491,9 @@
           "target": "Force"
         },
         {
-          "source": "[Skill] Spellcraft (total 133)",
+          "source": "[Skill] Spellcraft (total 130)",
           "bonusType": "(untyped)",
-          "value": 133,
+          "value": 130,
           "target": "Force"
         },
         {
@@ -3541,7 +3505,7 @@
       ]
     },
     "Light/Alignment": {
-      "total": 937,
+      "total": 934,
       "appliedCount": 7,
       "dominatedCount": 1,
       "sources": [
@@ -3576,9 +3540,9 @@
           "target": "Light/Alignment"
         },
         {
-          "source": "[Skill] Spellcraft (total 133)",
+          "source": "[Skill] Spellcraft (total 130)",
           "bonusType": "(untyped)",
-          "value": 133,
+          "value": 130,
           "target": "Light/Alignment"
         },
         {
@@ -3590,7 +3554,7 @@
       ]
     },
     "Negative": {
-      "total": 881,
+      "total": 878,
       "appliedCount": 7,
       "dominatedCount": 1,
       "sources": [
@@ -3625,9 +3589,9 @@
           "target": "Negative"
         },
         {
-          "source": "[Skill] Heal (total 77)",
+          "source": "[Skill] Heal (total 74)",
           "bonusType": "(untyped)",
-          "value": 77,
+          "value": 74,
           "target": "Negative"
         },
         {
@@ -3639,7 +3603,7 @@
       ]
     },
     "Poison": {
-      "total": 927,
+      "total": 924,
       "appliedCount": 7,
       "dominatedCount": 1,
       "sources": [
@@ -3674,9 +3638,9 @@
           "target": "Poison"
         },
         {
-          "source": "[Skill] Spellcraft (total 133)",
+          "source": "[Skill] Spellcraft (total 130)",
           "bonusType": "(untyped)",
-          "value": 133,
+          "value": 130,
           "target": "Poison"
         },
         {
@@ -3688,7 +3652,7 @@
       ]
     },
     "Positive": {
-      "total": 905,
+      "total": 902,
       "appliedCount": 9,
       "dominatedCount": 1,
       "sources": [
@@ -3735,9 +3699,9 @@
           "target": "Positive"
         },
         {
-          "source": "[Skill] Heal (total 77)",
+          "source": "[Skill] Heal (total 74)",
           "bonusType": "(untyped)",
-          "value": 77,
+          "value": 74,
           "target": "Positive"
         },
         {
@@ -3749,7 +3713,7 @@
       ]
     },
     "Repair": {
-      "total": 981,
+      "total": 978,
       "appliedCount": 13,
       "dominatedCount": 1,
       "sources": [
@@ -3820,9 +3784,9 @@
           "target": "Repair"
         },
         {
-          "source": "[Skill] Repair (total 117)",
+          "source": "[Skill] Repair (total 114)",
           "bonusType": "(untyped)",
-          "value": 117,
+          "value": 114,
           "target": "Repair"
         },
         {
@@ -4653,133 +4617,7 @@
   },
   "skills": {
     "balance": {
-      "total": 67,
-      "appliedCount": 20,
-      "dominatedCount": 1,
-      "sources": [
-        {
-          "source": "[A] Trinket: Legendary Heartshard → Sapphire of Greater Heroism",
-          "bonusType": "Morale",
-          "value": 4,
-          "target": "All"
-        },
-        {
-          "source": "[D] Shiradi Champion: Shiradi Champion: Good Luck",
-          "bonusType": "Luck",
-          "value": 3,
-          "target": "All"
-        },
-        {
-          "source": "[F] Completionist",
-          "bonusType": "Feat",
-          "value": 2,
-          "target": "All"
-        },
-        {
-          "source": "[F] Echoing Soul",
-          "bonusType": "Feat",
-          "value": 20,
-          "target": "All"
-        },
-        {
-          "source": "[F] Epic 1: Epic Skills",
-          "bonusType": "Feat",
-          "value": 1,
-          "target": "All"
-        },
-        {
-          "source": "[F] Epic 10: Epic Skills",
-          "bonusType": "Feat",
-          "value": 1,
-          "target": "All"
-        },
-        {
-          "source": "[F] Epic 2: Epic Skills",
-          "bonusType": "Feat",
-          "value": 1,
-          "target": "All"
-        },
-        {
-          "source": "[F] Epic 3: Epic Skills",
-          "bonusType": "Feat",
-          "value": 1,
-          "target": "All"
-        },
-        {
-          "source": "[F] Epic 4: Epic Skills",
-          "bonusType": "Feat",
-          "value": 1,
-          "target": "All"
-        },
-        {
-          "source": "[F] Epic 5: Epic Skills",
-          "bonusType": "Feat",
-          "value": 1,
-          "target": "All"
-        },
-        {
-          "source": "[F] Epic 6: Epic Skills",
-          "bonusType": "Feat",
-          "value": 1,
-          "target": "All"
-        },
-        {
-          "source": "[F] Epic 7: Epic Skills",
-          "bonusType": "Feat",
-          "value": 1,
-          "target": "All"
-        },
-        {
-          "source": "[F] Epic 8: Epic Skills",
-          "bonusType": "Feat",
-          "value": 1,
-          "target": "All"
-        },
-        {
-          "source": "[F] Epic 9: Epic Skills",
-          "bonusType": "Feat",
-          "value": 1,
-          "target": "All"
-        },
-        {
-          "source": "[F] Racial Completionist",
-          "bonusType": "Feat",
-          "value": 2,
-          "target": "All"
-        },
-        {
-          "source": "[F] Scion of the Ethereal Plane",
-          "bonusType": "Feat",
-          "value": 4,
-          "target": "All"
-        },
-        {
-          "source": "[Guild] Otto's Irresistible Dancehall",
-          "bonusType": "Guild",
-          "value": 3,
-          "target": "Balance"
-        },
-        {
-          "source": "[PL] Past Life: Dwarf ×3",
-          "bonusType": "Stacking",
-          "value": 1,
-          "target": "Balance"
-        },
-        {
-          "source": "[PL] Past Life: Martial Sphere: Skill Mastery ×3",
-          "bonusType": "Stacking",
-          "value": 3,
-          "target": "All"
-        },
-        {
-          "source": "Dexterity modifier",
-          "bonusType": "(untyped)",
-          "value": 15
-        }
-      ]
-    },
-    "bluff": {
-      "total": 61,
+      "total": 64,
       "appliedCount": 19,
       "dominatedCount": 1,
       "sources": [
@@ -4868,9 +4706,123 @@
           "target": "All"
         },
         {
-          "source": "[F] Racial Completionist",
+          "source": "[F] Scion of the Ethereal Plane",
+          "bonusType": "Feat",
+          "value": 4,
+          "target": "All"
+        },
+        {
+          "source": "[Guild] Otto's Irresistible Dancehall",
+          "bonusType": "Guild",
+          "value": 3,
+          "target": "Balance"
+        },
+        {
+          "source": "[PL] Past Life: Dwarf ×3",
+          "bonusType": "Stacking",
+          "value": 1,
+          "target": "Balance"
+        },
+        {
+          "source": "[PL] Past Life: Martial Sphere: Skill Mastery ×3",
+          "bonusType": "Stacking",
+          "value": 3,
+          "target": "All"
+        },
+        {
+          "source": "Dexterity modifier",
+          "bonusType": "(untyped)",
+          "value": 14
+        }
+      ]
+    },
+    "bluff": {
+      "total": 58,
+      "appliedCount": 18,
+      "dominatedCount": 1,
+      "sources": [
+        {
+          "source": "[A] Trinket: Legendary Heartshard → Sapphire of Greater Heroism",
+          "bonusType": "Morale",
+          "value": 4,
+          "target": "All"
+        },
+        {
+          "source": "[D] Shiradi Champion: Shiradi Champion: Good Luck",
+          "bonusType": "Luck",
+          "value": 3,
+          "target": "All"
+        },
+        {
+          "source": "[F] Completionist",
           "bonusType": "Feat",
           "value": 2,
+          "target": "All"
+        },
+        {
+          "source": "[F] Echoing Soul",
+          "bonusType": "Feat",
+          "value": 20,
+          "target": "All"
+        },
+        {
+          "source": "[F] Epic 1: Epic Skills",
+          "bonusType": "Feat",
+          "value": 1,
+          "target": "All"
+        },
+        {
+          "source": "[F] Epic 10: Epic Skills",
+          "bonusType": "Feat",
+          "value": 1,
+          "target": "All"
+        },
+        {
+          "source": "[F] Epic 2: Epic Skills",
+          "bonusType": "Feat",
+          "value": 1,
+          "target": "All"
+        },
+        {
+          "source": "[F] Epic 3: Epic Skills",
+          "bonusType": "Feat",
+          "value": 1,
+          "target": "All"
+        },
+        {
+          "source": "[F] Epic 4: Epic Skills",
+          "bonusType": "Feat",
+          "value": 1,
+          "target": "All"
+        },
+        {
+          "source": "[F] Epic 5: Epic Skills",
+          "bonusType": "Feat",
+          "value": 1,
+          "target": "All"
+        },
+        {
+          "source": "[F] Epic 6: Epic Skills",
+          "bonusType": "Feat",
+          "value": 1,
+          "target": "All"
+        },
+        {
+          "source": "[F] Epic 7: Epic Skills",
+          "bonusType": "Feat",
+          "value": 1,
+          "target": "All"
+        },
+        {
+          "source": "[F] Epic 8: Epic Skills",
+          "bonusType": "Feat",
+          "value": 1,
+          "target": "All"
+        },
+        {
+          "source": "[F] Epic 9: Epic Skills",
+          "bonusType": "Feat",
+          "value": 1,
           "target": "All"
         },
         {
@@ -4894,13 +4846,13 @@
         {
           "source": "Charisma modifier",
           "bonusType": "(untyped)",
-          "value": 10
+          "value": 9
         }
       ]
     },
     "concentration": {
-      "total": 84,
-      "appliedCount": 21,
+      "total": 81,
+      "appliedCount": 20,
       "dominatedCount": 1,
       "sources": [
         {
@@ -5000,12 +4952,6 @@
           "target": "All"
         },
         {
-          "source": "[F] Racial Completionist",
-          "bonusType": "Feat",
-          "value": 2,
-          "target": "All"
-        },
-        {
           "source": "[F] Scion of the Ethereal Plane",
           "bonusType": "Feat",
           "value": 4,
@@ -5026,13 +4972,13 @@
         {
           "source": "Constitution modifier",
           "bonusType": "(untyped)",
-          "value": 29
+          "value": 28
         }
       ]
     },
     "diplomacy": {
-      "total": 62,
-      "appliedCount": 20,
+      "total": 59,
+      "appliedCount": 19,
       "dominatedCount": 1,
       "sources": [
         {
@@ -5120,12 +5066,6 @@
           "target": "All"
         },
         {
-          "source": "[F] Racial Completionist",
-          "bonusType": "Feat",
-          "value": 2,
-          "target": "All"
-        },
-        {
           "source": "[F] Scion of the Ethereal Plane",
           "bonusType": "Feat",
           "value": 4,
@@ -5152,13 +5092,13 @@
         {
           "source": "Charisma modifier",
           "bonusType": "(untyped)",
-          "value": 10
+          "value": 9
         }
       ]
     },
     "disable_device": {
-      "total": 148,
-      "appliedCount": 29,
+      "total": 145,
+      "appliedCount": 28,
       "dominatedCount": 1,
       "sources": [
         {
@@ -5288,12 +5228,6 @@
           "target": "Disable Device"
         },
         {
-          "source": "[F] Racial Completionist",
-          "bonusType": "Feat",
-          "value": 2,
-          "target": "All"
-        },
-        {
           "source": "[F] Scion of the Ethereal Plane",
           "bonusType": "Feat",
           "value": 4,
@@ -5320,7 +5254,7 @@
         {
           "source": "Intelligence modifier",
           "bonusType": "(untyped)",
-          "value": 31
+          "value": 30
         },
         {
           "source": "Ranks (23)",
@@ -5335,521 +5269,7 @@
       ]
     },
     "haggle": {
-      "total": 62,
-      "appliedCount": 20,
-      "dominatedCount": 1,
-      "sources": [
-        {
-          "source": "[A] Trinket: Legendary Heartshard → Sapphire of Greater Heroism",
-          "bonusType": "Morale",
-          "value": 4,
-          "target": "All"
-        },
-        {
-          "source": "[D] Shiradi Champion: Shiradi Champion: Good Luck",
-          "bonusType": "Luck",
-          "value": 3,
-          "target": "All"
-        },
-        {
-          "source": "[F] Completionist",
-          "bonusType": "Feat",
-          "value": 2,
-          "target": "All"
-        },
-        {
-          "source": "[F] Echoing Soul",
-          "bonusType": "Feat",
-          "value": 20,
-          "target": "All"
-        },
-        {
-          "source": "[F] Epic 1: Epic Skills",
-          "bonusType": "Feat",
-          "value": 1,
-          "target": "All"
-        },
-        {
-          "source": "[F] Epic 10: Epic Skills",
-          "bonusType": "Feat",
-          "value": 1,
-          "target": "All"
-        },
-        {
-          "source": "[F] Epic 2: Epic Skills",
-          "bonusType": "Feat",
-          "value": 1,
-          "target": "All"
-        },
-        {
-          "source": "[F] Epic 3: Epic Skills",
-          "bonusType": "Feat",
-          "value": 1,
-          "target": "All"
-        },
-        {
-          "source": "[F] Epic 4: Epic Skills",
-          "bonusType": "Feat",
-          "value": 1,
-          "target": "All"
-        },
-        {
-          "source": "[F] Epic 5: Epic Skills",
-          "bonusType": "Feat",
-          "value": 1,
-          "target": "All"
-        },
-        {
-          "source": "[F] Epic 6: Epic Skills",
-          "bonusType": "Feat",
-          "value": 1,
-          "target": "All"
-        },
-        {
-          "source": "[F] Epic 7: Epic Skills",
-          "bonusType": "Feat",
-          "value": 1,
-          "target": "All"
-        },
-        {
-          "source": "[F] Epic 8: Epic Skills",
-          "bonusType": "Feat",
-          "value": 1,
-          "target": "All"
-        },
-        {
-          "source": "[F] Epic 9: Epic Skills",
-          "bonusType": "Feat",
-          "value": 1,
-          "target": "All"
-        },
-        {
-          "source": "[F] Racial Completionist",
-          "bonusType": "Feat",
-          "value": 2,
-          "target": "All"
-        },
-        {
-          "source": "[F] Scion of the Ethereal Plane",
-          "bonusType": "Feat",
-          "value": 4,
-          "target": "All"
-        },
-        {
-          "source": "[Guild] Throne Room",
-          "bonusType": "Guild",
-          "value": 3,
-          "target": "Haggle"
-        },
-        {
-          "source": "[PL] Past Life: Human ×3",
-          "bonusType": "Stacking",
-          "value": 1,
-          "target": "Haggle"
-        },
-        {
-          "source": "[PL] Past Life: Martial Sphere: Skill Mastery ×3",
-          "bonusType": "Stacking",
-          "value": 3,
-          "target": "All"
-        },
-        {
-          "source": "Charisma modifier",
-          "bonusType": "(untyped)",
-          "value": 10
-        }
-      ]
-    },
-    "heal": {
-      "total": 77,
-      "appliedCount": 22,
-      "dominatedCount": 1,
-      "sources": [
-        {
-          "source": "[A] Trinket: Legendary Heartshard → Sapphire of Greater Heroism",
-          "bonusType": "Morale",
-          "value": 4,
-          "target": "All"
-        },
-        {
-          "source": "[D] Shiradi Champion: Shiradi Champion: Good Luck",
-          "bonusType": "Luck",
-          "value": 3,
-          "target": "All"
-        },
-        {
-          "source": "[F] Completionist",
-          "bonusType": "Feat",
-          "value": 2,
-          "target": "All"
-        },
-        {
-          "source": "[F] Echoing Soul",
-          "bonusType": "Feat",
-          "value": 20,
-          "target": "All"
-        },
-        {
-          "source": "[F] Epic 1: Epic Skills",
-          "bonusType": "Feat",
-          "value": 1,
-          "target": "All"
-        },
-        {
-          "source": "[F] Epic 10: Epic Skills",
-          "bonusType": "Feat",
-          "value": 1,
-          "target": "All"
-        },
-        {
-          "source": "[F] Epic 2: Epic Skills",
-          "bonusType": "Feat",
-          "value": 1,
-          "target": "All"
-        },
-        {
-          "source": "[F] Epic 3: Epic Skills",
-          "bonusType": "Feat",
-          "value": 1,
-          "target": "All"
-        },
-        {
-          "source": "[F] Epic 4: Epic Skills",
-          "bonusType": "Feat",
-          "value": 1,
-          "target": "All"
-        },
-        {
-          "source": "[F] Epic 5: Epic Skills",
-          "bonusType": "Feat",
-          "value": 1,
-          "target": "All"
-        },
-        {
-          "source": "[F] Epic 6: Epic Skills",
-          "bonusType": "Feat",
-          "value": 1,
-          "target": "All"
-        },
-        {
-          "source": "[F] Epic 7: Epic Skills",
-          "bonusType": "Feat",
-          "value": 1,
-          "target": "All"
-        },
-        {
-          "source": "[F] Epic 8: Epic Skills",
-          "bonusType": "Feat",
-          "value": 1,
-          "target": "All"
-        },
-        {
-          "source": "[F] Epic 9: Epic Skills",
-          "bonusType": "Feat",
-          "value": 1,
-          "target": "All"
-        },
-        {
-          "source": "[F] Racial Completionist",
-          "bonusType": "Feat",
-          "value": 2,
-          "target": "All"
-        },
-        {
-          "source": "[F] Scion of the Ethereal Plane",
-          "bonusType": "Feat",
-          "value": 4,
-          "target": "All"
-        },
-        {
-          "source": "[Guild] Forbidden Library",
-          "bonusType": "Guild",
-          "value": 3,
-          "target": "Heal"
-        },
-        {
-          "source": "[PL] Past Life: Aasimar ×3",
-          "bonusType": "Stacking",
-          "value": 1,
-          "target": "Heal"
-        },
-        {
-          "source": "[PL] Past Life: Martial Sphere: Skill Mastery ×3",
-          "bonusType": "Stacking",
-          "value": 3,
-          "target": "All"
-        },
-        {
-          "source": "Ranks (11)",
-          "bonusType": "(untyped)",
-          "value": 11
-        },
-        {
-          "source": "Skill tome",
-          "bonusType": "(untyped)",
-          "value": 5
-        },
-        {
-          "source": "Wisdom modifier",
-          "bonusType": "(untyped)",
-          "value": 9
-        }
-      ]
-    },
-    "hide": {
-      "total": 67,
-      "appliedCount": 20,
-      "dominatedCount": 1,
-      "sources": [
-        {
-          "source": "[A] Trinket: Legendary Heartshard → Sapphire of Greater Heroism",
-          "bonusType": "Morale",
-          "value": 4,
-          "target": "All"
-        },
-        {
-          "source": "[D] Shiradi Champion: Shiradi Champion: Good Luck",
-          "bonusType": "Luck",
-          "value": 3,
-          "target": "All"
-        },
-        {
-          "source": "[F] Completionist",
-          "bonusType": "Feat",
-          "value": 2,
-          "target": "All"
-        },
-        {
-          "source": "[F] Echoing Soul",
-          "bonusType": "Feat",
-          "value": 20,
-          "target": "All"
-        },
-        {
-          "source": "[F] Epic 1: Epic Skills",
-          "bonusType": "Feat",
-          "value": 1,
-          "target": "All"
-        },
-        {
-          "source": "[F] Epic 10: Epic Skills",
-          "bonusType": "Feat",
-          "value": 1,
-          "target": "All"
-        },
-        {
-          "source": "[F] Epic 2: Epic Skills",
-          "bonusType": "Feat",
-          "value": 1,
-          "target": "All"
-        },
-        {
-          "source": "[F] Epic 3: Epic Skills",
-          "bonusType": "Feat",
-          "value": 1,
-          "target": "All"
-        },
-        {
-          "source": "[F] Epic 4: Epic Skills",
-          "bonusType": "Feat",
-          "value": 1,
-          "target": "All"
-        },
-        {
-          "source": "[F] Epic 5: Epic Skills",
-          "bonusType": "Feat",
-          "value": 1,
-          "target": "All"
-        },
-        {
-          "source": "[F] Epic 6: Epic Skills",
-          "bonusType": "Feat",
-          "value": 1,
-          "target": "All"
-        },
-        {
-          "source": "[F] Epic 7: Epic Skills",
-          "bonusType": "Feat",
-          "value": 1,
-          "target": "All"
-        },
-        {
-          "source": "[F] Epic 8: Epic Skills",
-          "bonusType": "Feat",
-          "value": 1,
-          "target": "All"
-        },
-        {
-          "source": "[F] Epic 9: Epic Skills",
-          "bonusType": "Feat",
-          "value": 1,
-          "target": "All"
-        },
-        {
-          "source": "[F] Racial Completionist",
-          "bonusType": "Feat",
-          "value": 2,
-          "target": "All"
-        },
-        {
-          "source": "[F] Scion of the Ethereal Plane",
-          "bonusType": "Feat",
-          "value": 4,
-          "target": "All"
-        },
-        {
-          "source": "[Guild] Danger Room",
-          "bonusType": "Guild",
-          "value": 3,
-          "target": "Hide"
-        },
-        {
-          "source": "[PL] Past Life: Dhampir ×3",
-          "bonusType": "Stacking",
-          "value": 1,
-          "target": "Hide"
-        },
-        {
-          "source": "[PL] Past Life: Martial Sphere: Skill Mastery ×3",
-          "bonusType": "Stacking",
-          "value": 3,
-          "target": "All"
-        },
-        {
-          "source": "Dexterity modifier",
-          "bonusType": "(untyped)",
-          "value": 15
-        }
-      ]
-    },
-    "intimidate": {
-      "total": 62,
-      "appliedCount": 20,
-      "dominatedCount": 1,
-      "sources": [
-        {
-          "source": "[A] Trinket: Legendary Heartshard → Sapphire of Greater Heroism",
-          "bonusType": "Morale",
-          "value": 4,
-          "target": "All"
-        },
-        {
-          "source": "[D] Shiradi Champion: Shiradi Champion: Good Luck",
-          "bonusType": "Luck",
-          "value": 3,
-          "target": "All"
-        },
-        {
-          "source": "[F] Completionist",
-          "bonusType": "Feat",
-          "value": 2,
-          "target": "All"
-        },
-        {
-          "source": "[F] Echoing Soul",
-          "bonusType": "Feat",
-          "value": 20,
-          "target": "All"
-        },
-        {
-          "source": "[F] Epic 1: Epic Skills",
-          "bonusType": "Feat",
-          "value": 1,
-          "target": "All"
-        },
-        {
-          "source": "[F] Epic 10: Epic Skills",
-          "bonusType": "Feat",
-          "value": 1,
-          "target": "All"
-        },
-        {
-          "source": "[F] Epic 2: Epic Skills",
-          "bonusType": "Feat",
-          "value": 1,
-          "target": "All"
-        },
-        {
-          "source": "[F] Epic 3: Epic Skills",
-          "bonusType": "Feat",
-          "value": 1,
-          "target": "All"
-        },
-        {
-          "source": "[F] Epic 4: Epic Skills",
-          "bonusType": "Feat",
-          "value": 1,
-          "target": "All"
-        },
-        {
-          "source": "[F] Epic 5: Epic Skills",
-          "bonusType": "Feat",
-          "value": 1,
-          "target": "All"
-        },
-        {
-          "source": "[F] Epic 6: Epic Skills",
-          "bonusType": "Feat",
-          "value": 1,
-          "target": "All"
-        },
-        {
-          "source": "[F] Epic 7: Epic Skills",
-          "bonusType": "Feat",
-          "value": 1,
-          "target": "All"
-        },
-        {
-          "source": "[F] Epic 8: Epic Skills",
-          "bonusType": "Feat",
-          "value": 1,
-          "target": "All"
-        },
-        {
-          "source": "[F] Epic 9: Epic Skills",
-          "bonusType": "Feat",
-          "value": 1,
-          "target": "All"
-        },
-        {
-          "source": "[F] Racial Completionist",
-          "bonusType": "Feat",
-          "value": 2,
-          "target": "All"
-        },
-        {
-          "source": "[F] Scion of the Ethereal Plane",
-          "bonusType": "Feat",
-          "value": 4,
-          "target": "All"
-        },
-        {
-          "source": "[Guild] Throne Room",
-          "bonusType": "Guild",
-          "value": 3,
-          "target": "Intimidate"
-        },
-        {
-          "source": "[PL] Past Life: Half-Orc ×3",
-          "bonusType": "Stacking",
-          "value": 1,
-          "target": "Intimidate"
-        },
-        {
-          "source": "[PL] Past Life: Martial Sphere: Skill Mastery ×3",
-          "bonusType": "Stacking",
-          "value": 3,
-          "target": "All"
-        },
-        {
-          "source": "Charisma modifier",
-          "bonusType": "(untyped)",
-          "value": 10
-        }
-      ]
-    },
-    "jump": {
-      "total": 61,
+      "total": 59,
       "appliedCount": 19,
       "dominatedCount": 1,
       "sources": [
@@ -5938,9 +5358,493 @@
           "target": "All"
         },
         {
-          "source": "[F] Racial Completionist",
+          "source": "[F] Scion of the Ethereal Plane",
+          "bonusType": "Feat",
+          "value": 4,
+          "target": "All"
+        },
+        {
+          "source": "[Guild] Throne Room",
+          "bonusType": "Guild",
+          "value": 3,
+          "target": "Haggle"
+        },
+        {
+          "source": "[PL] Past Life: Human ×3",
+          "bonusType": "Stacking",
+          "value": 1,
+          "target": "Haggle"
+        },
+        {
+          "source": "[PL] Past Life: Martial Sphere: Skill Mastery ×3",
+          "bonusType": "Stacking",
+          "value": 3,
+          "target": "All"
+        },
+        {
+          "source": "Charisma modifier",
+          "bonusType": "(untyped)",
+          "value": 9
+        }
+      ]
+    },
+    "heal": {
+      "total": 74,
+      "appliedCount": 21,
+      "dominatedCount": 1,
+      "sources": [
+        {
+          "source": "[A] Trinket: Legendary Heartshard → Sapphire of Greater Heroism",
+          "bonusType": "Morale",
+          "value": 4,
+          "target": "All"
+        },
+        {
+          "source": "[D] Shiradi Champion: Shiradi Champion: Good Luck",
+          "bonusType": "Luck",
+          "value": 3,
+          "target": "All"
+        },
+        {
+          "source": "[F] Completionist",
           "bonusType": "Feat",
           "value": 2,
+          "target": "All"
+        },
+        {
+          "source": "[F] Echoing Soul",
+          "bonusType": "Feat",
+          "value": 20,
+          "target": "All"
+        },
+        {
+          "source": "[F] Epic 1: Epic Skills",
+          "bonusType": "Feat",
+          "value": 1,
+          "target": "All"
+        },
+        {
+          "source": "[F] Epic 10: Epic Skills",
+          "bonusType": "Feat",
+          "value": 1,
+          "target": "All"
+        },
+        {
+          "source": "[F] Epic 2: Epic Skills",
+          "bonusType": "Feat",
+          "value": 1,
+          "target": "All"
+        },
+        {
+          "source": "[F] Epic 3: Epic Skills",
+          "bonusType": "Feat",
+          "value": 1,
+          "target": "All"
+        },
+        {
+          "source": "[F] Epic 4: Epic Skills",
+          "bonusType": "Feat",
+          "value": 1,
+          "target": "All"
+        },
+        {
+          "source": "[F] Epic 5: Epic Skills",
+          "bonusType": "Feat",
+          "value": 1,
+          "target": "All"
+        },
+        {
+          "source": "[F] Epic 6: Epic Skills",
+          "bonusType": "Feat",
+          "value": 1,
+          "target": "All"
+        },
+        {
+          "source": "[F] Epic 7: Epic Skills",
+          "bonusType": "Feat",
+          "value": 1,
+          "target": "All"
+        },
+        {
+          "source": "[F] Epic 8: Epic Skills",
+          "bonusType": "Feat",
+          "value": 1,
+          "target": "All"
+        },
+        {
+          "source": "[F] Epic 9: Epic Skills",
+          "bonusType": "Feat",
+          "value": 1,
+          "target": "All"
+        },
+        {
+          "source": "[F] Scion of the Ethereal Plane",
+          "bonusType": "Feat",
+          "value": 4,
+          "target": "All"
+        },
+        {
+          "source": "[Guild] Forbidden Library",
+          "bonusType": "Guild",
+          "value": 3,
+          "target": "Heal"
+        },
+        {
+          "source": "[PL] Past Life: Aasimar ×3",
+          "bonusType": "Stacking",
+          "value": 1,
+          "target": "Heal"
+        },
+        {
+          "source": "[PL] Past Life: Martial Sphere: Skill Mastery ×3",
+          "bonusType": "Stacking",
+          "value": 3,
+          "target": "All"
+        },
+        {
+          "source": "Ranks (11)",
+          "bonusType": "(untyped)",
+          "value": 11
+        },
+        {
+          "source": "Skill tome",
+          "bonusType": "(untyped)",
+          "value": 5
+        },
+        {
+          "source": "Wisdom modifier",
+          "bonusType": "(untyped)",
+          "value": 8
+        }
+      ]
+    },
+    "hide": {
+      "total": 64,
+      "appliedCount": 19,
+      "dominatedCount": 1,
+      "sources": [
+        {
+          "source": "[A] Trinket: Legendary Heartshard → Sapphire of Greater Heroism",
+          "bonusType": "Morale",
+          "value": 4,
+          "target": "All"
+        },
+        {
+          "source": "[D] Shiradi Champion: Shiradi Champion: Good Luck",
+          "bonusType": "Luck",
+          "value": 3,
+          "target": "All"
+        },
+        {
+          "source": "[F] Completionist",
+          "bonusType": "Feat",
+          "value": 2,
+          "target": "All"
+        },
+        {
+          "source": "[F] Echoing Soul",
+          "bonusType": "Feat",
+          "value": 20,
+          "target": "All"
+        },
+        {
+          "source": "[F] Epic 1: Epic Skills",
+          "bonusType": "Feat",
+          "value": 1,
+          "target": "All"
+        },
+        {
+          "source": "[F] Epic 10: Epic Skills",
+          "bonusType": "Feat",
+          "value": 1,
+          "target": "All"
+        },
+        {
+          "source": "[F] Epic 2: Epic Skills",
+          "bonusType": "Feat",
+          "value": 1,
+          "target": "All"
+        },
+        {
+          "source": "[F] Epic 3: Epic Skills",
+          "bonusType": "Feat",
+          "value": 1,
+          "target": "All"
+        },
+        {
+          "source": "[F] Epic 4: Epic Skills",
+          "bonusType": "Feat",
+          "value": 1,
+          "target": "All"
+        },
+        {
+          "source": "[F] Epic 5: Epic Skills",
+          "bonusType": "Feat",
+          "value": 1,
+          "target": "All"
+        },
+        {
+          "source": "[F] Epic 6: Epic Skills",
+          "bonusType": "Feat",
+          "value": 1,
+          "target": "All"
+        },
+        {
+          "source": "[F] Epic 7: Epic Skills",
+          "bonusType": "Feat",
+          "value": 1,
+          "target": "All"
+        },
+        {
+          "source": "[F] Epic 8: Epic Skills",
+          "bonusType": "Feat",
+          "value": 1,
+          "target": "All"
+        },
+        {
+          "source": "[F] Epic 9: Epic Skills",
+          "bonusType": "Feat",
+          "value": 1,
+          "target": "All"
+        },
+        {
+          "source": "[F] Scion of the Ethereal Plane",
+          "bonusType": "Feat",
+          "value": 4,
+          "target": "All"
+        },
+        {
+          "source": "[Guild] Danger Room",
+          "bonusType": "Guild",
+          "value": 3,
+          "target": "Hide"
+        },
+        {
+          "source": "[PL] Past Life: Dhampir ×3",
+          "bonusType": "Stacking",
+          "value": 1,
+          "target": "Hide"
+        },
+        {
+          "source": "[PL] Past Life: Martial Sphere: Skill Mastery ×3",
+          "bonusType": "Stacking",
+          "value": 3,
+          "target": "All"
+        },
+        {
+          "source": "Dexterity modifier",
+          "bonusType": "(untyped)",
+          "value": 14
+        }
+      ]
+    },
+    "intimidate": {
+      "total": 59,
+      "appliedCount": 19,
+      "dominatedCount": 1,
+      "sources": [
+        {
+          "source": "[A] Trinket: Legendary Heartshard → Sapphire of Greater Heroism",
+          "bonusType": "Morale",
+          "value": 4,
+          "target": "All"
+        },
+        {
+          "source": "[D] Shiradi Champion: Shiradi Champion: Good Luck",
+          "bonusType": "Luck",
+          "value": 3,
+          "target": "All"
+        },
+        {
+          "source": "[F] Completionist",
+          "bonusType": "Feat",
+          "value": 2,
+          "target": "All"
+        },
+        {
+          "source": "[F] Echoing Soul",
+          "bonusType": "Feat",
+          "value": 20,
+          "target": "All"
+        },
+        {
+          "source": "[F] Epic 1: Epic Skills",
+          "bonusType": "Feat",
+          "value": 1,
+          "target": "All"
+        },
+        {
+          "source": "[F] Epic 10: Epic Skills",
+          "bonusType": "Feat",
+          "value": 1,
+          "target": "All"
+        },
+        {
+          "source": "[F] Epic 2: Epic Skills",
+          "bonusType": "Feat",
+          "value": 1,
+          "target": "All"
+        },
+        {
+          "source": "[F] Epic 3: Epic Skills",
+          "bonusType": "Feat",
+          "value": 1,
+          "target": "All"
+        },
+        {
+          "source": "[F] Epic 4: Epic Skills",
+          "bonusType": "Feat",
+          "value": 1,
+          "target": "All"
+        },
+        {
+          "source": "[F] Epic 5: Epic Skills",
+          "bonusType": "Feat",
+          "value": 1,
+          "target": "All"
+        },
+        {
+          "source": "[F] Epic 6: Epic Skills",
+          "bonusType": "Feat",
+          "value": 1,
+          "target": "All"
+        },
+        {
+          "source": "[F] Epic 7: Epic Skills",
+          "bonusType": "Feat",
+          "value": 1,
+          "target": "All"
+        },
+        {
+          "source": "[F] Epic 8: Epic Skills",
+          "bonusType": "Feat",
+          "value": 1,
+          "target": "All"
+        },
+        {
+          "source": "[F] Epic 9: Epic Skills",
+          "bonusType": "Feat",
+          "value": 1,
+          "target": "All"
+        },
+        {
+          "source": "[F] Scion of the Ethereal Plane",
+          "bonusType": "Feat",
+          "value": 4,
+          "target": "All"
+        },
+        {
+          "source": "[Guild] Throne Room",
+          "bonusType": "Guild",
+          "value": 3,
+          "target": "Intimidate"
+        },
+        {
+          "source": "[PL] Past Life: Half-Orc ×3",
+          "bonusType": "Stacking",
+          "value": 1,
+          "target": "Intimidate"
+        },
+        {
+          "source": "[PL] Past Life: Martial Sphere: Skill Mastery ×3",
+          "bonusType": "Stacking",
+          "value": 3,
+          "target": "All"
+        },
+        {
+          "source": "Charisma modifier",
+          "bonusType": "(untyped)",
+          "value": 9
+        }
+      ]
+    },
+    "jump": {
+      "total": 58,
+      "appliedCount": 18,
+      "dominatedCount": 1,
+      "sources": [
+        {
+          "source": "[A] Trinket: Legendary Heartshard → Sapphire of Greater Heroism",
+          "bonusType": "Morale",
+          "value": 4,
+          "target": "All"
+        },
+        {
+          "source": "[D] Shiradi Champion: Shiradi Champion: Good Luck",
+          "bonusType": "Luck",
+          "value": 3,
+          "target": "All"
+        },
+        {
+          "source": "[F] Completionist",
+          "bonusType": "Feat",
+          "value": 2,
+          "target": "All"
+        },
+        {
+          "source": "[F] Echoing Soul",
+          "bonusType": "Feat",
+          "value": 20,
+          "target": "All"
+        },
+        {
+          "source": "[F] Epic 1: Epic Skills",
+          "bonusType": "Feat",
+          "value": 1,
+          "target": "All"
+        },
+        {
+          "source": "[F] Epic 10: Epic Skills",
+          "bonusType": "Feat",
+          "value": 1,
+          "target": "All"
+        },
+        {
+          "source": "[F] Epic 2: Epic Skills",
+          "bonusType": "Feat",
+          "value": 1,
+          "target": "All"
+        },
+        {
+          "source": "[F] Epic 3: Epic Skills",
+          "bonusType": "Feat",
+          "value": 1,
+          "target": "All"
+        },
+        {
+          "source": "[F] Epic 4: Epic Skills",
+          "bonusType": "Feat",
+          "value": 1,
+          "target": "All"
+        },
+        {
+          "source": "[F] Epic 5: Epic Skills",
+          "bonusType": "Feat",
+          "value": 1,
+          "target": "All"
+        },
+        {
+          "source": "[F] Epic 6: Epic Skills",
+          "bonusType": "Feat",
+          "value": 1,
+          "target": "All"
+        },
+        {
+          "source": "[F] Epic 7: Epic Skills",
+          "bonusType": "Feat",
+          "value": 1,
+          "target": "All"
+        },
+        {
+          "source": "[F] Epic 8: Epic Skills",
+          "bonusType": "Feat",
+          "value": 1,
+          "target": "All"
+        },
+        {
+          "source": "[F] Epic 9: Epic Skills",
+          "bonusType": "Feat",
+          "value": 1,
           "target": "All"
         },
         {
@@ -5964,13 +5868,13 @@
         {
           "source": "Strength modifier",
           "bonusType": "(untyped)",
-          "value": 10
+          "value": 9
         }
       ]
     },
     "listen": {
-      "total": 68,
-      "appliedCount": 23,
+      "total": 65,
+      "appliedCount": 22,
       "dominatedCount": 1,
       "sources": [
         {
@@ -6076,12 +5980,6 @@
           "target": "All"
         },
         {
-          "source": "[F] Racial Completionist",
-          "bonusType": "Feat",
-          "value": 2,
-          "target": "All"
-        },
-        {
           "source": "[F] Scion of the Ethereal Plane",
           "bonusType": "Feat",
           "value": 4,
@@ -6108,13 +6006,13 @@
         {
           "source": "Wisdom modifier",
           "bonusType": "(untyped)",
-          "value": 9
+          "value": 8
         }
       ]
     },
     "move_silently": {
-      "total": 67,
-      "appliedCount": 20,
+      "total": 64,
+      "appliedCount": 19,
       "dominatedCount": 1,
       "sources": [
         {
@@ -6202,12 +6100,6 @@
           "target": "All"
         },
         {
-          "source": "[F] Racial Completionist",
-          "bonusType": "Feat",
-          "value": 2,
-          "target": "All"
-        },
-        {
           "source": "[F] Scion of the Ethereal Plane",
           "bonusType": "Feat",
           "value": 4,
@@ -6234,7 +6126,7 @@
         {
           "source": "Dexterity modifier",
           "bonusType": "(untyped)",
-          "value": 15
+          "value": 14
         }
       ]
     },
@@ -6263,8 +6155,8 @@
       ]
     },
     "repair": {
-      "total": 117,
-      "appliedCount": 25,
+      "total": 114,
+      "appliedCount": 24,
       "dominatedCount": 1,
       "sources": [
         {
@@ -6364,12 +6256,6 @@
           "target": "All"
         },
         {
-          "source": "[F] Racial Completionist",
-          "bonusType": "Feat",
-          "value": 2,
-          "target": "All"
-        },
-        {
           "source": "[F] Scion of the Ethereal Plane",
           "bonusType": "Feat",
           "value": 4,
@@ -6402,7 +6288,7 @@
         {
           "source": "Intelligence modifier",
           "bonusType": "(untyped)",
-          "value": 31
+          "value": 30
         },
         {
           "source": "Ranks (23)",
@@ -6417,8 +6303,8 @@
       ]
     },
     "search": {
-      "total": 96,
-      "appliedCount": 25,
+      "total": 93,
+      "appliedCount": 24,
       "dominatedCount": 1,
       "sources": [
         {
@@ -6524,12 +6410,6 @@
           "target": "All"
         },
         {
-          "source": "[F] Racial Completionist",
-          "bonusType": "Feat",
-          "value": 2,
-          "target": "All"
-        },
-        {
           "source": "[F] Scion of the Ethereal Plane",
           "bonusType": "Feat",
           "value": 4,
@@ -6562,7 +6442,7 @@
         {
           "source": "Intelligence modifier",
           "bonusType": "(untyped)",
-          "value": 31
+          "value": 30
         },
         {
           "source": "Ranks (1)",
@@ -6572,8 +6452,8 @@
       ]
     },
     "spellcraft": {
-      "total": 133,
-      "appliedCount": 26,
+      "total": 130,
+      "appliedCount": 25,
       "dominatedCount": 1,
       "sources": [
         {
@@ -6673,12 +6553,6 @@
           "target": "All"
         },
         {
-          "source": "[F] Racial Completionist",
-          "bonusType": "Feat",
-          "value": 2,
-          "target": "All"
-        },
-        {
           "source": "[F] Scion of the Ethereal Plane",
           "bonusType": "Feat",
           "value": 4,
@@ -6717,7 +6591,7 @@
         {
           "source": "Intelligence modifier",
           "bonusType": "(untyped)",
-          "value": 31
+          "value": 30
         },
         {
           "source": "Ranks (23)",
@@ -6732,8 +6606,8 @@
       ]
     },
     "spot": {
-      "total": 77,
-      "appliedCount": 26,
+      "total": 74,
+      "appliedCount": 25,
       "dominatedCount": 1,
       "sources": [
         {
@@ -6851,12 +6725,6 @@
           "target": "All"
         },
         {
-          "source": "[F] Racial Completionist",
-          "bonusType": "Feat",
-          "value": 2,
-          "target": "All"
-        },
-        {
           "source": "[F] Scion of the Ethereal Plane",
           "bonusType": "Feat",
           "value": 4,
@@ -6889,12 +6757,126 @@
         {
           "source": "Wisdom modifier",
           "bonusType": "(untyped)",
-          "value": 9
+          "value": 8
         }
       ]
     },
     "swim": {
-      "total": 61,
+      "total": 58,
+      "appliedCount": 18,
+      "dominatedCount": 1,
+      "sources": [
+        {
+          "source": "[A] Trinket: Legendary Heartshard → Sapphire of Greater Heroism",
+          "bonusType": "Morale",
+          "value": 4,
+          "target": "All"
+        },
+        {
+          "source": "[D] Shiradi Champion: Shiradi Champion: Good Luck",
+          "bonusType": "Luck",
+          "value": 3,
+          "target": "All"
+        },
+        {
+          "source": "[F] Completionist",
+          "bonusType": "Feat",
+          "value": 2,
+          "target": "All"
+        },
+        {
+          "source": "[F] Echoing Soul",
+          "bonusType": "Feat",
+          "value": 20,
+          "target": "All"
+        },
+        {
+          "source": "[F] Epic 1: Epic Skills",
+          "bonusType": "Feat",
+          "value": 1,
+          "target": "All"
+        },
+        {
+          "source": "[F] Epic 10: Epic Skills",
+          "bonusType": "Feat",
+          "value": 1,
+          "target": "All"
+        },
+        {
+          "source": "[F] Epic 2: Epic Skills",
+          "bonusType": "Feat",
+          "value": 1,
+          "target": "All"
+        },
+        {
+          "source": "[F] Epic 3: Epic Skills",
+          "bonusType": "Feat",
+          "value": 1,
+          "target": "All"
+        },
+        {
+          "source": "[F] Epic 4: Epic Skills",
+          "bonusType": "Feat",
+          "value": 1,
+          "target": "All"
+        },
+        {
+          "source": "[F] Epic 5: Epic Skills",
+          "bonusType": "Feat",
+          "value": 1,
+          "target": "All"
+        },
+        {
+          "source": "[F] Epic 6: Epic Skills",
+          "bonusType": "Feat",
+          "value": 1,
+          "target": "All"
+        },
+        {
+          "source": "[F] Epic 7: Epic Skills",
+          "bonusType": "Feat",
+          "value": 1,
+          "target": "All"
+        },
+        {
+          "source": "[F] Epic 8: Epic Skills",
+          "bonusType": "Feat",
+          "value": 1,
+          "target": "All"
+        },
+        {
+          "source": "[F] Epic 9: Epic Skills",
+          "bonusType": "Feat",
+          "value": 1,
+          "target": "All"
+        },
+        {
+          "source": "[F] Scion of the Ethereal Plane",
+          "bonusType": "Feat",
+          "value": 4,
+          "target": "All"
+        },
+        {
+          "source": "[Guild] Otto's Irresistible Dancehall",
+          "bonusType": "Guild",
+          "value": 3,
+          "target": "Swim"
+        },
+        {
+          "source": "[PL] Past Life: Martial Sphere: Skill Mastery ×3",
+          "bonusType": "Stacking",
+          "value": 3,
+          "target": "All"
+        },
+        {
+          "source": "Strength modifier",
+          "bonusType": "(untyped)",
+          "value": 9
+        }
+      ]
+    },
+    "tumble": {
+      "total": 64,
       "appliedCount": 19,
       "dominatedCount": 1,
       "sources": [
@@ -6983,132 +6965,6 @@
           "target": "All"
         },
         {
-          "source": "[F] Racial Completionist",
-          "bonusType": "Feat",
-          "value": 2,
-          "target": "All"
-        },
-        {
-          "source": "[F] Scion of the Ethereal Plane",
-          "bonusType": "Feat",
-          "value": 4,
-          "target": "All"
-        },
-        {
-          "source": "[Guild] Otto's Irresistible Dancehall",
-          "bonusType": "Guild",
-          "value": 3,
-          "target": "Swim"
-        },
-        {
-          "source": "[PL] Past Life: Martial Sphere: Skill Mastery ×3",
-          "bonusType": "Stacking",
-          "value": 3,
-          "target": "All"
-        },
-        {
-          "source": "Strength modifier",
-          "bonusType": "(untyped)",
-          "value": 10
-        }
-      ]
-    },
-    "tumble": {
-      "total": 67,
-      "appliedCount": 20,
-      "dominatedCount": 1,
-      "sources": [
-        {
-          "source": "[A] Trinket: Legendary Heartshard → Sapphire of Greater Heroism",
-          "bonusType": "Morale",
-          "value": 4,
-          "target": "All"
-        },
-        {
-          "source": "[D] Shiradi Champion: Shiradi Champion: Good Luck",
-          "bonusType": "Luck",
-          "value": 3,
-          "target": "All"
-        },
-        {
-          "source": "[F] Completionist",
-          "bonusType": "Feat",
-          "value": 2,
-          "target": "All"
-        },
-        {
-          "source": "[F] Echoing Soul",
-          "bonusType": "Feat",
-          "value": 20,
-          "target": "All"
-        },
-        {
-          "source": "[F] Epic 1: Epic Skills",
-          "bonusType": "Feat",
-          "value": 1,
-          "target": "All"
-        },
-        {
-          "source": "[F] Epic 10: Epic Skills",
-          "bonusType": "Feat",
-          "value": 1,
-          "target": "All"
-        },
-        {
-          "source": "[F] Epic 2: Epic Skills",
-          "bonusType": "Feat",
-          "value": 1,
-          "target": "All"
-        },
-        {
-          "source": "[F] Epic 3: Epic Skills",
-          "bonusType": "Feat",
-          "value": 1,
-          "target": "All"
-        },
-        {
-          "source": "[F] Epic 4: Epic Skills",
-          "bonusType": "Feat",
-          "value": 1,
-          "target": "All"
-        },
-        {
-          "source": "[F] Epic 5: Epic Skills",
-          "bonusType": "Feat",
-          "value": 1,
-          "target": "All"
-        },
-        {
-          "source": "[F] Epic 6: Epic Skills",
-          "bonusType": "Feat",
-          "value": 1,
-          "target": "All"
-        },
-        {
-          "source": "[F] Epic 7: Epic Skills",
-          "bonusType": "Feat",
-          "value": 1,
-          "target": "All"
-        },
-        {
-          "source": "[F] Epic 8: Epic Skills",
-          "bonusType": "Feat",
-          "value": 1,
-          "target": "All"
-        },
-        {
-          "source": "[F] Epic 9: Epic Skills",
-          "bonusType": "Feat",
-          "value": 1,
-          "target": "All"
-        },
-        {
-          "source": "[F] Racial Completionist",
-          "bonusType": "Feat",
-          "value": 2,
-          "target": "All"
-        },
-        {
           "source": "[F] Scion of the Ethereal Plane",
           "bonusType": "Feat",
           "value": 4,
@@ -7135,7 +6991,7 @@
         {
           "source": "Dexterity modifier",
           "bonusType": "(untyped)",
-          "value": 15
+          "value": 14
         }
       ]
     },

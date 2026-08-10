@@ -12,8 +12,8 @@
       "maxCasterLevel": 19,
       "maxTargetCap": 6,
       "casterLevelUsed": 26,
-      "dpc": 44090.65,
-      "standaloneDPS": 11022.66
+      "dpc": 43996.18,
+      "standaloneDPS": 10999.05
     },
     {
       "id": "Arcane Trickster::Force Missiles",
@@ -26,8 +26,8 @@
       "maxCasterLevel": 20,
       "maxTargetCap": 1,
       "casterLevelUsed": 27,
-      "dpc": 76787.75,
-      "standaloneDPS": 19196.94
+      "dpc": 76620.73,
+      "standaloneDPS": 19155.18
     },
     {
       "id": "Arcane Trickster::Frost Lance",
@@ -40,8 +40,8 @@
       "maxCasterLevel": 11,
       "maxTargetCap": 1,
       "casterLevelUsed": 18,
-      "dpc": 40378.64,
-      "standaloneDPS": 10094.66
+      "dpc": 40291.1,
+      "standaloneDPS": 10072.77
     },
     {
       "id": "Arcane Trickster::Magic Missile",
@@ -54,8 +54,8 @@
       "maxCasterLevel": 20,
       "maxTargetCap": 1,
       "casterLevelUsed": 27,
-      "dpc": 84057.53,
-      "standaloneDPS": 42028.76
+      "dpc": 83874.34,
+      "standaloneDPS": 41937.17
     },
     {
       "id": "Arcane Trickster::Scorching Ray",
@@ -68,8 +68,8 @@
       "maxCasterLevel": 11,
       "maxTargetCap": 1,
       "casterLevelUsed": 18,
-      "dpc": 65455.81,
-      "standaloneDPS": 32727.91
+      "dpc": 65312.52,
+      "standaloneDPS": 32656.26
     },
     {
       "id": "clickie::Arcane Trickster::ATArmsOfTheTrickster",
@@ -82,8 +82,8 @@
       "maxCasterLevel": 0,
       "maxTargetCap": 1,
       "casterLevelUsed": 27,
-      "dpc": 38443.37,
-      "standaloneDPS": 1281.45
+      "dpc": 38361.33,
+      "standaloneDPS": 1278.71
     },
     {
       "id": "clickie::Arcane Trickster::ATEyePoke",
@@ -96,8 +96,8 @@
       "maxCasterLevel": 0,
       "maxTargetCap": 1,
       "casterLevelUsed": 27,
-      "dpc": 38443.37,
-      "standaloneDPS": 3844.34
+      "dpc": 38361.33,
+      "standaloneDPS": 3836.13
     },
     {
       "id": "clickie::Arcane Trickster::ATHelpingHand",
@@ -110,8 +110,8 @@
       "maxCasterLevel": 0,
       "maxTargetCap": 1,
       "casterLevelUsed": 27,
-      "dpc": 38443.37,
-      "standaloneDPS": 640.72
+      "dpc": 38361.33,
+      "standaloneDPS": 639.36
     },
     {
       "id": "clickie::Arcane Trickster::ATMageHandSlap",
@@ -124,8 +124,8 @@
       "maxCasterLevel": 0,
       "maxTargetCap": 1,
       "casterLevelUsed": 27,
-      "dpc": 38443.37,
-      "standaloneDPS": 3844.34
+      "dpc": 38361.33,
+      "standaloneDPS": 3836.13
     },
     {
       "id": "clickie::Bladeforged::BladeforgedPowerOfTheForge",
@@ -138,8 +138,8 @@
       "maxCasterLevel": 0,
       "maxTargetCap": 1,
       "casterLevelUsed": 27,
-      "dpc": 38443.37,
-      "standaloneDPS": 1281.45
+      "dpc": 38361.33,
+      "standaloneDPS": 1278.71
     },
     {
       "id": "clickie::Dire Thaumaturge::DireEfficiency",
@@ -152,8 +152,8 @@
       "maxCasterLevel": 0,
       "maxTargetCap": 1,
       "casterLevelUsed": 27,
-      "dpc": 38443.37,
-      "standaloneDPS": 640.72
+      "dpc": 38361.33,
+      "standaloneDPS": 639.36
     },
     {
       "id": "clickie::Dire Thaumaturge::DirePotency",
@@ -166,8 +166,8 @@
       "maxCasterLevel": 0,
       "maxTargetCap": 1,
       "casterLevelUsed": 27,
-      "dpc": 38443.37,
-      "standaloneDPS": 640.72
+      "dpc": 38361.33,
+      "standaloneDPS": 639.36
     },
     {
       "id": "clickie::Dire Thaumaturge::DirePower",
@@ -180,8 +180,8 @@
       "maxCasterLevel": 0,
       "maxTargetCap": 1,
       "casterLevelUsed": 27,
-      "dpc": 38443.37,
-      "standaloneDPS": 640.72
+      "dpc": 38361.33,
+      "standaloneDPS": 639.36
     },
     {
       "id": "clickie::Dread Adversary::DAReapersDeadlyStrikes",
@@ -194,8 +194,8 @@
       "maxCasterLevel": 0,
       "maxTargetCap": 1,
       "casterLevelUsed": 27,
-      "dpc": 38443.37,
-      "standaloneDPS": 640.72
+      "dpc": 38361.33,
+      "standaloneDPS": 639.36
     },
     {
       "id": "clickie::Dread Adversary::DAReapersImbuement",
@@ -208,8 +208,8 @@
       "maxCasterLevel": 0,
       "maxTargetCap": 1,
       "casterLevelUsed": 27,
-      "dpc": 38443.37,
-      "standaloneDPS": 640.72
+      "dpc": 38361.33,
+      "standaloneDPS": 639.36
     },
     {
       "id": "clickie::Dread Adversary::DAReapersStrike",
@@ -222,8 +222,8 @@
       "maxCasterLevel": 0,
       "maxTargetCap": 1,
       "casterLevelUsed": 27,
-      "dpc": 38443.37,
-      "standaloneDPS": 640.72
+      "dpc": 38361.33,
+      "standaloneDPS": 639.36
     },
     {
       "id": "clickie::Falconry::FalconActionBoostSprint",
@@ -236,8 +236,8 @@
       "maxCasterLevel": 0,
       "maxTargetCap": 1,
       "casterLevelUsed": 27,
-      "dpc": 38443.37,
-      "standaloneDPS": 1281.45
+      "dpc": 38361.33,
+      "standaloneDPS": 1278.71
     },
     {
       "id": "clickie::Grim Barricade::GrimReapersLuck",
@@ -250,8 +250,8 @@
       "maxCasterLevel": 0,
       "maxTargetCap": 1,
       "casterLevelUsed": 27,
-      "dpc": 38443.37,
-      "standaloneDPS": 640.72
+      "dpc": 38361.33,
+      "standaloneDPS": 639.36
     },
     {
       "id": "clickie::Grim Barricade::GrimReapersResistance",
@@ -264,8 +264,8 @@
       "maxCasterLevel": 0,
       "maxTargetCap": 1,
       "casterLevelUsed": 27,
-      "dpc": 38443.37,
-      "standaloneDPS": 640.72
+      "dpc": 38361.33,
+      "standaloneDPS": 639.36
     },
     {
       "id": "clickie::Grim Barricade::GrimReapersSteadfastness",
@@ -278,8 +278,8 @@
       "maxCasterLevel": 0,
       "maxTargetCap": 1,
       "casterLevelUsed": 27,
-      "dpc": 38443.37,
-      "standaloneDPS": 640.72
+      "dpc": 38361.33,
+      "standaloneDPS": 639.36
     },
     {
       "id": "clickie::Machrotechnic::MachroHammerTime",
@@ -292,8 +292,8 @@
       "maxCasterLevel": 0,
       "maxTargetCap": 1,
       "casterLevelUsed": 27,
-      "dpc": 38443.37,
-      "standaloneDPS": 2562.89
+      "dpc": 38361.33,
+      "standaloneDPS": 2557.42
     },
     {
       "id": "clickie::Mechanic::MechCore2",
@@ -306,8 +306,8 @@
       "maxCasterLevel": 0,
       "maxTargetCap": 1,
       "casterLevelUsed": 27,
-      "dpc": 38443.37,
-      "standaloneDPS": 1281.45
+      "dpc": 38361.33,
+      "standaloneDPS": 1278.71
     },
     {
       "id": "clickie::Mechanic::MechLegShot",
@@ -320,8 +320,8 @@
       "maxCasterLevel": 0,
       "maxTargetCap": 1,
       "casterLevelUsed": 27,
-      "dpc": 38443.37,
-      "standaloneDPS": 6407.23
+      "dpc": 38361.33,
+      "standaloneDPS": 6393.56
     },
     {
       "id": "clickie::Mechanic::MechOozeFlask",
@@ -334,8 +334,8 @@
       "maxCasterLevel": 0,
       "maxTargetCap": 1,
       "casterLevelUsed": 27,
-      "dpc": 38443.37,
-      "standaloneDPS": 3203.61
+      "dpc": 38361.33,
+      "standaloneDPS": 3196.78
     },
     {
       "id": "clickie::Mechanic::MechThunderstone",
@@ -348,8 +348,8 @@
       "maxCasterLevel": 0,
       "maxTargetCap": 1,
       "casterLevelUsed": 27,
-      "dpc": 38443.37,
-      "standaloneDPS": 3203.61
+      "dpc": 38361.33,
+      "standaloneDPS": 3196.78
     },
     {
       "id": "sla::Arcane Initiate::[F] Past Life: Arcane Initiate",
@@ -362,8 +362,8 @@
       "maxCasterLevel": 20,
       "maxTargetCap": 1,
       "casterLevelUsed": 27,
-      "dpc": 138221.71,
-      "standaloneDPS": 69110.86
+      "dpc": 137918.64,
+      "standaloneDPS": 68959.32
     },
     {
       "id": "sla::Magic Missile::[E] Arcane Trickster: Arcane Trickster: Stolen Spell I → Stolen Spell - Magic Missile",
@@ -376,8 +376,8 @@
       "maxCasterLevel": 20,
       "maxTargetCap": 1,
       "casterLevelUsed": 27,
-      "dpc": 84057.53,
-      "standaloneDPS": 21014.38
+      "dpc": 83874.34,
+      "standaloneDPS": 20968.59
     },
     {
       "id": "sla::Nightmare Lance::[D] Shadowdancer: Shadowdancer: Epic Strike → Nightmare Lance",
@@ -390,8 +390,8 @@
       "maxCasterLevel": 30,
       "maxTargetCap": 100,
       "casterLevelUsed": 27,
-      "dpc": 50365.41,
-      "standaloneDPS": 6295.68
+      "dpc": 50257.13,
+      "standaloneDPS": 6282.14
     },
     {
       "id": "sla::Reconstruct::[E] Bladeforged: Bladeforged: Communion of Scribing",
@@ -404,8 +404,8 @@
       "maxCasterLevel": 15,
       "maxTargetCap": 1,
       "casterLevelUsed": 22,
-      "dpc": 38757.65,
-      "standaloneDPS": 6459.61
+      "dpc": 38674.73,
+      "standaloneDPS": 6445.79
     },
     {
       "id": "sla::Soundburst::[E] Arcane Trickster: Arcane Trickster: Stolen Spell II → Stolen Spell - Sound Burst",
@@ -418,8 +418,8 @@
       "maxCasterLevel": 20,
       "maxTargetCap": 100,
       "casterLevelUsed": 27,
-      "dpc": 41027.76,
-      "standaloneDPS": 2051.39
+      "dpc": 40945.72,
+      "standaloneDPS": 2047.29
     },
     {
       "id": "utility::Wellspring of Power",
@@ -432,21 +432,21 @@
       "maxCasterLevel": 0,
       "maxTargetCap": 1,
       "casterLevelUsed": 27,
-      "dpc": 38443.37,
-      "standaloneDPS": 213.57
+      "dpc": 38361.33,
+      "standaloneDPS": 213.12
     }
   ],
   "melee": {
-    "avgPerHit": 461.13,
-    "avgBaseDamage": 165.05,
-    "avgScaledDamage": 417.58,
+    "avgPerHit": 458.35,
+    "avgBaseDamage": 164.05,
+    "avgScaledDamage": 415.05,
     "critThreatFaces": 3,
     "critChance": 0.15,
     "critMultOnAll": 2,
     "critMultOn1920": 2,
     "totalW": 11.45,
     "damageStat": "DEX",
-    "damageStatMod": 15,
+    "damageStatMod": 14,
     "meleePower": 153,
     "doublestrike": 37,
     "mhAttacksPerMin": 103.5,
@@ -454,8 +454,8 @@
     "effectiveMHPerMin": 141.79,
     "effectiveOHPerMin": 0,
     "totalEffectivePerMin": 141.79,
-    "mhDPS": 1089.78,
+    "mhDPS": 1083.2,
     "ohDPS": 0,
-    "totalAutoDPS": 1089.78
+    "totalAutoDPS": 1083.2
   }
 }

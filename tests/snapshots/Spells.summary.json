@@ -16,16 +16,16 @@
   "withDC": 245,
   "withEffects": 106,
   "metamagicCounts": {
-    "enlarge": 291,
-    "quicken": 590,
-    "extend": 154,
+    "enlarge": 284,
+    "quicken": 591,
+    "extend": 143,
     "accelerate": 56,
-    "empower": 252,
-    "empowerHealing": 32,
-    "maximize": 257,
-    "heighten": 239,
-    "embolden": 167,
-    "intensify": 184
+    "empower": 253,
+    "empowerHealing": 33,
+    "intensify": 244,
+    "maximize": 258,
+    "embolden": 226,
+    "heighten": 234
   },
   "sample": {
     "magicMissile": {
@@ -64,6 +64,7 @@
       "icon": "Sleep",
       "school": "Enchantment",
       "metamagic": {
+        "embolden": true,
         "enlarge": true,
         "heighten": true,
         "quicken": true
