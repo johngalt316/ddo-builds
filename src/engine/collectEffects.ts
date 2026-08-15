@@ -98,8 +98,14 @@ function mergeAARequirements(
  *  grant flows through to the inherited bonuses. */
 function mergeRequirements(
   a: DDORequirements,
-  b: DDORequirements,
+  b: DDORequirements | undefined,
 ): DDORequirements {
+  // `b` is typed non-optional upstream, but item-buff catalog effects
+  // (itemBuffs.json) omit their requirements block entirely — a GrantFeat buff
+  // such as FeatQuickDraw on the Attunement Gauntlets arrives here with `b`
+  // undefined, and spreading `...b.allOf` crashed the whole engine. Mirror
+  // mergeAARequirements above: a missing block adds no gates.
+  if (!b) return a;
   return {
     allOf:  [...a.allOf,  ...b.allOf],
     oneOf:  [...a.oneOf,  ...b.oneOf],

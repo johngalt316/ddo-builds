@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useBuildStore } from '@/store/buildStore';
 import { loadAllItems, itemRecordToGearItem, type ItemRecord } from '@/utils/itemCatalog';
+import { resolveEquipSlot } from './equipSlot';
 import type { GearSlot } from '@/types/build';
 import styles from './FindGearDialog.module.css';
 
@@ -10,6 +11,11 @@ interface Props {
   /** Pre-select the slot filter (using the canonical item-slot tag, e.g. "Helmet"
    *  or "Weapon1"). Pass `undefined` for "Any". */
   initialSlot?: string;
+  /** The build-side slot the user clicked, if any. When set and the picked item
+   *  can occupy it, the item is equipped THERE — this is what distinguishes
+   *  Ring1 from Ring2 and MainHand from OffHand. Undefined for the toolbar's
+   *  "any" search, which falls back to the item's primary slot. */
+  targetSlot?: GearSlot;
 }
 
 const RESULT_LIMIT = 200;
@@ -24,26 +30,6 @@ const SLOT_LABELS: Record<string, string> = {
   Weapon1: 'Main Hand', Weapon2: 'Off Hand',
   Quiver: 'Quiver', Ring: 'Ring',
 };
-
-/**
- * Map a canonical item slot tag → the build-side GearSlot to equip to.
- * For two-slot weapons / rings the user clicks an item — we pick the
- * primary slot. They can move it to the other slot via the regular
- * ItemPickerDialog if needed.
- */
-function primaryGearSlot(slots: string[]): GearSlot | null {
-  if (slots.includes('Weapon1')) return 'MainHand';
-  if (slots.includes('Weapon2')) return 'OffHand';
-  if (slots.includes('Ring')) return 'Ring1';
-  const s = slots[0];
-  if (!s) return null;
-  if (s === 'Helmet' || s === 'Goggles' || s === 'Necklace' || s === 'Trinket'
-   || s === 'Cloak'  || s === 'Belt'    || s === 'Bracers'  || s === 'Gloves'
-   || s === 'Boots'  || s === 'Armor'   || s === 'Quiver'   || s === 'Arrow') {
-    return s as GearSlot;
-  }
-  return null;
-}
 
 /**
  * Match the item's buffs against a free-text query. Each whitespace-separated
@@ -63,7 +49,7 @@ function itemMatchesBuffQuery(item: ItemRecord, words: string[]): boolean {
   return words.every(w => buffStrings.some(s => s.includes(w)));
 }
 
-export function FindGearDialog({ open, onClose, initialSlot }: Props) {
+export function FindGearDialog({ open, onClose, initialSlot, targetSlot }: Props) {
   const equipItem = useBuildStore(s => s.equipItem);
 
   const [records, setRecords] = useState<ItemRecord[] | null>(null);
@@ -136,7 +122,7 @@ export function FindGearDialog({ open, onClose, initialSlot }: Props) {
   if (!open) return null;
 
   function handlePick(item: ItemRecord) {
-    const target = primaryGearSlot(item.slots);
+    const target = resolveEquipSlot(item.slots, targetSlot);
     if (!target) return;
     equipItem(target, itemRecordToGearItem(item, target));
     onClose();
