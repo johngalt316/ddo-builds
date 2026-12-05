@@ -340,14 +340,14 @@ Does not affect bosses. (Cost 1 Rage. Cooldown: 30 seconds)</Description>
     <EnhancementTreeItem>
       <Name>Ravager: Hate</Name>
       <InternalName>RavHate</InternalName>
-      <Description>Deals: +[10/20/30]% Damage
+      <Description>Deals: +30% Damage
 Melee Attack: Generates extra threat.
 Cooldown: 6 seconds</Description>
       <Icon>RavHate</Icon>
       <XPosition>1</XPosition>
       <YPosition>1</YPosition>
       <CostPerRank size="1">1</CostPerRank>
-      <Ranks>3</Ranks>
+      <Ranks>1</Ranks>
       <MinSpent>1</MinSpent>
       <Clickie />
       <ArrowUp />
@@ -381,13 +381,13 @@ Cooldown: 6 seconds</Description>
     <EnhancementTreeItem>
       <Name>Ravager: Barbarian Power Attack</Name>
       <InternalName>RavBarbarianPowerAttack</InternalName>
-      <Description>Your Power Attack feat does [1/2/3] additional point(s) of bonus damage.
+      <Description>Your Power Attack feat does 3 additional points of bonus damage.
 Damage is doubled when Two Handed Fighting or fighting in an animal form..</Description>
       <Icon>RavBarbarianPowerAttack</Icon>
       <XPosition>3</XPosition>
       <YPosition>1</YPosition>
       <CostPerRank size="1">1</CostPerRank>
-      <Ranks>3</Ranks>
+      <Ranks>1</Ranks>
       <MinSpent>1</MinSpent>
       <Clickie />
       <Requirements>
@@ -404,8 +404,8 @@ Damage is doubled when Two Handed Fighting or fighting in an animal form..</Desc
       <Effect>
         <Type>Weapon_Damage</Type>
         <Bonus>Enhancement</Bonus>
-        <AType>Stacks</AType>
-        <Amount size="3">1 2 3</Amount>
+        <AType>Simple</AType>
+        <Amount size="1">3</Amount>
         <Requirements>
           <RequiresOneOf>
             <Requirement>
@@ -424,8 +424,8 @@ Damage is doubled when Two Handed Fighting or fighting in an animal form..</Desc
         <Type>WeaponDamageBonusClass</Type>
         <Type>WeaponDamageBonusCriticalClass</Type>
         <Bonus>Enhancement</Bonus>
-        <AType>Stacks</AType>
-        <Amount size="3">1 2 3</Amount>
+        <AType>Simple</AType>
+        <Amount size="1">3</Amount>
         <Requirements>
           <RequiresOneOf>
             <Requirement>
@@ -561,15 +561,14 @@ This gain scales with 100% Melee Power</Description>
     <EnhancementTreeItem>
       <Name>Ravager: Cruel Cut</Name>
       <InternalName>RavCruelCut</InternalName>
-      <Description>Melee Attack: Deals [1/2/3]d6 extra constitution damage as long as you damage your target.
-Rank 3: of Cruel Cut now adds +1d6 of additional Constitution Damage for every
-2 Character Levels you have.
+      <Description>Melee Attack: Deals 3d6 extra constitution damage as long as you damage your target.
+Also now adds +1d6 of additional Constitution Damage for every 2 Character Levels you have.
 Cooldown: 6 seconds</Description>
       <Icon>RavCruelCut</Icon>
       <XPosition>3</XPosition>
       <YPosition>2</YPosition>
-      <CostPerRank size="1">1</CostPerRank>
-      <Ranks>3</Ranks>
+      <CostPerRank size="1">2</CostPerRank>
+      <Ranks>1</Ranks>
       <MinSpent>5</MinSpent>
       <Clickie />
       <ArrowUp />
@@ -584,14 +583,14 @@ Cooldown: 6 seconds</Description>
     <EnhancementTreeItem>
       <Name>Ravager: Action Boost: Melee Power</Name>
       <InternalName>RavActionBoostMeleePower</InternalName>
-      <Description>Activate this ability to receive a +[10/20/30] Action Boost bonus to Melee
+      <Description>Activate this ability to receive a +30 Action Boost bonus to Melee
 and Ranged Power for 20 seconds.
 Cooldown: 30 seconds</Description>
       <Icon>RavActionBoostMeleePower</Icon>
       <XPosition>4</XPosition>
       <YPosition>2</YPosition>
-      <CostPerRank size="1">1</CostPerRank>
-      <Ranks>3</Ranks>
+      <CostPerRank size="1">2</CostPerRank>
+      <Ranks>1</Ranks>
       <MinSpent>5</MinSpent>
       <Clickie />
       <Requirements>
@@ -626,14 +625,14 @@ Rank 3: Nearby enemies receive a -2 penalty to all ability scores.</Description>
     <EnhancementTreeItem>
       <Name>Ravager: Slaughter</Name>
       <InternalName>RavSlaughter</InternalName>
-      <Description>Deals: +[50/75/100]% Damage
+      <Description>Deals: +100% Damage
 Melee Attack: Deals high amounts of damage.
 Cooldown: 12 seconds</Description>
       <Icon>RavSlaughter</Icon>
       <XPosition>1</XPosition>
       <YPosition>3</YPosition>
-      <CostPerRank size="1">1</CostPerRank>
-      <Ranks>3</Ranks>
+      <CostPerRank size="1">2</CostPerRank>
+      <Ranks>1</Ranks>
       <MinSpent>10</MinSpent>
       <Clickie />
       <ArrowUp />
@@ -942,11 +941,10 @@ Blood Strength has a one-second cooldown when you kill an enemy.</Description>
         <AType>NotNeeded</AType>
       </Effect>
       <Effect>
-        <Type>Hitpoints</Type>
+        <Type>HitpointsPercent</Type>
         <Bonus>Competence</Bonus>
         <AType>Simple</AType>
         <Amount size="1">25</Amount>
-        <Percent />
         <ApplyAsItemEffect />
       </Effect>
     </EnhancementTreeItem>

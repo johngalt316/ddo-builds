@@ -12,8 +12,8 @@
       "maxCasterLevel": 0,
       "maxTargetCap": 1,
       "casterLevelUsed": 34,
-      "dpc": 330,
-      "standaloneDPS": 5.5
+      "dpc": 275,
+      "standaloneDPS": 4.58
     },
     {
       "id": "clickie::Dire Thaumaturge::DirePower",
@@ -26,8 +26,8 @@
       "maxCasterLevel": 0,
       "maxTargetCap": 1,
       "casterLevelUsed": 34,
-      "dpc": 330,
-      "standaloneDPS": 5.5
+      "dpc": 275,
+      "standaloneDPS": 4.58
     },
     {
       "id": "clickie::Dread Adversary::DAReapersDeadlyStrikes",
@@ -40,8 +40,8 @@
       "maxCasterLevel": 0,
       "maxTargetCap": 1,
       "casterLevelUsed": 34,
-      "dpc": 330,
-      "standaloneDPS": 5.5
+      "dpc": 275,
+      "standaloneDPS": 4.58
     },
     {
       "id": "clickie::Dread Adversary::DAReapersImbuement",
@@ -54,8 +54,8 @@
       "maxCasterLevel": 0,
       "maxTargetCap": 1,
       "casterLevelUsed": 34,
-      "dpc": 330,
-      "standaloneDPS": 5.5
+      "dpc": 275,
+      "standaloneDPS": 4.58
     },
     {
       "id": "clickie::Dread Adversary::DAReapersStrike",
@@ -68,8 +68,8 @@
       "maxCasterLevel": 0,
       "maxTargetCap": 1,
       "casterLevelUsed": 34,
-      "dpc": 330,
-      "standaloneDPS": 5.5
+      "dpc": 275,
+      "standaloneDPS": 4.58
     },
     {
       "id": "clickie::Falconry::FalconActionBoostSprint",
@@ -82,8 +82,8 @@
       "maxCasterLevel": 0,
       "maxTargetCap": 1,
       "casterLevelUsed": 34,
-      "dpc": 330,
-      "standaloneDPS": 11
+      "dpc": 275,
+      "standaloneDPS": 9.17
     },
     {
       "id": "clickie::Grandmaster of Flowers::U51GrandmasterOfFlowersEverythingIsNothing",
@@ -96,8 +96,8 @@
       "maxCasterLevel": 0,
       "maxTargetCap": 1,
       "casterLevelUsed": 34,
-      "dpc": 330,
-      "standaloneDPS": 1.83
+      "dpc": 275,
+      "standaloneDPS": 1.53
     },
     {
       "id": "clickie::Grandmaster of Flowers::U51GrandmasterOfFlowersSplitTheSoul",
@@ -110,8 +110,8 @@
       "maxCasterLevel": 0,
       "maxTargetCap": 1,
       "casterLevelUsed": 34,
-      "dpc": 330,
-      "standaloneDPS": 1.1
+      "dpc": 275,
+      "standaloneDPS": 0.92
     },
     {
       "id": "clickie::Grim Barricade::GrimReapersLuck",
@@ -124,8 +124,8 @@
       "maxCasterLevel": 0,
       "maxTargetCap": 1,
       "casterLevelUsed": 34,
-      "dpc": 330,
-      "standaloneDPS": 5.5
+      "dpc": 275,
+      "standaloneDPS": 4.58
     },
     {
       "id": "clickie::Grim Barricade::GrimReapersResistance",
@@ -138,8 +138,8 @@
       "maxCasterLevel": 0,
       "maxTargetCap": 1,
       "casterLevelUsed": 34,
-      "dpc": 330,
-      "standaloneDPS": 5.5
+      "dpc": 275,
+      "standaloneDPS": 4.58
     },
     {
       "id": "clickie::Grim Barricade::GrimReapersSteadfastness",
@@ -152,8 +152,8 @@
       "maxCasterLevel": 0,
       "maxTargetCap": 1,
       "casterLevelUsed": 34,
-      "dpc": 330,
-      "standaloneDPS": 5.5
+      "dpc": 275,
+      "standaloneDPS": 4.58
     },
     {
       "id": "clickie::Henshin Mystic::HMClearYourMind",
@@ -166,8 +166,8 @@
       "maxCasterLevel": 0,
       "maxTargetCap": 1,
       "casterLevelUsed": 34,
-      "dpc": 330,
-      "standaloneDPS": 16.5
+      "dpc": 275,
+      "standaloneDPS": 13.75
     },
     {
       "id": "clickie::Henshin Mystic::HMCore2",
@@ -180,8 +180,8 @@
       "maxCasterLevel": 0,
       "maxTargetCap": 1,
       "casterLevelUsed": 34,
-      "dpc": 330,
-      "standaloneDPS": 110
+      "dpc": 275,
+      "standaloneDPS": 91.67
     },
     {
       "id": "clickie::Henshin Mystic::HMCore3",
@@ -194,8 +194,8 @@
       "maxCasterLevel": 0,
       "maxTargetCap": 1,
       "casterLevelUsed": 34,
-      "dpc": 330,
-      "standaloneDPS": 5.5
+      "dpc": 275,
+      "standaloneDPS": 4.58
     },
     {
       "id": "clickie::Henshin Mystic::HMMysticKata",
@@ -208,8 +208,8 @@
       "maxCasterLevel": 0,
       "maxTargetCap": 1,
       "casterLevelUsed": 34,
-      "dpc": 330,
-      "standaloneDPS": 36.67
+      "dpc": 275,
+      "standaloneDPS": 30.56
     },
     {
       "id": "clickie::Henshin Mystic::HMPorousSoul",
@@ -222,8 +222,8 @@
       "maxCasterLevel": 0,
       "maxTargetCap": 1,
       "casterLevelUsed": 34,
-      "dpc": 330,
-      "standaloneDPS": 55
+      "dpc": 275,
+      "standaloneDPS": 45.83
     },
     {
       "id": "clickie::Shintao::ShintaoCore5",
@@ -236,8 +236,8 @@
       "maxCasterLevel": 0,
       "maxTargetCap": 1,
       "casterLevelUsed": 34,
-      "dpc": 330,
-      "standaloneDPS": 1.83
+      "dpc": 275,
+      "standaloneDPS": 1.53
     },
     {
       "id": "clickie::Shintao::ShintaoFistsOfLight",
@@ -250,8 +250,8 @@
       "maxCasterLevel": 0,
       "maxTargetCap": 1,
       "casterLevelUsed": 34,
-      "dpc": 330,
-      "standaloneDPS": 110
+      "dpc": 275,
+      "standaloneDPS": 91.67
     },
     {
       "id": "clickie::Shintao::ShintaoHandOfHealing",
@@ -264,8 +264,8 @@
       "maxCasterLevel": 0,
       "maxTargetCap": 1,
       "casterLevelUsed": 34,
-      "dpc": 330,
-      "standaloneDPS": 36.67
+      "dpc": 275,
+      "standaloneDPS": 30.56
     },
     {
       "id": "clickie::Shintao::ShintaoJadeStrike",
@@ -278,8 +278,8 @@
       "maxCasterLevel": 0,
       "maxTargetCap": 1,
       "casterLevelUsed": 34,
-      "dpc": 330,
-      "standaloneDPS": 22
+      "dpc": 275,
+      "standaloneDPS": 18.33
     },
     {
       "id": "clickie::Shintao::ShintaoKukanDo",
@@ -292,8 +292,8 @@
       "maxCasterLevel": 0,
       "maxTargetCap": 1,
       "casterLevelUsed": 34,
-      "dpc": 330,
-      "standaloneDPS": 22
+      "dpc": 275,
+      "standaloneDPS": 18.33
     },
     {
       "id": "clickie::Shintao::ShintaoQuickStrike",
@@ -306,8 +306,8 @@
       "maxCasterLevel": 0,
       "maxTargetCap": 1,
       "casterLevelUsed": 34,
-      "dpc": 330,
-      "standaloneDPS": 27.5
+      "dpc": 275,
+      "standaloneDPS": 22.92
     },
     {
       "id": "clickie::Shintao::ShintaoTombOfJade",
@@ -320,8 +320,8 @@
       "maxCasterLevel": 0,
       "maxTargetCap": 1,
       "casterLevelUsed": 34,
-      "dpc": 330,
-      "standaloneDPS": 5.5
+      "dpc": 275,
+      "standaloneDPS": 4.58
     },
     {
       "id": "sla::Drifting Lotus::[D] Grandmaster of Flowers: Grandmaster of Flowers: Grandmaster Strikes → Drifting Lotus",
@@ -334,8 +334,8 @@
       "maxCasterLevel": 30,
       "maxTargetCap": 100,
       "casterLevelUsed": 30,
-      "dpc": 1122.54,
-      "standaloneDPS": 74.84
+      "dpc": 935.45,
+      "standaloneDPS": 62.36
     }
   ],
   "melee": {

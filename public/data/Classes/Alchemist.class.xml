@@ -146,59 +146,34 @@ are subject to arcane spell failure.</Description>
       <Level>1</Level>
     </ClassSpell>
     <ClassSpell>
-      <Name>Vial of Acid</Name>
-      <Cost>2</Cost>
-      <Level>1</Level>
-      <MaxCasterLevel>10</MaxCasterLevel>
-    </ClassSpell>
-    <ClassSpell>
-      <Name>Vial of Flame</Name>
-      <Cost>2</Cost>
-      <Level>1</Level>
-      <MaxCasterLevel>10</MaxCasterLevel>
-    </ClassSpell>
-    <ClassSpell>
-      <Name>Vial of Frost</Name>
-      <Cost>2</Cost>
-      <Level>1</Level>
-      <MaxCasterLevel>10</MaxCasterLevel>
-    </ClassSpell>
-    <ClassSpell>
-      <Name>Vial of Sparks</Name>
-      <Cost>2</Cost>
-      <Level>1</Level>
-      <MaxCasterLevel>10</MaxCasterLevel>
-    </ClassSpell>
-    <ClassSpell>
-      <Name>Vial of Venom</Name>
-      <Cost>2</Cost>
-      <Level>1</Level>
-      <MaxCasterLevel>10</MaxCasterLevel>
-    </ClassSpell>
-    <ClassSpell>
       <Name>Vial Smash: Acid</Name>
-      <Cost>4</Cost>
+      <Cost>2</Cost>
       <Level>1</Level>
-    </ClassSpell>
-    <ClassSpell>
-      <Name>Vial Smash: Cold</Name>
-      <Cost>4</Cost>
-      <Level>1</Level>
-    </ClassSpell>
-    <ClassSpell>
-      <Name>Vial Smash: Electric</Name>
-      <Cost>4</Cost>
-      <Level>1</Level>
+      <MaxCasterLevel>20</MaxCasterLevel>
     </ClassSpell>
     <ClassSpell>
       <Name>Vial Smash: Fire</Name>
-      <Cost>4</Cost>
+      <Cost>2</Cost>
       <Level>1</Level>
+      <MaxCasterLevel>20</MaxCasterLevel>
+    </ClassSpell>
+    <ClassSpell>
+      <Name>Vial Smash: Cold</Name>
+      <Cost>2</Cost>
+      <Level>1</Level>
+      <MaxCasterLevel>20</MaxCasterLevel>
+    </ClassSpell>
+    <ClassSpell>
+      <Name>Vial Smash: Electric</Name>
+      <Cost>2</Cost>
+      <Level>1</Level>
+      <MaxCasterLevel>20</MaxCasterLevel>
     </ClassSpell>
     <ClassSpell>
       <Name>Vial Smash: Poison</Name>
-      <Cost>4</Cost>
+      <Cost>2</Cost>
       <Level>1</Level>
+      <MaxCasterLevel>20</MaxCasterLevel>
     </ClassSpell>
     <!--Level 2 Spells-->
     <ClassSpell>

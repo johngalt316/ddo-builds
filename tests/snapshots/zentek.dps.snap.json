@@ -1,5 +1,5 @@
 {
-  "abilityCount": 14,
+  "abilityCount": 13,
   "abilities": [
     {
       "id": "clickie::Battle Engineer::BECausticShot",
@@ -12,8 +12,8 @@
       "maxCasterLevel": 0,
       "maxTargetCap": 1,
       "casterLevelUsed": 24,
-      "dpc": 1742.23,
-      "standaloneDPS": 290.37
+      "dpc": 1388.08,
+      "standaloneDPS": 231.35
     },
     {
       "id": "clickie::Battle Engineer::BEShatterDefenses",
@@ -26,8 +26,8 @@
       "maxCasterLevel": 0,
       "maxTargetCap": 1,
       "casterLevelUsed": 24,
-      "dpc": 1742.23,
-      "standaloneDPS": 58.07
+      "dpc": 1388.08,
+      "standaloneDPS": 46.27
     },
     {
       "id": "clickie::Dire Thaumaturge::DirePower",
@@ -40,8 +40,8 @@
       "maxCasterLevel": 0,
       "maxTargetCap": 1,
       "casterLevelUsed": 24,
-      "dpc": 1742.23,
-      "standaloneDPS": 29.04
+      "dpc": 1388.08,
+      "standaloneDPS": 23.13
     },
     {
       "id": "clickie::Dread Adversary::DAReapersStrike",
@@ -54,8 +54,8 @@
       "maxCasterLevel": 0,
       "maxTargetCap": 1,
       "casterLevelUsed": 24,
-      "dpc": 1742.23,
-      "standaloneDPS": 29.04
+      "dpc": 1388.08,
+      "standaloneDPS": 23.13
     },
     {
       "id": "clickie::Fatesinger::U51FatesingerDiscord",
@@ -68,8 +68,8 @@
       "maxCasterLevel": 0,
       "maxTargetCap": 1,
       "casterLevelUsed": 24,
-      "dpc": 1742.23,
-      "standaloneDPS": 116.15
+      "dpc": 1388.08,
+      "standaloneDPS": 92.54
     },
     {
       "id": "clickie::Grim Barricade::GrimReapersLuck",
@@ -82,8 +82,8 @@
       "maxCasterLevel": 0,
       "maxTargetCap": 1,
       "casterLevelUsed": 24,
-      "dpc": 1742.23,
-      "standaloneDPS": 29.04
+      "dpc": 1388.08,
+      "standaloneDPS": 23.13
     },
     {
       "id": "clickie::Grim Barricade::GrimReapersResistance",
@@ -96,8 +96,8 @@
       "maxCasterLevel": 0,
       "maxTargetCap": 1,
       "casterLevelUsed": 24,
-      "dpc": 1742.23,
-      "standaloneDPS": 29.04
+      "dpc": 1388.08,
+      "standaloneDPS": 23.13
     },
     {
       "id": "clickie::Grim Barricade::GrimReapersSteadfastness",
@@ -110,22 +110,8 @@
       "maxCasterLevel": 0,
       "maxTargetCap": 1,
       "casterLevelUsed": 24,
-      "dpc": 1742.23,
-      "standaloneDPS": 29.04
-    },
-    {
-      "id": "clickie::Inquisitive::InquisitiveNoHoldsBarred",
-      "name": "Inquisitive: No Holds Barred",
-      "source": "sla",
-      "school": "",
-      "cost": 0,
-      "cooldown": 30,
-      "castTime": 0.5,
-      "maxCasterLevel": 0,
-      "maxTargetCap": 1,
-      "casterLevelUsed": 24,
-      "dpc": 1742.23,
-      "standaloneDPS": 58.07
+      "dpc": 1388.08,
+      "standaloneDPS": 23.13
     },
     {
       "id": "clickie::Inquisitive::InquisitiveWhatFirst",
@@ -138,8 +124,8 @@
       "maxCasterLevel": 0,
       "maxTargetCap": 1,
       "casterLevelUsed": 24,
-      "dpc": 1742.23,
-      "standaloneDPS": 290.37
+      "dpc": 1388.08,
+      "standaloneDPS": 231.35
     },
     {
       "id": "clickie::War Soul::WarSoulCore1",
@@ -152,8 +138,8 @@
       "maxCasterLevel": 0,
       "maxTargetCap": 1,
       "casterLevelUsed": 24,
-      "dpc": 1742.23,
-      "standaloneDPS": 145.19
+      "dpc": 1388.08,
+      "standaloneDPS": 115.67
     },
     {
       "id": "clickie::War Soul::WSDivineMight",
@@ -166,8 +152,8 @@
       "maxCasterLevel": 0,
       "maxTargetCap": 1,
       "casterLevelUsed": 24,
-      "dpc": 1742.23,
-      "standaloneDPS": 87.11
+      "dpc": 1388.08,
+      "standaloneDPS": 69.4
     },
     {
       "id": "sla::Hunt's End::[D] Shiradi Champion: Shiradi Champion: Beguile or Hunt's End → Hunt's End",
@@ -180,8 +166,8 @@
       "maxCasterLevel": 0,
       "maxTargetCap": 1,
       "casterLevelUsed": 24,
-      "dpc": 1742.23,
-      "standaloneDPS": 193.58
+      "dpc": 1388.08,
+      "standaloneDPS": 154.23
     },
     {
       "id": "sla::The Pluck of a String::[D] Fatesinger: Fatesinger: Epic Strike → The Pluck of a String",
@@ -194,8 +180,8 @@
       "maxCasterLevel": 30,
       "maxTargetCap": 1,
       "casterLevelUsed": 24,
-      "dpc": 2926.27,
-      "standaloneDPS": 585.25
+      "dpc": 2335.32,
+      "standaloneDPS": 467.06
     }
   ],
   "melee": {

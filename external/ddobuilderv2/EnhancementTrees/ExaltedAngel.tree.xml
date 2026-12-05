@@ -16,9 +16,7 @@
     <EnhancementTreeItem>
       <Name>Exalted Angel: Astral Touch</Name>
       <InternalName>U51ExaltedAngelCore1</InternalName>
-      <Description>You gain the Magical Training feat.
-
-Each core ability in this tree, including this one, grants the following:
+      <Description>Each core ability in this tree, including this one, grants the following:
 
 +1 Epic bonus to all Spell DCs
 +50 Maximum Spell Points
@@ -35,12 +33,6 @@ Each core ability in this tree, including this one, grants the following:
           <Value>20</Value>
         </Requirement>
       </Requirements>
-      <Effect>
-        <Type>GrantFeat</Type>
-        <Bonus>Destiny</Bonus>
-        <Item>Magical Training</Item>
-        <AType>NotNeeded</AType>
-      </Effect>
       <Effect>
         <Type>SpellPoints</Type>
         <Bonus>Destiny</Bonus>
@@ -1468,11 +1460,16 @@ Metamagic, it does not grant the Feat itself.</Description>
               <Item>Empower Healing Spell</Item>
             </Requirement>
           </Requirements>
+          <Effect>
+            <Type>MetamagicCostEmpowerHealing</Type>
+            <Bonus>Destiny</Bonus>
+            <AType>Simple</AType>
+            <Amount size="1">-10</Amount>
+          </Effect>
         </EnhancementSelection>
         <EnhancementSelection>
           <Name>Epic Improved Intensify</Name>
           <Description>The Intensify Metamagic no longer costs Spell Points.
-+5 Fire, Light, Positive, Alignment, and Universal Spell Power.
 Note that this ability only reduces the Spell Point cost to zero for the related
 Metamagic, it does not grant the Feat itself.</Description>
           <Icon>MetamagicAttunementIIIntensify</Icon>
@@ -1484,23 +1481,10 @@ Metamagic, it does not grant the Feat itself.</Description>
             </Requirement>
           </Requirements>
           <Effect>
-            <Type>SpellPower</Type>
-            <Bonus>Destiny</Bonus>
-            <Item>Positive</Item>
-            <Item>Fire</Item>
-            <Item>Light/Alignment</Item>
-            <Item>Chaos</Item>
-            <Item>Evil</Item>
-            <Item>Good</Item>
-            <Item>Lawful</Item>
-            <AType>Simple</AType>
-            <Amount size="1">5</Amount>
-          </Effect>
-          <Effect>
-            <Type>UniversalSpellPower</Type>
+            <Type>MetamagicCostIntensify</Type>
             <Bonus>Destiny</Bonus>
             <AType>Simple</AType>
-            <Amount size="1">5</Amount>
+            <Amount size="1">-15</Amount>
           </Effect>
         </EnhancementSelection>
       </Selector>

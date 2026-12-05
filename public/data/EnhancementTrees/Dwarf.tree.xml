@@ -225,19 +225,19 @@ Rank 3: Heroism</Description>
         <EnhancementSelection>
           <Name>Axe Training</Name>
           <Description>+1 to hit and damage with battle axes, dwarven waraxes, hand axes, throwing axes,
-and greataxes. While using dwarven waraxe, +5% Strikethrough</Description>
+and greataxes. While using dwarven waraxe, +5% Strikethrough Chance.</Description>
           <Icon>DwarfAxeTraining</Icon>
           <CostPerRank size="1">2</CostPerRank>
           <Effect>
             <Type>Weapon_AttackAndDamage</Type>
             <Bonus>Enhancement</Bonus>
-            <AType>Simple</AType>
-            <Amount size="1">1</Amount>
             <Item>Battle Axe</Item>
             <Item>Dwarven Axe</Item>
             <Item>Hand Axe</Item>
             <Item>Great Axe</Item>
             <Item>Throwing Axe</Item>
+            <AType>Simple</AType>
+            <Amount size="1">1</Amount>
           </Effect>
           <Effect>
             <Type>Strikethrough</Type>
@@ -254,20 +254,21 @@ and greataxes. While using dwarven waraxe, +5% Strikethrough</Description>
         </EnhancementSelection>
         <EnhancementSelection>
           <Name>Pick and Hammer Training</Name>
-          <Description>+1 to hit and damage with Heavy Picks, Light Hammer, Light Picks, Mauls, Throwing Hammers, and Warhammers.</Description>
+          <Description>+1 to hit and damage with heavy picks, light hammer, light picks, mauls,
+throwing hammers, and warhammers.</Description>
           <Icon>DwarfPickAndHammerTraining</Icon>
           <CostPerRank size="1">2</CostPerRank>
           <Effect>
             <Type>Weapon_AttackAndDamage</Type>
             <Bonus>Enhancement</Bonus>
-            <AType>Simple</AType>
-            <Amount size="1">1</Amount>
             <Item>Heavy Pick</Item>
             <Item>Light Hammer</Item>
             <Item>Light Pick</Item>
             <Item>Maul</Item>
             <Item>Throwing Hammer</Item>
             <Item>Warhammer</Item>
+            <AType>Simple</AType>
+            <Amount size="1">1</Amount>
           </Effect>
         </EnhancementSelection>
       </Selector>
@@ -364,9 +365,8 @@ Rank 3: +5% Quality bonus to Maximum Hitpoints</Description>
         <Amount size="3">1 2 3</Amount>
       </Effect>
       <Effect>
-        <Type>Hitpoints</Type>
+        <Type>HitpointsPercent</Type>
         <Bonus>Quality</Bonus>
-        <Percent />
         <Rank>3</Rank>
         <AType>Simple</AType>
         <Amount size="1">5</Amount>
@@ -394,7 +394,8 @@ Rank 3: +5% Quality bonus to Maximum Hitpoints</Description>
         <EnhancementSelection>
           <Name>Axe Training</Name>
           <Description>+1 to hit and damage with battle axes, dwarven waraxes, hand axes, throwing axes,
-and greataxes. While using dwarven waraxe, +5% Strikethrough</Description>
+and greataxes. +1 to hit and +2 damage with great axes.
+While using dwarven waraxe, +5% Strikethrough Chance.</Description>
           <Icon>DwarfAxeTraining</Icon>
           <CostPerRank size="1">2</CostPerRank>
           <Requirements>
@@ -407,13 +408,26 @@ and greataxes. While using dwarven waraxe, +5% Strikethrough</Description>
           <Effect>
             <Type>Weapon_AttackAndDamage</Type>
             <Bonus>Enhancement</Bonus>
-            <AType>Simple</AType>
-            <Amount size="1">1</Amount>
             <Item>Battle Axe</Item>
             <Item>Dwarven Axe</Item>
             <Item>Hand Axe</Item>
-            <Item>Great Axe</Item>
             <Item>Throwing Axe</Item>
+            <AType>Simple</AType>
+            <Amount size="1">1</Amount>
+          </Effect>
+          <Effect>
+            <Type>Weapon_Attack</Type>
+            <Bonus>Enhancement</Bonus>
+            <Item>Great Axe</Item>
+            <AType>Simple</AType>
+            <Amount size="1">1</Amount>
+          </Effect>
+          <Effect>
+            <Type>Weapon_Damage</Type>
+            <Bonus>Enhancement</Bonus>
+            <Item>Great Axe</Item>
+            <AType>Simple</AType>
+            <Amount size="1">2</Amount>
           </Effect>
           <Effect>
             <Type>Strikethrough</Type>
@@ -430,7 +444,9 @@ and greataxes. While using dwarven waraxe, +5% Strikethrough</Description>
         </EnhancementSelection>
         <EnhancementSelection>
           <Name>Pick and Hammer Training</Name>
-          <Description>+1 to hit and damage with Heavy Picks, Light Hammer, Light Picks, Throwing Hammers, and Warhammers. +1 to hit and +2 damage with Mauls.</Description>
+          <Description>
++1 to hit and damage with heavy picks, light hammer, light picks, throwing hammers,
+and Warhammers. +1 to hit and +2 damage with Mauls.</Description>
           <Icon>DwarfPickAndHammerTraining</Icon>
           <CostPerRank size="1">2</CostPerRank>
           <Requirements>
@@ -443,14 +459,27 @@ and greataxes. While using dwarven waraxe, +5% Strikethrough</Description>
           <Effect>
             <Type>Weapon_AttackAndDamage</Type>
             <Bonus>Enhancement</Bonus>
-            <AType>Simple</AType>
-            <Amount size="1">1</Amount>
             <Item>Heavy Pick</Item>
             <Item>Light Hammer</Item>
             <Item>Light Pick</Item>
-            <Item>Maul</Item>
             <Item>Throwing Hammer</Item>
             <Item>Warhammer</Item>
+            <AType>Simple</AType>
+            <Amount size="1">1</Amount>
+          </Effect>
+          <Effect>
+            <Type>Weapon_Attack</Type>
+            <Bonus>Enhancement</Bonus>
+            <Item>Maul</Item>
+            <AType>Simple</AType>
+            <Amount size="1">1</Amount>
+          </Effect>
+          <Effect>
+            <Type>Weapon_Damage</Type>
+            <Bonus>Enhancement</Bonus>
+            <Item>Maul</Item>
+            <AType>Simple</AType>
+            <Amount size="1">2</Amount>
           </Effect>
         </EnhancementSelection>
       </Selector>
@@ -539,15 +568,15 @@ Cooldown: 1 minute.</Description>
     <EnhancementTreeItem>
       <Name>Dwarf: Stand Like Stone</Name>
       <InternalName>DwarfStandLikeStone</InternalName>
-      <Description>Action Boost: For [12/15/20] seconds you gain +[10/20/30] Balance,
-Physical Resistance Rating, and stacking Energy Resistance, but have a 20% penalty
-to movement speed, sink in water, and cannot fly.
+      <Description>Action Boost: For 20 seconds you gain +30 Balance, Physical Resistance Rating,
+and stacking Energy Resistance, but have a 20% penalty to movement speed,
+sink in water, and cannot fly.
 Cooldown: 3 minutes.</Description>
       <Icon>DwarfStandLikeStone</Icon>
       <XPosition>2</XPosition>
       <YPosition>3</YPosition>
-      <CostPerRank size="1">1</CostPerRank>
-      <Ranks>3</Ranks>
+      <CostPerRank size="1">2</CostPerRank>
+      <Ranks>1</Ranks>
       <MinSpent>10</MinSpent>
       <Clickie />
       <ArrowUp />
@@ -581,9 +610,9 @@ Cooldown: 3 minutes.</Description>
       <Selector>
         <EnhancementSelection>
           <Name>Axe Training</Name>
-          <Description>+1 to hit and damage with battle axes, dwarven waraxes, hand axes, throwing axes,
-and greataxes. While using dwarven waraxe, +5% Strikethrough. You gain Dwarven Axe
-as a Favored Weapon.</Description>
+          <Description>+1 to hit and damage with battle axes, dwarven waraxes, hand axes, great axes,
+and throwing axes. While using dwarven waraxe, +5% Strikethrough Chance.
+You gain Dwarven Axe as a Favored Weapon.</Description>
           <Icon>DwarfAxeTraining</Icon>
           <CostPerRank size="1">2</CostPerRank>
           <Requirements>
@@ -596,13 +625,13 @@ as a Favored Weapon.</Description>
           <Effect>
             <Type>Weapon_AttackAndDamage</Type>
             <Bonus>Enhancement</Bonus>
-            <AType>Simple</AType>
-            <Amount size="1">1</Amount>
             <Item>Battle Axe</Item>
             <Item>Dwarven Axe</Item>
             <Item>Hand Axe</Item>
             <Item>Great Axe</Item>
             <Item>Throwing Axe</Item>
+            <AType>Simple</AType>
+            <Amount size="1">1</Amount>
           </Effect>
           <Effect>
             <Type>Strikethrough</Type>
@@ -626,7 +655,8 @@ as a Favored Weapon.</Description>
         </EnhancementSelection>
         <EnhancementSelection>
           <Name>Pick and Hammer Training</Name>
-          <Description>+1 to hit and damage with Heavy Picks, Light Hammer, Light Picks, Mauls, Throwing Hammers, and Warhammers.</Description>
+          <Description>+1 to hit and damage with heavy picks, light hammer, light picks, mauls,
+throwing hammers, and warhammers.</Description>
           <Icon>DwarfPickAndHammerTraining</Icon>
           <CostPerRank size="1">2</CostPerRank>
           <Requirements>
@@ -639,21 +669,21 @@ as a Favored Weapon.</Description>
           <Effect>
             <Type>Weapon_AttackAndDamage</Type>
             <Bonus>Enhancement</Bonus>
-            <AType>Simple</AType>
-            <Amount size="1">1</Amount>
             <Item>Heavy Pick</Item>
             <Item>Light Hammer</Item>
             <Item>Light Pick</Item>
             <Item>Maul</Item>
             <Item>Throwing Hammer</Item>
             <Item>Warhammer</Item>
+            <AType>Simple</AType>
+            <Amount size="1">1</Amount>
           </Effect>
         </EnhancementSelection>
       </Selector>
     </EnhancementTreeItem>
     <EnhancementTreeItem>
       <InternalName>DwarfFavoredEnemies</InternalName>
-      <Name>Duergar: Favored Enemies</Name>
+      <Name>Dwarf: Favored Enemies</Name>
       <Description>Select a Favored Enemy of Dwarves.</Description>
       <Icon>DuergarFavoredEnemies</Icon>
       <XPosition>4</XPosition>
@@ -665,7 +695,7 @@ as a Favored Weapon.</Description>
         <EnhancementSelection>
           <Name>Favored Enemy: Giant</Name>
           <Description>You deal extra damage to giants</Description>
-          <Icon>FavoredEnemyGiant</Icon>
+          <Icon>DuergarFavoredEnemyGiant</Icon>
           <CostPerRank size="1">2</CostPerRank>
           <Requirements>
             <RequiresNoneOf>
@@ -685,7 +715,7 @@ as a Favored Weapon.</Description>
         <EnhancementSelection>
           <Name>Favored Enemy: Monstrous Humanoid</Name>
           <Description>You deal extra damage to monstrous humanoids</Description>
-          <Icon>FavoredEnemyMonstrousHumanoid</Icon>
+          <Icon>DuergarFavoredEnemyMonstrousHumanoid</Icon>
           <CostPerRank size="1">2</CostPerRank>
           <Requirements>
             <RequiresNoneOf>
@@ -705,7 +735,7 @@ as a Favored Weapon.</Description>
         <EnhancementSelection>
           <Name>Favored Enemy: Vermin</Name>
           <Description>You deal extra damage to vermin</Description>
-          <Icon>FavoredEnemyVermin</Icon>
+          <Icon>DuergarFavoredEnemyVermin</Icon>
           <CostPerRank size="1">2</CostPerRank>
           <Requirements>
             <RequiresNoneOf>
@@ -888,34 +918,34 @@ and +10% Strikethrough Chance.</Description>
           <Effect>
             <Type>Weapon_AttackAndDamage</Type>
             <Bonus>Enhancement</Bonus>
-            <AType>Simple</AType>
-            <Amount size="1">1</Amount>
             <Item>Battle Axe</Item>
             <Item>Hand Axe</Item>
             <Item>Throwing Axe</Item>
+            <AType>Simple</AType>
+            <Amount size="1">1</Amount>
           </Effect>
           <Effect>
             <Type>Weapon_Attack</Type>
             <Bonus>Enhancement</Bonus>
-            <AType>Simple</AType>
-            <Amount size="1">1</Amount>
             <Item>Dwarven Axe</Item>
             <Item>Great Axe</Item>
+            <AType>Simple</AType>
+            <Amount size="1">1</Amount>
           </Effect>
           <Effect>
             <Type>Weapon_Damage</Type>
             <Bonus>Enhancement</Bonus>
-            <AType>Simple</AType>
-            <Amount size="1">2</Amount>
             <Item>Dwarven Axe</Item>
             <Item>Great Axe</Item>
+            <AType>Simple</AType>
+            <Amount size="1">2</Amount>
           </Effect>
           <Effect>
             <Type>Weapon_CriticalRange</Type>
             <Bonus>Competence</Bonus>
+            <Item>Dwarven Axe</Item>
             <AType>Simple</AType>
             <Amount size="1">1</Amount>
-            <Item>Dwarven Axe</Item>
             <ApplyAsItemEffect />
           </Effect>
           <Effect>
@@ -933,9 +963,9 @@ and +10% Strikethrough Chance.</Description>
         </EnhancementSelection>
         <EnhancementSelection>
           <Name>Pick and Hammer Training</Name>
-          <Description>+1 to hit and damage with Heavy Picks, Light Hammer, Light Picks, Throwing Hammers, and Warhammers.
-+1 to hit and +2 damage with Mauls.
-While using a Heavy Pick or Warhammer, +1 Competence Bonus to Critical Threat Range.</Description>
+          <Description>+1 to hit and damage with heavy picks, light hammer, light picks, throwing hammers,
+and warhammers. +1 to hit and +2 damage with Mauls. While using a Heavy Pick or
+Warhammer, +1 Competence Bonus to Critical Threat Range.</Description>
           <Icon>DwarfPickAndHammerTraining</Icon>
           <CostPerRank size="1">2</CostPerRank>
           <Requirements>
@@ -948,35 +978,35 @@ While using a Heavy Pick or Warhammer, +1 Competence Bonus to Critical Threat Ra
           <Effect>
             <Type>Weapon_AttackAndDamage</Type>
             <Bonus>Enhancement</Bonus>
-            <AType>Simple</AType>
-            <Amount size="1">1</Amount>
             <Item>Heavy Pick</Item>
             <Item>Light Hammer</Item>
             <Item>Light Pick</Item>
             <Item>Throwing Hammer</Item>
             <Item>Warhammer</Item>
+            <AType>Simple</AType>
+            <Amount size="1">1</Amount>
           </Effect>
           <Effect>
             <Type>Weapon_Attack</Type>
             <Bonus>Enhancement</Bonus>
+            <Item>Maul</Item>
             <AType>Simple</AType>
             <Amount size="1">1</Amount>
-            <Item>Maul</Item>
           </Effect>
           <Effect>
             <Type>Weapon_Damage</Type>
             <Bonus>Enhancement</Bonus>
+            <Item>Maul</Item>
             <AType>Simple</AType>
             <Amount size="1">2</Amount>
-            <Item>Maul</Item>
           </Effect>
           <Effect>
             <Type>Weapon_CriticalRange</Type>
             <Bonus>Competence</Bonus>
-            <AType>Simple</AType>
-            <Amount size="1">1</Amount>
             <Item>Heavy Pick</Item>
             <Item>Warhammer</Item>
+            <AType>Simple</AType>
+            <Amount size="1">1</Amount>
             <ApplyAsItemEffect />
           </Effect>
         </EnhancementSelection>

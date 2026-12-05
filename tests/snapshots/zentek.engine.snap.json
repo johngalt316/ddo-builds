@@ -2,7 +2,9 @@
   "diagnostics": {
     "unmatchedFeats": [],
     "unmatchedTrees": [],
-    "unmatchedEnhancements": [],
+    "unmatchedEnhancements": [
+      "Inquisitive/InquisitiveNoHoldsBarred"
+    ],
     "unmatchedItemBuffs": [],
     "unmatchedSets": [],
     "unmatchedAugments": [],
@@ -12,9 +14,9 @@
       "Slider": 2,
       "SliderValue": 3
     },
-    "requirementsFailedCount": 48,
-    "totalSourcedEffects": 816,
-    "totalAppliedBonuses": 1097
+    "requirementsFailedCount": 47,
+    "totalSourcedEffects": 807,
+    "totalAppliedBonuses": 1082
   },
   "abilityScores": {
     "STR": {
@@ -1001,8 +1003,8 @@
     ]
   },
   "rangedPower": {
-    "total": 285,
-    "appliedCount": 51,
+    "total": 280,
+    "appliedCount": 50,
     "dominatedCount": 1,
     "sources": [
       {
@@ -1077,11 +1079,6 @@
       },
       {
         "source": "[E] Inquisitive: Inquisitive: Master Inquisitive",
-        "bonusType": "Enhancement",
-        "value": 5
-      },
-      {
-        "source": "[E] Inquisitive: Inquisitive: No Holds Barred",
         "bonusType": "Enhancement",
         "value": 5
       },
@@ -1310,8 +1307,8 @@
     ]
   },
   "doubleshot": {
-    "total": 132,
-    "appliedCount": 22,
+    "total": 122,
+    "appliedCount": 21,
     "dominatedCount": 1,
     "sources": [
       {
@@ -1358,11 +1355,6 @@
         "source": "[E] Inquisitive: Inquisitive: Inquisitor's Path",
         "bonusType": "Enhancement",
         "value": 15
-      },
-      {
-        "source": "[E] Inquisitive: Inquisitive: No Holds Barred",
-        "bonusType": "Enhancement",
-        "value": 10
       },
       {
         "source": "[E] Vistani Knife Fighter: Vistani: Quick Reflexes",
@@ -1429,7 +1421,7 @@
   },
   "sneakAttackDice": {
     "total": 16,
-    "appliedCount": 10,
+    "appliedCount": 9,
     "dominatedCount": 0,
     "sources": [
       {
@@ -1466,11 +1458,6 @@
         "source": "[D] Shadowdancer: Shadowdancer: The Darkest Luck",
         "bonusType": "Destiny",
         "value": 1
-      },
-      {
-        "source": "[F] Arcane Trickster: Sharp Magic",
-        "bonusType": "Enhancement",
-        "value": 0
       },
       {
         "source": "[F] Arcane Trickster: Sharp Magic",
@@ -1806,7 +1793,7 @@
   },
   "mrr": {
     "total": 85,
-    "appliedCount": 9,
+    "appliedCount": 8,
     "dominatedCount": 1,
     "sources": [
       {
@@ -1840,11 +1827,6 @@
         "value": 0
       },
       {
-        "source": "[F] Magus of the Eclipse: Lunar Studies",
-        "bonusType": "Destiny",
-        "value": 0
-      },
-      {
         "source": "[G] Armor: Legendary University Spellshield's Reinforced Shirt (MagicalSheltering)",
         "bonusType": "Enhancement",
         "value": 36
@@ -1858,14 +1840,9 @@
   },
   "spellResistance": {
     "total": 0,
-    "appliedCount": 2,
+    "appliedCount": 1,
     "dominatedCount": 0,
     "sources": [
-      {
-        "source": "[F] Magus of the Eclipse: Lunar Studies",
-        "bonusType": "Destiny",
-        "value": 0
-      },
       {
         "source": "[F] Magus of the Eclipse: Lunar Studies",
         "bonusType": "Destiny",
@@ -2335,25 +2312,10 @@
     ]
   },
   "universalSpellCriticalChance": {
-    "total": 25,
-    "appliedCount": 5,
+    "total": 10,
+    "appliedCount": 2,
     "dominatedCount": 0,
     "sources": [
-      {
-        "source": "[D] Fatesinger: Fatesinger: Fate Singer's Repertoire → Magical Training",
-        "bonusType": "Feat",
-        "value": 5
-      },
-      {
-        "source": "[D] Shadowdancer: Shadowdancer: Shadow Training → Magical Training",
-        "bonusType": "Feat",
-        "value": 5
-      },
-      {
-        "source": "[D] Shiradi Champion: Shiradi Champion: Fey Favor → Magical Training",
-        "bonusType": "Feat",
-        "value": 5
-      },
       {
         "source": "[F] Artificer 1: Magical Training",
         "bonusType": "Feat",
@@ -2368,9 +2330,15 @@
   },
   "universalSpellCriticalDamage": {
     "total": 0,
-    "appliedCount": 0,
+    "appliedCount": 1,
     "dominatedCount": 0,
-    "sources": []
+    "sources": [
+      {
+        "source": "[F] Archmage: Metamagic Mastery",
+        "bonusType": "Enhancement",
+        "value": 0
+      }
+    ]
   },
   "spellPowers": {
     "Acid": {
@@ -2666,8 +2634,8 @@
       ]
     },
     "Positive": {
-      "total": 379,
-      "appliedCount": 8,
+      "total": 454,
+      "appliedCount": 9,
       "dominatedCount": 0,
       "sources": [
         {
@@ -2698,6 +2666,12 @@
           "source": "[D] Fatesinger: Fatesinger: Pianissimo",
           "bonusType": "Destiny",
           "value": 10,
+          "target": "Positive"
+        },
+        {
+          "source": "[F] Empower Healing Spell",
+          "bonusType": "Feat",
+          "value": 75,
           "target": "Positive"
         },
         {
@@ -2785,170 +2759,170 @@
   },
   "spellCriticalChance": {
     "Acid": {
-      "total": 25,
+      "total": 10,
       "appliedCount": 1,
       "dominatedCount": 0,
       "sources": [
         {
           "source": "Universal Spell Lore",
           "bonusType": "(untyped)",
-          "value": 25,
+          "value": 10,
           "target": "Acid"
         }
       ]
     },
     "Chaos": {
-      "total": 25,
+      "total": 10,
       "appliedCount": 1,
       "dominatedCount": 0,
       "sources": [
         {
           "source": "Universal Spell Lore",
           "bonusType": "(untyped)",
-          "value": 25,
+          "value": 10,
           "target": "Chaos"
         }
       ]
     },
     "Cold": {
-      "total": 25,
+      "total": 10,
       "appliedCount": 1,
       "dominatedCount": 0,
       "sources": [
         {
           "source": "Universal Spell Lore",
           "bonusType": "(untyped)",
-          "value": 25,
+          "value": 10,
           "target": "Cold"
         }
       ]
     },
     "Electric": {
-      "total": 25,
+      "total": 10,
       "appliedCount": 1,
       "dominatedCount": 0,
       "sources": [
         {
           "source": "Universal Spell Lore",
           "bonusType": "(untyped)",
-          "value": 25,
+          "value": 10,
           "target": "Electric"
         }
       ]
     },
     "Evil": {
-      "total": 25,
+      "total": 10,
       "appliedCount": 1,
       "dominatedCount": 0,
       "sources": [
         {
           "source": "Universal Spell Lore",
           "bonusType": "(untyped)",
-          "value": 25,
+          "value": 10,
           "target": "Evil"
         }
       ]
     },
     "Fire": {
-      "total": 25,
+      "total": 10,
       "appliedCount": 1,
       "dominatedCount": 0,
       "sources": [
         {
           "source": "Universal Spell Lore",
           "bonusType": "(untyped)",
-          "value": 25,
+          "value": 10,
           "target": "Fire"
         }
       ]
     },
     "Force": {
-      "total": 25,
+      "total": 10,
       "appliedCount": 1,
       "dominatedCount": 0,
       "sources": [
         {
           "source": "Universal Spell Lore",
           "bonusType": "(untyped)",
-          "value": 25,
+          "value": 10,
           "target": "Force"
         }
       ]
     },
     "Light/Alignment": {
-      "total": 25,
+      "total": 10,
       "appliedCount": 1,
       "dominatedCount": 0,
       "sources": [
         {
           "source": "Universal Spell Lore",
           "bonusType": "(untyped)",
-          "value": 25,
+          "value": 10,
           "target": "Light/Alignment"
         }
       ]
     },
     "Negative": {
-      "total": 25,
+      "total": 10,
       "appliedCount": 1,
       "dominatedCount": 0,
       "sources": [
         {
           "source": "Universal Spell Lore",
           "bonusType": "(untyped)",
-          "value": 25,
+          "value": 10,
           "target": "Negative"
         }
       ]
     },
     "Poison": {
-      "total": 25,
+      "total": 10,
       "appliedCount": 1,
       "dominatedCount": 0,
       "sources": [
         {
           "source": "Universal Spell Lore",
           "bonusType": "(untyped)",
-          "value": 25,
+          "value": 10,
           "target": "Poison"
         }
       ]
     },
     "Positive": {
-      "total": 25,
+      "total": 10,
       "appliedCount": 1,
       "dominatedCount": 0,
       "sources": [
         {
           "source": "Universal Spell Lore",
           "bonusType": "(untyped)",
-          "value": 25,
+          "value": 10,
           "target": "Positive"
         }
       ]
     },
     "Repair": {
-      "total": 25,
+      "total": 10,
       "appliedCount": 1,
       "dominatedCount": 0,
       "sources": [
         {
           "source": "Universal Spell Lore",
           "bonusType": "(untyped)",
-          "value": 25,
+          "value": 10,
           "target": "Repair"
         }
       ]
     },
     "Sonic": {
-      "total": 25,
+      "total": 10,
       "appliedCount": 1,
       "dominatedCount": 0,
       "sources": [
         {
           "source": "Universal Spell Lore",
           "bonusType": "(untyped)",
-          "value": 25,
+          "value": 10,
           "target": "Sonic"
         }
       ]

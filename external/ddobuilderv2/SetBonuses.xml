@@ -528,10 +528,10 @@
         <AType>Simple</AType>
         <Amount size="1">2</Amount>
         <Item>Light/Alignment</Item>
-      <Item>Chaos</Item>
-      <Item>Evil</Item>
-      <Item>Good</Item>
-      <Item>Lawful</Item>
+        <Item>Chaos</Item>
+        <Item>Evil</Item>
+        <Item>Good</Item>
+        <Item>Lawful</Item>
         <Item>Positive</Item>
       </Effect>
     </Buff>
@@ -557,12 +557,13 @@
     <Icon>EldersKnowledge</Icon>
     <Buff>
       <EquippedCount>2</EquippedCount>
-      <Description>+2% Artifact bonus to Universal Spell Critical Chance.</Description>
+      <Description>+2% Artifact bonus to Spell Critical Chance.</Description>
       <Effect>
-        <Type>UniversalSpellLore</Type>
+        <Type>SpellLore</Type>
         <Bonus>Artifact</Bonus>
         <AType>Simple</AType>
         <Amount size="1">2</Amount>
+        <Item>All</Item>
       </Effect>
     </Buff>
     <Buff>
@@ -845,9 +846,8 @@
       <EquippedCount>2</EquippedCount>
       <Description>+10% Artifact bonus to Armor Class</Description>
       <Effect>
-        <Type>ACBonus</Type>
+        <Type>ACPercent</Type>
         <Bonus>Artifact</Bonus>
-        <Percent />
         <AType>Simple</AType>
         <Amount size="1">10</Amount>
       </Effect>
@@ -983,12 +983,13 @@
     <Icon>EldersKnowledge</Icon>
     <Buff>
       <EquippedCount>2</EquippedCount>
-      <Description>+4% Artifact bonus to Universal Spell Critical Chance</Description>
+      <Description>+4% Artifact bonus to Spell Critical Chance</Description>
       <Effect>
-        <Type>UniversalSpellLore</Type>
+        <Type>SpellLore</Type>
         <Bonus>Artifact</Bonus>
         <AType>Simple</AType>
         <Amount size="1">4</Amount>
+        <Item>All</Item>
       </Effect>
     </Buff>
     <Buff>
@@ -1130,9 +1131,8 @@
       <EquippedCount>2</EquippedCount>
       <Description>+15% Artifact bonus to Armor Class</Description>
       <Effect>
-        <Type>ACBonus</Type>
+        <Type>ACPercent</Type>
         <Bonus>Artifact</Bonus>
-        <Percent />
         <AType>Simple</AType>
         <Amount size="1">15</Amount>
       </Effect>
@@ -1365,12 +1365,13 @@
     <Icon>EldersKnowledge</Icon>
     <Buff>
       <EquippedCount>2</EquippedCount>
-      <Description>+6% Artifact bonus to Universal Spell Critical Chance</Description>
+      <Description>+6% Artifact bonus to Spell Critical Chance</Description>
       <Effect>
-        <Type>UniversalSpellLore</Type>
+        <Type>SpellLore</Type>
         <Bonus>Artifact</Bonus>
         <AType>Simple</AType>
         <Amount size="1">6</Amount>
+        <Item>All</Item>
       </Effect>
     </Buff>
     <Buff>
@@ -1406,12 +1407,13 @@
     <Icon>WrathOfSoraKell</Icon>
     <Buff>
       <EquippedCount>3</EquippedCount>
-      <Description>+20 Artifact bonus to Universal Spell Power</Description>
+      <Description>+20 Artifact bonus to each Spell Power</Description>
       <Effect>
-        <Type>UniversalSpellPower</Type>
+        <Type>SpellPower</Type>
         <Bonus>Artifact</Bonus>
         <AType>Simple</AType>
         <Amount size="1">20</Amount>
+        <Item>All</Item>
       </Effect>
     </Buff>
     <Buff>
@@ -1441,12 +1443,13 @@
     <Icon>WrathOfSoraKell</Icon>
     <Buff>
       <EquippedCount>3</EquippedCount>
-      <Description>+25 Artifact bonus to Universal Spell Power</Description>
+      <Description>+25 Artifact bonus to each Spell Power</Description>
       <Effect>
-        <Type>UniversalSpellPower</Type>
+        <Type>SpellPower</Type>
         <Bonus>Artifact</Bonus>
         <AType>Simple</AType>
         <Amount size="1">25</Amount>
+        <Item>All</Item>
       </Effect>
     </Buff>
     <Buff>
@@ -1816,11 +1819,10 @@
       <EquippedCount>2</EquippedCount>
       <Description>+15% Artifact bonus to Armor Class</Description>
       <Effect>
-        <Type>ACBonus</Type>
+        <Type>ACPercent</Type>
         <Bonus>Artifact</Bonus>
         <AType>Simple</AType>
         <Amount size="1">15</Amount>
-        <Percent />
       </Effect>
     </Buff>
     <Buff>
@@ -2011,7 +2013,7 @@
     <Buff>
       <EquippedCount>2</EquippedCount>
       <Description>Magewright's Quick Wits: Guard proc on physical hit: Chance to gain a 10-second buff
-       of +12 Alchemical bonus to Universal Spell Power.</Description>
+of +12 Alchemical bonus to Universal Spell Power.</Description>
     </Buff>
   </SetBonus>
   <SetBonus>
@@ -2828,12 +2830,13 @@
     <Icon>BeaconOfMagic</Icon>
     <Buff>
       <EquippedCount>3</EquippedCount>
-      <Description>+20 Artifact Bonus to Universal Spell Power.</Description>
+      <Description>+20 Artifact Bonus to each Spell Power.</Description>
       <Effect>
-        <Type>UniversalSpellPower</Type>
+        <Type>SpellPower</Type>
         <Bonus>Artifact</Bonus>
         <AType>Simple</AType>
         <Amount size="1">20</Amount>
+        <Item>All</Item>
       </Effect>
     </Buff>
     <Buff>
@@ -2907,11 +2910,10 @@
       <EquippedCount>3</EquippedCount>
       <Description>+10% Artifact Bonus to Armor Class.</Description>
       <Effect>
-        <Type>ACBonus</Type>
+        <Type>ACPercent</Type>
         <Bonus>Artifact</Bonus>
         <AType>Simple</AType>
         <Amount size="1">10</Amount>
-        <Percent />
       </Effect>
     </Buff>
   </SetBonus>
@@ -3034,12 +3036,13 @@
     </Buff>
     <Buff>
       <EquippedCount>5</EquippedCount>
-      <Description>+10 Profane Bonus to Universal Spell Power.</Description>
+      <Description>+10 Profane Bonus to each Spell Power.</Description>
       <Effect>
-        <Type>UniversalSpellPower</Type>
+        <Type>SpellPower</Type>
         <Bonus>Profane</Bonus>
         <AType>Simple</AType>
         <Amount size="1">10</Amount>
+        <Item>All</Item>
       </Effect>
     </Buff>
   </SetBonus>
@@ -3048,12 +3051,13 @@
     <Icon>BeaconOfMagic</Icon>
     <Buff>
       <EquippedCount>3</EquippedCount>
-      <Description>+25 Artifact bonus to Universal spell power</Description>
+      <Description>+25 Artifact bonus to each spell power</Description>
       <Effect>
-        <Type>UniversalSpellPower</Type>
+        <Type>SpellPower</Type>
         <Bonus>Artifact</Bonus>
         <AType>Simple</AType>
         <Amount size="1">25</Amount>
+        <Item>All</Item>
       </Effect>
     </Buff>
     <Buff>
@@ -3117,11 +3121,10 @@
       <EquippedCount>3</EquippedCount>
       <Description>+15% Artifact bonus to your Armor Class</Description>
       <Effect>
-        <Type>ACBonus</Type>
+        <Type>ACPercent</Type>
         <Bonus>Artifact</Bonus>
         <AType>Simple</AType>
         <Amount size="1">15</Amount>
-        <Percent />
       </Effect>
     </Buff>
   </SetBonus>
@@ -3278,12 +3281,13 @@
     </Buff>
     <Buff>
       <EquippedCount>5</EquippedCount>
-      <Description>+15 Profane Bonus to Universal Spell Power</Description>
+      <Description>+15 Profane Bonus to each Spell Power</Description>
       <Effect>
-        <Type>UniversalSpellPower</Type>
+        <Type>SpellPower</Type>
         <Bonus>Profane</Bonus>
         <AType>Simple</AType>
         <Amount size="1">15</Amount>
+        <Item>All</Item>
       </Effect>
     </Buff>
   </SetBonus>
@@ -3639,12 +3643,13 @@
     <Icon>EsotericInitiate</Icon>
     <Buff>
       <EquippedCount>3</EquippedCount>
-      <Description>+25 Artifact bonus to Universal Spell Power</Description>
+      <Description>+25 Artifact bonus to each Spell Power</Description>
       <Effect>
-        <Type>UniversalSpellPower</Type>
+        <Type>SpellPower</Type>
         <Bonus>Artifact</Bonus>
         <AType>Simple</AType>
         <Amount size="1">25</Amount>
+        <Item>All</Item>
       </Effect>
     </Buff>
     <Buff>
@@ -3756,11 +3761,10 @@
       <EquippedCount>3</EquippedCount>
       <Description>+10% Artifact bonus to Armor Class</Description>
       <Effect>
-        <Type>ACBonus</Type>
+        <Type>ACPercent</Type>
         <Bonus>Artifact</Bonus>
         <AType>Simple</AType>
         <Amount size="1">10</Amount>
-        <Percent />
       </Effect>
     </Buff>
     <Buff>
@@ -4106,11 +4110,10 @@
       <EquippedCount>3</EquippedCount>
       <Description>+15% Artifact bonus to Armor Class</Description>
       <Effect>
-        <Type>ACBonus</Type>
+        <Type>ACPercent</Type>
         <Bonus>Artifact</Bonus>
         <AType>Simple</AType>
         <Amount size="1">15</Amount>
-        <Percent />
       </Effect>
     </Buff>
     <Buff>
@@ -4263,12 +4266,13 @@
     <Icon>EsotericInitiate</Icon>
     <Buff>
       <EquippedCount>3</EquippedCount>
-      <Description>+25 Artifact bonus to Universal Spell Power</Description>
+      <Description>+25 Artifact bonus to each Spell Power</Description>
       <Effect>
-        <Type>UniversalSpellPower</Type>
+        <Type>SpellPower</Type>
         <Bonus>Artifact</Bonus>
         <AType>Simple</AType>
         <Amount size="1">25</Amount>
+         <Item>All</Item>
       </Effect>
     </Buff>
     <Buff>
@@ -4467,12 +4471,13 @@
     </Buff>
     <Buff>
       <EquippedCount>3</EquippedCount>
-      <Description>+25 Artifact bonus to Universal Spell Power</Description>
+      <Description>+25 Artifact bonus to each Spell Power</Description>
       <Effect>
-        <Type>UniversalSpellPower</Type>
+        <Type>SpellPower</Type>
         <Bonus>Artifact</Bonus>
         <AType>Simple</AType>
         <Amount size="1">25</Amount>
+        <Item>All</Item>
       </Effect>
     </Buff>
     <Buff>
@@ -4647,12 +4652,13 @@ Note that the in game description says 40 and tooltip 30, but PRR changes by 20.
     </Buff>
     <Buff>
       <EquippedCount>3</EquippedCount>
-      <Description>+25 Artifact bonus to Universal Spell Power</Description>
+      <Description>+25 Artifact bonus to each Spell Power</Description>
       <Effect>
-        <Type>UniversalSpellPower</Type>
+        <Type>SpellPower</Type>
         <Bonus>Artifact</Bonus>
         <AType>Simple</AType>
         <Amount size="1">25</Amount>
+        <Item>All</Item>
       </Effect>
     </Buff>
     <Buff>
@@ -4739,22 +4745,24 @@ Note that the in game description says 40 and tooltip 30, but PRR changes by 20.
     <Icon>EminenceOfAutumn</Icon>
     <Buff>
       <EquippedCount>2</EquippedCount>
-      <Description>+25 Artifact bonus to Universal Spell Power</Description>
+      <Description>+25 Artifact bonus to each Spell Power</Description>
       <Effect>
-        <Type>UniversalSpellPower</Type>
+        <Type>SpellPower</Type>
         <Bonus>Artifact</Bonus>
         <AType>Simple</AType>
         <Amount size="1">25</Amount>
+         <Item>All</Item>
       </Effect>
     </Buff>
     <Buff>
       <EquippedCount>3</EquippedCount>
-      <Description>+6% Artifact bonus to Universal Spell Critical Chance</Description>
+      <Description>+6% Artifact bonus to each Spell Critical Chance</Description>
       <Effect>
-        <Type>UniversalSpellLore</Type>
+        <Type>SpellLore</Type>
         <Bonus>Artifact</Bonus>
         <AType>Simple</AType>
         <Amount size="1">6</Amount>
+        <Item>All</Item>
       </Effect>
     </Buff>
     <Buff>
@@ -4794,12 +4802,13 @@ Note that the in game description says 40 and tooltip 30, but PRR changes by 20.
     </Buff>
     <Buff>
       <EquippedCount>7</EquippedCount>
-      <Description>+15% Legendary bonus to Universal Spell Critical Damage</Description>
+      <Description>+15% Legendary bonus to each Spell Critical Damage</Description>
       <Effect>
-        <Type>UniversalSpellCriticalDamage</Type>
+        <Type>SpellCriticalDamage</Type>
         <Bonus>Legendary</Bonus>
         <AType>Simple</AType>
         <Amount size="1">15</Amount>
+        <Item>All</Item>
       </Effect>
     </Buff>
   </SetBonus>
@@ -4980,11 +4989,10 @@ Note that the in game description says 40 and tooltip 30, but PRR changes by 20.
       <EquippedCount>4</EquippedCount>
       <Description>+10% Legendary bonus to maximum hitpoints</Description>
       <Effect>
-        <Type>Hitpoints</Type>
+        <Type>HitpointsPercent</Type>
         <Bonus>Legendary</Bonus>
         <AType>Simple</AType>
         <Amount size="1">10</Amount>
-        <Percent />
       </Effect>
     </Buff>
     <Buff>
@@ -5014,11 +5022,10 @@ Note that the in game description says 40 and tooltip 30, but PRR changes by 20.
       <EquippedCount>7</EquippedCount>
       <Description>+15% Artifact bonus to Armor Class</Description>
       <Effect>
-        <Type>ACBonus</Type>
+        <Type>ACPercent</Type>
         <Bonus>Artifact</Bonus>
         <AType>Simple</AType>
         <Amount size="1">15</Amount>
-        <Percent />
       </Effect>
     </Buff>
   </SetBonus>
@@ -5892,9 +5899,8 @@ Note that the in game description says 40 and tooltip 30, but PRR changes by 20.
       <EquippedCount>2</EquippedCount>
       <Description>+5% Artifact bonus Armor Class</Description>
       <Effect>
-        <Type>ACBonus</Type>
+        <Type>ACPercent</Type>
         <Bonus>Artifact</Bonus>
-        <Percent />
         <AType>Simple</AType>
         <Amount size="1">5</Amount>
       </Effect>
@@ -6050,9 +6056,8 @@ Note that the in game description says 40 and tooltip 30, but PRR changes by 20.
       <EquippedCount>2</EquippedCount>
       <Description>+15% Artifact bonus to Armor Class</Description>
       <Effect>
-        <Type>ACBonus</Type>
+        <Type>ACPercent</Type>
         <Bonus>Artifact</Bonus>
-        <Percent />
         <AType>Simple</AType>
         <Amount size="1">15</Amount>
       </Effect>
@@ -6185,11 +6190,10 @@ Note that the in game description says 40 and tooltip 30, but PRR changes by 20.
       <EquippedCount>2</EquippedCount>
       <Description>+10% Artifact bonus to Armor Class</Description>
       <Effect>
-        <Type>ACBonus</Type>
+        <Type>ACPercent</Type>
         <Bonus>Artifact</Bonus>
         <AType>Simple</AType>
         <Amount size="1">10</Amount>
-        <Percent />
       </Effect>
     </Buff>
     <Buff>
@@ -6545,27 +6549,29 @@ Note that the in game description says 40 and tooltip 30, but PRR changes by 20.
     <Icon>DeaconOfTheAuricularSacrarium</Icon>
     <Buff>
       <EquippedCount>3</EquippedCount>
-      <Description>+6% Artifact bonus to Universal Spell Critical Chance</Description>
+      <Description>+6% Artifact bonus to each Spell Critical Chance</Description>
       <Effect>
-        <Type>UniversalSpellLore</Type>
+        <Type>SpellLore</Type>
         <Bonus>Artifact</Bonus>
         <AType>Simple</AType>
         <Amount size="1">6</Amount>
+        <Item>All</Item>
       </Effect>
     </Buff>
     <Buff>
       <EquippedCount>3</EquippedCount>
-      <Description>+25 Artifact bonus to Universal Spell Power</Description>
+      <Description>+25 Artifact bonus to each Spell Power</Description>
       <Effect>
-        <Type>UniversalSpellPower</Type>
+        <Type>SpellPower</Type>
         <Bonus>Artifact</Bonus>
         <AType>Simple</AType>
         <Amount size="1">25</Amount>
+        <Item>All</Item>
       </Effect>
     </Buff>
     <Buff>
       <EquippedCount>3</EquippedCount>
-      <Description>+15% Legendary bonus to Spell Critical Damage</Description>
+      <Description>+15% Legendary bonus to each Spell Critical Damage</Description>
       <Effect>
         <Type>SpellCriticalDamage</Type>
         <Bonus>Legendary</Bonus>
@@ -6602,22 +6608,24 @@ Note that the in game description says 40 and tooltip 30, but PRR changes by 20.
     </Buff>
     <Buff>
       <EquippedCount>3</EquippedCount>
-      <Description>+6% Artifact bonus to Universal Spell Critical Chance</Description>
+      <Description>+6% Artifact bonus to each Spell Critical Chance</Description>
       <Effect>
-        <Type>UniversalSpellLore</Type>
+        <Type>SpellLore</Type>
         <Bonus>Artifact</Bonus>
         <AType>Simple</AType>
         <Amount size="1">6</Amount>
+        <Item>All</Item>
       </Effect>
     </Buff>
     <Buff>
       <EquippedCount>3</EquippedCount>
-      <Description>+25 Artifact bonus to Universal Spell Power</Description>
+      <Description>+25 Artifact bonus to each Spell Power</Description>
       <Effect>
-        <Type>UniversalSpellPower</Type>
+        <Type>SpellPower</Type>
         <Bonus>Artifact</Bonus>
         <AType>Simple</AType>
         <Amount size="1">25</Amount>
+        <Item>All</Item>
       </Effect>
     </Buff>
     <Buff>
@@ -6660,11 +6668,10 @@ Note that the in game description says 40 and tooltip 30, but PRR changes by 20.
       <EquippedCount>3</EquippedCount>
       <Description>+15% Artifact bonus to Armor Class</Description>
       <Effect>
-        <Type>ACBonus</Type>
+        <Type>ACPercent</Type>
         <Bonus>Artifact</Bonus>
         <AType>Simple</AType>
         <Amount size="1">15</Amount>
-        <Percent />
       </Effect>
     </Buff>
     <Buff>
@@ -7245,7 +7252,7 @@ Note that the in game description says 40 and tooltip 30, but PRR changes by 20.
       <Description>+30 Magical Resistance Rating Cap</Description>
       <Effect>
         <Type>MRRCap</Type>
-        <Bonus>Stacking</Bonus>
+        <Bonus>Artifact</Bonus>
         <AType>Simple</AType>
         <Amount size="1">30</Amount>
       </Effect>
@@ -7259,10 +7266,9 @@ Note that the in game description says 40 and tooltip 30, but PRR changes by 20.
       <EquippedCount>3</EquippedCount>
       <Description>+15% Artifact Bonus to Armor Class</Description>
       <Effect>
-        <Type>ACBonus</Type>
-        <Bonus>Stacking</Bonus>
+        <Type>ACPercent</Type>
+        <Bonus>Artifact</Bonus>
         <AType>Simple</AType>
-        <Percent />
         <Amount size="1">15</Amount>
       </Effect>
     </Buff>
@@ -7305,12 +7311,13 @@ Note that the in game description says 40 and tooltip 30, but PRR changes by 20.
     <IgnoreForParse />
     <Buff>
       <EquippedCount>3</EquippedCount>
-      <Description>+25 Artifact bonus to Universal Spell Power</Description>
+      <Description>+25 Artifact bonus to each Spell Power</Description>
       <Effect>
-        <Type>UniversalSpellPower</Type>
+        <Type>SpellPower</Type>
         <Bonus>Artifact</Bonus>
         <AType>Simple</AType>
         <Amount size="1">25</Amount>
+        <Item>All</Item>
       </Effect>
     </Buff>
   </SetBonus>
@@ -7820,7 +7827,7 @@ elemental stance you are in, if any.</Description>
       <EquippedCount>2</EquippedCount>
       <Description>Potency +52</Description>
       <Effect>
-        <Type>UniversalSpellPower</Type>
+        <Type>SpellPower</Type>
         <Bonus>Equipment</Bonus>
         <AType>Simple</AType>
         <Amount size="1">52</Amount>
@@ -7951,22 +7958,24 @@ elemental stance you are in, if any.</Description>
     <Icon>WrathOfSoraKell</Icon>
     <Buff>
       <EquippedCount>3</EquippedCount>
-      <Description>+20 Artifact Universal Spell Power</Description>
+      <Description>+20 Artifact each Spell Power</Description>
       <Effect>
-        <Type>UniversalSpellPower</Type>
+        <Type>SpellPower</Type>
         <Bonus>Artifact</Bonus>
         <AType>Simple</AType>
         <Amount size="1">20</Amount>
+        <Item>All</Item>
       </Effect>
     </Buff>
     <Buff>
       <EquippedCount>3</EquippedCount>
-      <Description>+2% Artifact Universal Spell Lore</Description>
+      <Description>+2% Artifact each Spell Lore</Description>
       <Effect>
-        <Type>UniversalSpellLore</Type>
+        <Type>SpellLore</Type>
         <Bonus>Artifact</Bonus>
         <AType>Simple</AType>
         <Amount size="1">2</Amount>
+         <Item>All</Item>
       </Effect>
     </Buff>
     <Buff>
@@ -8042,32 +8051,35 @@ elemental stance you are in, if any.</Description>
     <Icon>WrathOfSoraKell</Icon>
     <Buff>
       <EquippedCount>3</EquippedCount>
-      <Description>+20 Artifact Universal Spell Power</Description>
+      <Description>+20 Artifact each Spell Power</Description>
       <Effect>
-        <Type>UniversalSpellPower</Type>
+        <Type>SpellPower</Type>
         <Bonus>Artifact</Bonus>
         <AType>Simple</AType>
         <Amount size="1">20</Amount>
+        <Item>All</Item>
       </Effect>
     </Buff>
     <Buff>
       <EquippedCount>3</EquippedCount>
-      <Description>+2% Artifact Universal Spell Lore</Description>
+      <Description>+2% Artifact each Spell Lore</Description>
       <Effect>
-        <Type>UniversalSpellLore</Type>
+        <Type>SpellLore</Type>
         <Bonus>Artifact</Bonus>
         <AType>Simple</AType>
         <Amount size="1">2</Amount>
+        <Item>All</Item>
       </Effect>
     </Buff>
     <Buff>
       <EquippedCount>3</EquippedCount>
-      <Description>+5% Artifact Universal Spell Critical Damage</Description>
+      <Description>+5% Artifact each Spell Critical Damage</Description>
       <Effect>
-        <Type>UniversalSpellCriticalDamage</Type>
+        <Type>SpellCriticalDamage</Type>
         <Bonus>Artifact</Bonus>
         <AType>Simple</AType>
         <Amount size="1">5</Amount>
+        <Item>All</Item>
       </Effect>
     </Buff>
     <Buff>
@@ -8200,12 +8212,13 @@ elemental stance you are in, if any.</Description>
     </Buff>
     <Buff>
       <EquippedCount>3</EquippedCount>
-      <Description>+20 Artifact Universal Spell Power</Description>
+      <Description>+20 Artifact each Spell Power</Description>
       <Effect>
-        <Type>UniversalSpellPower</Type>
+        <Type>SpellPower</Type>
         <Bonus>Artifact</Bonus>
         <AType>Simple</AType>
         <Amount size="1">20</Amount>
+        <Item>All</Item>
       </Effect>
     </Buff>
     <Buff>
@@ -8344,22 +8357,20 @@ elemental stance you are in, if any.</Description>
       <EquippedCount>3</EquippedCount>
       <Description>+5% Artifact Armor Class</Description>
       <Effect>
-        <Type>ACBonus</Type>
+        <Type>ACPercent</Type>
         <Bonus>Artifact</Bonus>
         <AType>Simple</AType>
         <Amount size="1">5</Amount>
-        <Percent />
       </Effect>
     </Buff>
     <Buff>
       <EquippedCount>3</EquippedCount>
       <Description>+5% Legendary Maximum Hitpoints</Description>
       <Effect>
-        <Type>Hitpoints</Type>
+        <Type>HitpointsPercent</Type>
         <Bonus>Legendary</Bonus>
         <AType>Simple</AType>
         <Amount size="1">5</Amount>
-        <Percent />
       </Effect>
     </Buff>
   </SetBonus>
@@ -8485,32 +8496,35 @@ elemental stance you are in, if any.</Description>
     <Icon>WrathOfSoraKell</Icon>
     <Buff>
       <EquippedCount>3</EquippedCount>
-      <Description>+25 Artifact Universal Spell Power</Description>
+      <Description>+25 Artifact each Spell Power</Description>
       <Effect>
-        <Type>UniversalSpellPower</Type>
+        <Type>SpellPower</Type>
         <Bonus>Artifact</Bonus>
         <AType>Simple</AType>
         <Amount size="1">25</Amount>
+        <Item>All</Item>
       </Effect>
     </Buff>
     <Buff>
       <EquippedCount>3</EquippedCount>
-      <Description>+6% Artifact Universal Spell Lore</Description>
+      <Description>+6% Artifact each Spell Lore</Description>
       <Effect>
-        <Type>UniversalSpellLore</Type>
+        <Type>SpellLore</Type>
         <Bonus>Artifact</Bonus>
         <AType>Simple</AType>
         <Amount size="1">6</Amount>
+        <Item>All</Item>
       </Effect>
     </Buff>
     <Buff>
       <EquippedCount>3</EquippedCount>
-      <Description>+15% Artifact Universal Spell Critical Damage</Description>
+      <Description>+15% Artifact each Spell Critical Damage</Description>
       <Effect>
-        <Type>UniversalSpellCriticalDamage</Type>
+        <Type>SpellCriticalDamage</Type>
         <Bonus>Artifact</Bonus>
         <AType>Simple</AType>
         <Amount size="1">15</Amount>
+        <Item>All</Item>
       </Effect>
     </Buff>
     <Buff>
@@ -8575,32 +8589,35 @@ elemental stance you are in, if any.</Description>
     <Icon>WrathOfSoraKell</Icon>
     <Buff>
       <EquippedCount>3</EquippedCount>
-      <Description>+25 Artifact Universal Spell Power</Description>
+      <Description>+25 Artifact each Spell Power</Description>
       <Effect>
-        <Type>UniversalSpellPower</Type>
+        <Type>SpellPower</Type>
         <Bonus>Artifact</Bonus>
         <AType>Simple</AType>
         <Amount size="1">25</Amount>
+        <Item>All</Item>
       </Effect>
     </Buff>
     <Buff>
       <EquippedCount>3</EquippedCount>
-      <Description>+6% Artifact Universal Spell Lore</Description>
+      <Description>+6% Artifact each Spell Lore</Description>
       <Effect>
-        <Type>UniversalSpellLore</Type>
+        <Type>SpellLore</Type>
         <Bonus>Artifact</Bonus>
         <AType>Simple</AType>
         <Amount size="1">6</Amount>
+        <Item>All</Item>
       </Effect>
     </Buff>
     <Buff>
       <EquippedCount>3</EquippedCount>
-      <Description>+15% Artifact Universal Spell Critical Damage</Description>
+      <Description>+15% Artifact each Spell Critical Damage</Description>
       <Effect>
-        <Type>UniversalSpellCriticalDamage</Type>
+        <Type>SpellCriticalDamage</Type>
         <Bonus>Artifact</Bonus>
         <AType>Simple</AType>
         <Amount size="1">15</Amount>
+        <Item>All</Item>
       </Effect>
     </Buff>
     <Buff>
@@ -8733,12 +8750,13 @@ elemental stance you are in, if any.</Description>
     </Buff>
     <Buff>
       <EquippedCount>3</EquippedCount>
-      <Description>+25 Artifact Universal Spell Power</Description>
+      <Description>+25 Artifact each Spell Power</Description>
       <Effect>
-        <Type>UniversalSpellPower</Type>
+        <Type>SpellPower</Type>
         <Bonus>Artifact</Bonus>
         <AType>Simple</AType>
         <Amount size="1">25</Amount>
+        <Item>All</Item>
       </Effect>
     </Buff>
     <Buff>
@@ -8876,22 +8894,20 @@ elemental stance you are in, if any.</Description>
       <EquippedCount>3</EquippedCount>
       <Description>+15% Artifact Armor Class</Description>
       <Effect>
-        <Type>ACBonus</Type>
+        <Type>ACPercent</Type>
         <Bonus>Artifact</Bonus>
         <AType>Simple</AType>
         <Amount size="1">15</Amount>
-        <Percent />
       </Effect>
     </Buff>
     <Buff>
       <EquippedCount>3</EquippedCount>
       <Description>+10% Legendary Maximum Hitpoints</Description>
       <Effect>
-        <Type>Hitpoints</Type>
+        <Type>HitpointsPercent</Type>
         <Bonus>Legendary</Bonus>
         <AType>Simple</AType>
         <Amount size="1">10</Amount>
-        <Percent />
       </Effect>
     </Buff>
   </SetBonus>
@@ -9001,11 +9017,10 @@ elemental stance you are in, if any.</Description>
       <EquippedCount>3</EquippedCount>
       <Description>+10% Legendary bonus to Maximum Hitpoints.</Description>
       <Effect>
-        <Type>Hitpoints</Type>
+        <Type>HitpointsPercent</Type>
         <Bonus>Legendary</Bonus>
         <AType>Simple</AType>
         <Amount size="1">10</Amount>
-        <Percent />
       </Effect>
     </Buff>
   </SetBonus>
@@ -9117,12 +9132,13 @@ elemental stance you are in, if any.</Description>
     <Icon>CookingByTheBook</Icon>
     <Buff>
       <EquippedCount>3</EquippedCount>
-      <Description>+25 Artifact bonus to Universal Spell Power</Description>
+      <Description>+25 Artifact bonus to each Spell Power</Description>
       <Effect>
-        <Type>UniversalSpellPower</Type>
+        <Type>SpellPower</Type>
         <Bonus>Artifact</Bonus>
         <AType>Simple</AType>
         <Amount size="1">25</Amount>
+        <Item>All</Item>
       </Effect>
     </Buff>
     <Buff>
@@ -9302,12 +9318,13 @@ elemental stance you are in, if any.</Description>
     <Icon>CookingByTheBook</Icon>
     <Buff>
       <EquippedCount>3</EquippedCount>
-      <Description>+20 Artifact bonus to Universal Spell Power</Description>
+      <Description>+20 Artifact bonus to each Spell Power</Description>
       <Effect>
-        <Type>UniversalSpellPower</Type>
+        <Type>SpellPower</Type>
         <Bonus>Artifact</Bonus>
         <AType>Simple</AType>
         <Amount size="1">20</Amount>
+        <Item>All</Item>
       </Effect>
     </Buff>
     <Buff>

@@ -1,22 +1,22 @@
 {
-  "totalItems": 8200,
+  "totalItems": 8607,
   "bySlot": {
-    "Weapon1": 3608,
-    "Weapon2": 2598,
-    "Armor": 1062,
-    "Ring": 421,
-    "Gloves": 246,
-    "Cloak": 353,
-    "Trinket": 357,
-    "Goggles": 212,
-    "Bracers": 256,
-    "Necklace": 328,
-    "Belt": 242,
-    "Boots": 220,
-    "Helmet": 358,
+    "Weapon1": 3780,
+    "Weapon2": 2724,
+    "Armor": 1102,
+    "Ring": 436,
+    "Gloves": 257,
+    "Trinket": 374,
+    "Cloak": 378,
+    "Goggles": 222,
+    "Bracers": 266,
+    "Necklace": 345,
+    "Belt": 255,
+    "Boots": 234,
+    "Helmet": 387,
     "Quiver": 13
   },
-  "itemBuffTypes": 1726,
+  "itemBuffTypes": 1796,
   "parseErrors": 0,
-  "skippedCosmetic": 277
+  "skippedCosmetic": 292
 }

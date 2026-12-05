@@ -290,11 +290,10 @@ Passive: You gain +5 to Physical and Magical Resistance Rating.</Description>
             <Amount size="1">25</Amount>
          </Effect>
          <Effect>
-            <Type>Hitpoints</Type>
+            <Type>HitpointsPercent</Type>
             <Bonus>Sacred</Bonus>
             <AType>Simple</AType>
             <Amount size="1">10</Amount>
-            <Percent/>
             <ApplyAsItemEffect/>
          </Effect>
          <Effect>
@@ -763,13 +762,13 @@ and Magical Resistance Rating. </Description>
       <EnhancementTreeItem>
          <Name>Sacred Defender: Defense Boost</Name>
          <InternalName>SacredDefenseBoost</InternalName>
-         <Description>Activate to gain a +[5/10/15] Action Boost bonus to Armor Class, Physical Resistance
+         <Description>Activate to gain a +15 Action Boost bonus to Armor Class, Physical Resistance
 Rating and Magical Resistance Rating for 20 seconds.</Description>
          <Icon>SDDefenseBoost</Icon>
          <XPosition>4</XPosition>
          <YPosition>2</YPosition>
-         <CostPerRank size="1">1</CostPerRank>
-         <Ranks>3</Ranks>
+         <CostPerRank size="1">2</CostPerRank>
+         <Ranks>1</Ranks>
          <MinSpent>5</MinSpent>
          <Clickie/>
          <Requirements>
@@ -1044,11 +1043,10 @@ you gain a +[10/15/25]% Competence bonus to maximum hit points.</Description>
                <CostPerRank size="1">1</CostPerRank>
                <Effect>
                   <DisplayName>Sacred Defender: Tenacious Defense (Armor/Shield)</DisplayName>
-                  <Type>Hitpoints</Type>
+                  <Type>HitpointsPercent</Type>
                   <Bonus>Competence</Bonus>
                   <AType>Stacks</AType>
                   <Amount size="3">10 15 25</Amount>
-                  <Percent/>
                   <ApplyAsItemEffect/>
                   <Requirements>
                      <Requirement>
@@ -1073,11 +1071,10 @@ you gain a +[10/15/25]% Competence bonus to maximum hit points.</Description>
                </Effect>
                <Effect>
                   <DisplayName>Sacred Defender: Tenacious Defense (Divine Dream)</DisplayName>
-                  <Type>Hitpoints</Type>
+                  <Type>HitpointsPercent</Type>
                   <Bonus>Competence</Bonus>
                   <AType>Stacks</AType>
                   <Amount size="3">10 15 25</Amount>
-                  <Percent/>
                   <ApplyAsItemEffect/>
                   <Requirements>
                      <Requirement>
@@ -1404,11 +1401,10 @@ you gain a +[10/15/25]% Competence bonus to maximum hit points.</Description>
                <CostPerRank size="1">1</CostPerRank>
                <Effect>
                   <DisplayName>Sacred Defender: Tenacious Defense (Armor/Shield)</DisplayName>
-                  <Type>Hitpoints</Type>
+                  <Type>HitpointsPercent</Type>
                   <Bonus>Competence</Bonus>
                   <AType>Stacks</AType>
                   <Amount size="3">10 15 25</Amount>
-                  <Percent/>
                   <ApplyAsItemEffect/>
                   <Requirements>
                      <Requirement>
@@ -1433,11 +1429,10 @@ you gain a +[10/15/25]% Competence bonus to maximum hit points.</Description>
                </Effect>
                <Effect>
                   <DisplayName>Sacred Defender: Tenacious Defense (Divine Dream)</DisplayName>
-                  <Type>Hitpoints</Type>
+                  <Type>HitpointsPercent</Type>
                   <Bonus>Competence</Bonus>
                   <AType>Stacks</AType>
                   <Amount size="3">10 15 25</Amount>
-                  <Percent/>
                   <ApplyAsItemEffect/>
                   <Requirements>
                      <Requirement>
@@ -1833,11 +1828,10 @@ you gain a +[10/15/25]% Competence bonus to maximum hit points.</Description>
                <CostPerRank size="1">1</CostPerRank>
                <Effect>
                   <DisplayName>Sacred Defender: Tenacious Defense (Armor/Shield)</DisplayName>
-                  <Type>Hitpoints</Type>
+                  <Type>HitpointsPercent</Type>
                   <Bonus>Competence</Bonus>
                   <AType>Stacks</AType>
                   <Amount size="3">10 15 25</Amount>
-                  <Percent/>
                   <ApplyAsItemEffect/>
                   <Requirements>
                      <Requirement>
@@ -1862,11 +1856,10 @@ you gain a +[10/15/25]% Competence bonus to maximum hit points.</Description>
                </Effect>
                <Effect>
                   <DisplayName>Sacred Defender: Tenacious Defense (Divine Dream)</DisplayName>
-                  <Type>Hitpoints</Type>
+                  <Type>HitpointsPercent</Type>
                   <Bonus>Competence</Bonus>
                   <AType>Stacks</AType>
                   <Amount size="3">10 15 25</Amount>
-                  <Percent/>
                   <ApplyAsItemEffect/>
                   <Requirements>
                      <Requirement>
@@ -1910,11 +1903,10 @@ Resistance and are protected from Magic Missiles.</Description>
             </Requirement>
          </Requirements>
          <Effect>
-            <Type>ACBonus</Type>
+            <Type>ACPercent</Type>
             <Bonus>Exceptional</Bonus>
             <AType>Simple</AType>
             <Amount size="1">10</Amount>
-            <Percent/>
             <ApplyAsItemEffect/>
          </Effect>
          <Effect>

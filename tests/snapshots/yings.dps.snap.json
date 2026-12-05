@@ -12,8 +12,8 @@
       "maxCasterLevel": 0,
       "maxTargetCap": 1,
       "casterLevelUsed": 34,
-      "dpc": 1116.67,
-      "standaloneDPS": 18.61
+      "dpc": 937.9,
+      "standaloneDPS": 15.63
     },
     {
       "id": "clickie::Dire Thaumaturge::DirePotency",
@@ -26,8 +26,8 @@
       "maxCasterLevel": 0,
       "maxTargetCap": 1,
       "casterLevelUsed": 34,
-      "dpc": 1116.67,
-      "standaloneDPS": 18.61
+      "dpc": 937.9,
+      "standaloneDPS": 15.63
     },
     {
       "id": "clickie::Dire Thaumaturge::DirePower",
@@ -40,8 +40,8 @@
       "maxCasterLevel": 0,
       "maxTargetCap": 1,
       "casterLevelUsed": 34,
-      "dpc": 1116.67,
-      "standaloneDPS": 18.61
+      "dpc": 937.9,
+      "standaloneDPS": 15.63
     },
     {
       "id": "clickie::Dread Adversary::DAReapersDeadlyStrikes",
@@ -54,8 +54,8 @@
       "maxCasterLevel": 0,
       "maxTargetCap": 1,
       "casterLevelUsed": 34,
-      "dpc": 1116.67,
-      "standaloneDPS": 18.61
+      "dpc": 937.9,
+      "standaloneDPS": 15.63
     },
     {
       "id": "clickie::Dread Adversary::DAReapersImbuement",
@@ -68,8 +68,8 @@
       "maxCasterLevel": 0,
       "maxTargetCap": 1,
       "casterLevelUsed": 34,
-      "dpc": 1116.67,
-      "standaloneDPS": 18.61
+      "dpc": 937.9,
+      "standaloneDPS": 15.63
     },
     {
       "id": "clickie::Dread Adversary::DAReapersStrike",
@@ -82,8 +82,8 @@
       "maxCasterLevel": 0,
       "maxTargetCap": 1,
       "casterLevelUsed": 34,
-      "dpc": 1116.67,
-      "standaloneDPS": 18.61
+      "dpc": 937.9,
+      "standaloneDPS": 15.63
     },
     {
       "id": "clickie::Fury of the Wild::U51FuryOfTheWildPrimalScream",
@@ -96,8 +96,8 @@
       "maxCasterLevel": 0,
       "maxTargetCap": 1,
       "casterLevelUsed": 34,
-      "dpc": 1116.67,
-      "standaloneDPS": 37.22
+      "dpc": 937.9,
+      "standaloneDPS": 31.26
     },
     {
       "id": "clickie::Grim Barricade::GrimReapersLuck",
@@ -110,8 +110,8 @@
       "maxCasterLevel": 0,
       "maxTargetCap": 1,
       "casterLevelUsed": 34,
-      "dpc": 1116.67,
-      "standaloneDPS": 18.61
+      "dpc": 937.9,
+      "standaloneDPS": 15.63
     },
     {
       "id": "clickie::Grim Barricade::GrimReapersResistance",
@@ -124,8 +124,8 @@
       "maxCasterLevel": 0,
       "maxTargetCap": 1,
       "casterLevelUsed": 34,
-      "dpc": 1116.67,
-      "standaloneDPS": 18.61
+      "dpc": 937.9,
+      "standaloneDPS": 15.63
     },
     {
       "id": "clickie::Grim Barricade::GrimReapersSteadfastness",
@@ -138,8 +138,8 @@
       "maxCasterLevel": 0,
       "maxTargetCap": 1,
       "casterLevelUsed": 34,
-      "dpc": 1116.67,
-      "standaloneDPS": 18.61
+      "dpc": 937.9,
+      "standaloneDPS": 15.63
     },
     {
       "id": "clickie::Henshin Mystic::HMClearYourMind",
@@ -152,8 +152,8 @@
       "maxCasterLevel": 0,
       "maxTargetCap": 1,
       "casterLevelUsed": 34,
-      "dpc": 1116.67,
-      "standaloneDPS": 55.83
+      "dpc": 937.9,
+      "standaloneDPS": 46.9
     },
     {
       "id": "clickie::Henshin Mystic::HMCore2",
@@ -166,8 +166,8 @@
       "maxCasterLevel": 0,
       "maxTargetCap": 1,
       "casterLevelUsed": 34,
-      "dpc": 1116.67,
-      "standaloneDPS": 372.22
+      "dpc": 937.9,
+      "standaloneDPS": 312.63
     },
     {
       "id": "clickie::Henshin Mystic::HMCore3",
@@ -180,8 +180,8 @@
       "maxCasterLevel": 0,
       "maxTargetCap": 1,
       "casterLevelUsed": 34,
-      "dpc": 1116.67,
-      "standaloneDPS": 18.61
+      "dpc": 937.9,
+      "standaloneDPS": 15.63
     },
     {
       "id": "clickie::Henshin Mystic::HMCore4",
@@ -194,8 +194,8 @@
       "maxCasterLevel": 0,
       "maxTargetCap": 1,
       "casterLevelUsed": 34,
-      "dpc": 1116.67,
-      "standaloneDPS": 124.07
+      "dpc": 937.9,
+      "standaloneDPS": 104.21
     },
     {
       "id": "clickie::Henshin Mystic::HMElementalKiStrikes",
@@ -208,8 +208,8 @@
       "maxCasterLevel": 0,
       "maxTargetCap": 1,
       "casterLevelUsed": 34,
-      "dpc": 1116.67,
-      "standaloneDPS": 372.22
+      "dpc": 937.9,
+      "standaloneDPS": 312.63
     },
     {
       "id": "clickie::Henshin Mystic::HMMysticKata",
@@ -222,8 +222,8 @@
       "maxCasterLevel": 0,
       "maxTargetCap": 1,
       "casterLevelUsed": 34,
-      "dpc": 1116.67,
-      "standaloneDPS": 124.07
+      "dpc": 937.9,
+      "standaloneDPS": 104.21
     },
     {
       "id": "clickie::Henshin Mystic::HMPorousSoul",
@@ -236,8 +236,8 @@
       "maxCasterLevel": 0,
       "maxTargetCap": 1,
       "casterLevelUsed": 34,
-      "dpc": 1116.67,
-      "standaloneDPS": 186.11
+      "dpc": 937.9,
+      "standaloneDPS": 156.32
     },
     {
       "id": "clickie::Legendary Dreadnought::U51LegendaryDreadnoughtActionHero",
@@ -250,8 +250,8 @@
       "maxCasterLevel": 0,
       "maxTargetCap": 1,
       "casterLevelUsed": 34,
-      "dpc": 1116.67,
-      "standaloneDPS": 3.72
+      "dpc": 937.9,
+      "standaloneDPS": 3.13
     },
     {
       "id": "clickie::Legendary Dreadnought::U51LegendaryDreadnoughtLegendaryRally",
@@ -264,8 +264,8 @@
       "maxCasterLevel": 0,
       "maxTargetCap": 1,
       "casterLevelUsed": 34,
-      "dpc": 1116.67,
-      "standaloneDPS": 37.22
+      "dpc": 937.9,
+      "standaloneDPS": 31.26
     },
     {
       "id": "clickie::Ninja Spy::NSActionBoost",
@@ -278,8 +278,8 @@
       "maxCasterLevel": 0,
       "maxTargetCap": 1,
       "casterLevelUsed": 34,
-      "dpc": 1116.67,
-      "standaloneDPS": 37.22
+      "dpc": 937.9,
+      "standaloneDPS": 31.26
     },
     {
       "id": "clickie::Shintao::ShintaoCore5",
@@ -292,8 +292,8 @@
       "maxCasterLevel": 0,
       "maxTargetCap": 1,
       "casterLevelUsed": 34,
-      "dpc": 1116.67,
-      "standaloneDPS": 6.2
+      "dpc": 937.9,
+      "standaloneDPS": 5.21
     },
     {
       "id": "clickie::Shintao::ShintaoHandOfHarm",
@@ -306,8 +306,8 @@
       "maxCasterLevel": 0,
       "maxTargetCap": 1,
       "casterLevelUsed": 34,
-      "dpc": 1116.67,
-      "standaloneDPS": 124.07
+      "dpc": 937.9,
+      "standaloneDPS": 104.21
     },
     {
       "id": "clickie::Shintao::ShintaoJadeStrike",
@@ -320,8 +320,8 @@
       "maxCasterLevel": 0,
       "maxTargetCap": 1,
       "casterLevelUsed": 34,
-      "dpc": 1116.67,
-      "standaloneDPS": 74.44
+      "dpc": 937.9,
+      "standaloneDPS": 62.53
     },
     {
       "id": "clickie::Shintao::ShintaoKukanDo",
@@ -334,8 +334,8 @@
       "maxCasterLevel": 0,
       "maxTargetCap": 1,
       "casterLevelUsed": 34,
-      "dpc": 1116.67,
-      "standaloneDPS": 74.44
+      "dpc": 937.9,
+      "standaloneDPS": 62.53
     },
     {
       "id": "clickie::Shintao::ShintaoQuickStrike",
@@ -348,8 +348,8 @@
       "maxCasterLevel": 0,
       "maxTargetCap": 1,
       "casterLevelUsed": 34,
-      "dpc": 1116.67,
-      "standaloneDPS": 93.06
+      "dpc": 937.9,
+      "standaloneDPS": 78.16
     },
     {
       "id": "clickie::Shintao::ShintaoTombOfJade",
@@ -362,8 +362,8 @@
       "maxCasterLevel": 0,
       "maxTargetCap": 1,
       "casterLevelUsed": 34,
-      "dpc": 1116.67,
-      "standaloneDPS": 18.61
+      "dpc": 937.9,
+      "standaloneDPS": 15.63
     },
     {
       "id": "sla::Quick Cutter::[D] Fury of the Wild: Fury of the Wild: Strength or Swiftness → Quick Cutter",
@@ -376,14 +376,14 @@
       "maxCasterLevel": 0,
       "maxTargetCap": 5,
       "casterLevelUsed": 34,
-      "dpc": 1116.67,
-      "standaloneDPS": 139.58
+      "dpc": 937.9,
+      "standaloneDPS": 117.24
     }
   ],
   "melee": {
-    "avgPerHit": 1325.7,
+    "avgPerHit": 1341.61,
     "avgBaseDamage": 167.73,
-    "avgScaledDamage": 843.42,
+    "avgScaledDamage": 853.69,
     "critThreatFaces": 4,
     "critChance": 0.2,
     "critMultOnAll": 3,
@@ -391,15 +391,15 @@
     "totalW": 13.35,
     "damageStat": "WIS",
     "damageStatMod": 43,
-    "meleePower": 393,
+    "meleePower": 399,
     "doublestrike": 97,
     "mhAttacksPerMin": 126.5,
     "ohAttacksPerMin": 126.5,
     "effectiveMHPerMin": 249.2,
     "effectiveOHPerMin": 249.2,
     "totalEffectivePerMin": 498.41,
-    "mhDPS": 5506.2,
-    "ohDPS": 5506.2,
-    "totalAutoDPS": 11012.4
+    "mhDPS": 5572.28,
+    "ohDPS": 5572.28,
+    "totalAutoDPS": 11144.57
   }
 }

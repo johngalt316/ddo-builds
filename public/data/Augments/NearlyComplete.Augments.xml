@@ -1,0 +1,1047 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Augments>
+  <!--Nearly Complete (Heroic) Augments-->
+  <Augment>
+    <Name>+6 Strength</Name>
+    <Description>+6 Enhancement bonus to Strength</Description>
+    <MinLevel>1</MinLevel>
+    <Type>Nearly Complete: Ability Score (Heroic)</Type>
+    <Icon>NearlyComplete</Icon>
+    <Effect>
+      <Type>AbilityBonus</Type>
+      <Bonus>Enhancement</Bonus>
+      <AType>Simple</AType>
+      <Amount size="1">6</Amount>
+      <Item>Strength</Item>
+    </Effect>
+  </Augment>
+  <Augment>
+    <Name>+6 Intelligence</Name>
+    <Description>+6 Enhancement bonus to Intelligence</Description>
+    <MinLevel>1</MinLevel>
+    <Type>Nearly Complete: Ability Score (Heroic)</Type>
+    <Icon>NearlyComplete</Icon>
+    <Effect>
+      <Type>AbilityBonus</Type>
+      <Bonus>Enhancement</Bonus>
+      <AType>Simple</AType>
+      <Amount size="1">6</Amount>
+      <Item>Intelligence</Item>
+    </Effect>
+  </Augment>
+  <Augment>
+    <Name>+6 Dexterity</Name>
+    <Description>+6 Enhancement bonus to Dexterity</Description>
+    <MinLevel>1</MinLevel>
+    <Type>Nearly Complete: Ability Score (Heroic)</Type>
+    <Icon>NearlyComplete</Icon>
+    <Effect>
+      <Type>AbilityBonus</Type>
+      <Bonus>Enhancement</Bonus>
+      <AType>Simple</AType>
+      <Amount size="1">6</Amount>
+      <Item>Dexterity</Item>
+    </Effect>
+  </Augment>
+  <Augment>
+    <Name>+6 Constitution</Name>
+    <Description>+6 Enhancement bonus to Constitution</Description>
+    <MinLevel>1</MinLevel>
+    <Type>Nearly Complete: Ability Score (Heroic)</Type>
+    <Icon>NearlyComplete</Icon>
+    <Effect>
+      <Type>AbilityBonus</Type>
+      <Bonus>Enhancement</Bonus>
+      <AType>Simple</AType>
+      <Amount size="1">6</Amount>
+      <Item>Constitution</Item>
+    </Effect>
+  </Augment>
+  <Augment>
+    <Name>+6 Wisdom</Name>
+    <Description>+6 Enhancement bonus to Wisdom</Description>
+    <MinLevel>1</MinLevel>
+    <Type>Nearly Complete: Ability Score (Heroic)</Type>
+    <Icon>NearlyComplete</Icon>
+    <Effect>
+      <Type>AbilityBonus</Type>
+      <Bonus>Enhancement</Bonus>
+      <AType>Simple</AType>
+      <Amount size="1">6</Amount>
+      <Item>Wisdom</Item>
+    </Effect>
+  </Augment>
+  <Augment>
+    <Name>+6 Charisma</Name>
+    <Description>+6 Enhancement bonus to Charisma</Description>
+    <MinLevel>1</MinLevel>
+    <Type>Nearly Complete: Ability Score (Heroic)</Type>
+    <Icon>NearlyComplete</Icon>
+    <Effect>
+      <Type>AbilityBonus</Type>
+      <Bonus>Enhancement</Bonus>
+      <AType>Simple</AType>
+      <Amount size="1">6</Amount>
+      <Item>Charisma</Item>
+    </Effect>
+  </Augment>
+  <Augment>
+    <Name>+24 Enhancement Healing Amplification</Name>
+    <Description>+24 Enhancement bonus to Healing Amplification</Description>
+    <MinLevel>1</MinLevel>
+    <Type>Nearly Complete: Healing Amplification (Heroic)</Type>
+    <Icon>NearlyComplete</Icon>
+    <Effect>
+      <Type>HealingAmplification</Type>
+      <Bonus>Enhancement</Bonus>
+      <AType>Simple</AType>
+      <Amount size="1">24</Amount>
+    </Effect>
+  </Augment>
+  <Augment>
+    <Name>+24 Negative Healing Amplification</Name>
+    <Description>+24 Enhancement bonus to Negative Healing Amplification</Description>
+    <MinLevel>1</MinLevel>
+    <Type>Nearly Complete: Healing Amplification (Heroic)</Type>
+    <Icon>NearlyComplete</Icon>
+    <Effect>
+      <Type>NegativeHealingAmplification</Type>
+      <Bonus>Enhancement</Bonus>
+      <AType>Simple</AType>
+      <Amount size="1">24</Amount>
+    </Effect>
+  </Augment>
+  <Augment>
+    <Name>+24 Enhancement Repair Amplification</Name>
+    <Description>+24 Enhancement bonus to Repair Amplification</Description>
+    <MinLevel>1</MinLevel>
+    <Type>Nearly Complete: Healing Amplification (Heroic)</Type>
+    <Icon>NearlyComplete</Icon>
+    <Effect>
+      <Type>RepairAmplification</Type>
+      <Bonus>Enhancement</Bonus>
+      <AType>Simple</AType>
+      <Amount size="1">24</Amount>
+    </Effect>
+  </Augment>
+  <Augment>
+    <Name>+2 Insightful Strength</Name>
+    <Description>+2 Insightful bonus to Strength</Description>
+    <MinLevel>1</MinLevel>
+    <Type>Nearly Complete: Insightful Ability Score (Heroic)</Type>
+    <Icon>NearlyComplete</Icon>
+    <Effect>
+      <Type>AbilityBonus</Type>
+      <Bonus>Insightful</Bonus>
+      <AType>Simple</AType>
+      <Amount size="1">2</Amount>
+      <Item>Strength</Item>
+    </Effect>
+  </Augment>
+  <Augment>
+    <Name>+2 Insightful Intelligence</Name>
+    <Description>+2 Insightful bonus to Intelligence</Description>
+    <MinLevel>1</MinLevel>
+    <Type>Nearly Complete: Insightful Ability Score (Heroic)</Type>
+    <Icon>NearlyComplete</Icon>
+    <Effect>
+      <Type>AbilityBonus</Type>
+      <Bonus>Insightful</Bonus>
+      <AType>Simple</AType>
+      <Amount size="1">2</Amount>
+      <Item>Intelligence</Item>
+    </Effect>
+  </Augment>
+  <Augment>
+    <Name>+2 Insightful Dexterity</Name>
+    <Description>+2 Insightful bonus to Dexterity</Description>
+    <MinLevel>1</MinLevel>
+    <Type>Nearly Complete: Insightful Ability Score (Heroic)</Type>
+    <Icon>NearlyComplete</Icon>
+    <Effect>
+      <Type>AbilityBonus</Type>
+      <Bonus>Insightful</Bonus>
+      <AType>Simple</AType>
+      <Amount size="1">2</Amount>
+      <Item>Dexterity</Item>
+    </Effect>
+  </Augment>
+  <Augment>
+    <Name>+2 Insightful Constitution</Name>
+    <Description>+2 Insightful bonus to Constitution</Description>
+    <MinLevel>1</MinLevel>
+    <Type>Nearly Complete: Insightful Ability Score (Heroic)</Type>
+    <Icon>NearlyComplete</Icon>
+    <Effect>
+      <Type>AbilityBonus</Type>
+      <Bonus>Insightful</Bonus>
+      <AType>Simple</AType>
+      <Amount size="1">2</Amount>
+      <Item>Constitution</Item>
+    </Effect>
+  </Augment>
+  <Augment>
+    <Name>+2 Insightful Wisdom</Name>
+    <Description>+2 Insightful bonus to Wisdom</Description>
+    <MinLevel>1</MinLevel>
+    <Type>Nearly Complete: Insightful Ability Score (Heroic)</Type>
+    <Icon>NearlyComplete</Icon>
+    <Effect>
+      <Type>AbilityBonus</Type>
+      <Bonus>Insightful</Bonus>
+      <AType>Simple</AType>
+      <Amount size="1">2</Amount>
+      <Item>Wisdom</Item>
+    </Effect>
+  </Augment>
+  <Augment>
+    <Name>+2 Insightful Charisma</Name>
+    <Description>+2 Insightful bonus to Charisma</Description>
+    <MinLevel>1</MinLevel>
+    <Type>Nearly Complete: Insightful Ability Score (Heroic)</Type>
+    <Icon>NearlyComplete</Icon>
+    <Effect>
+      <Type>AbilityBonus</Type>
+      <Bonus>Insightful</Bonus>
+      <AType>Simple</AType>
+      <Amount size="1">2</Amount>
+      <Item>Charisma</Item>
+    </Effect>
+  </Augment>
+  <Augment>
+    <Name>+1 Quality Strength</Name>
+    <Description>+1 Quality bonus to Strength</Description>
+    <MinLevel>1</MinLevel>
+    <Type>Nearly Complete: Quality Ability Score (Heroic)</Type>
+    <Icon>NearlyComplete</Icon>
+    <Effect>
+      <Type>AbilityBonus</Type>
+      <Bonus>Quality</Bonus>
+      <AType>Simple</AType>
+      <Amount size="1">1</Amount>
+      <Item>Strength</Item>
+    </Effect>
+  </Augment>
+  <Augment>
+    <Name>+1 Quality Intelligence</Name>
+    <Description>+1 Quality bonus to Intelligence</Description>
+    <MinLevel>1</MinLevel>
+    <Type>Nearly Complete: Quality Ability Score (Heroic)</Type>
+    <Icon>NearlyComplete</Icon>
+    <Effect>
+      <Type>AbilityBonus</Type>
+      <Bonus>Quality</Bonus>
+      <AType>Simple</AType>
+      <Amount size="1">1</Amount>
+      <Item>Intelligence</Item>
+    </Effect>
+  </Augment>
+  <Augment>
+    <Name>+1 Quality Dexterity</Name>
+    <Description>+1 Quality bonus to Dexterity</Description>
+    <MinLevel>1</MinLevel>
+    <Type>Nearly Complete: Quality Ability Score (Heroic)</Type>
+    <Icon>NearlyComplete</Icon>
+    <Effect>
+      <Type>AbilityBonus</Type>
+      <Bonus>Quality</Bonus>
+      <AType>Simple</AType>
+      <Amount size="1">1</Amount>
+      <Item>Dexterity</Item>
+    </Effect>
+  </Augment>
+  <Augment>
+    <Name>+1 Quality Constitution</Name>
+    <Description>+1 Quality bonus to Constitution</Description>
+    <MinLevel>1</MinLevel>
+    <Type>Nearly Complete: Quality Ability Score (Heroic)</Type>
+    <Icon>NearlyComplete</Icon>
+    <Effect>
+      <Type>AbilityBonus</Type>
+      <Bonus>Quality</Bonus>
+      <AType>Simple</AType>
+      <Amount size="1">1</Amount>
+      <Item>Constitution</Item>
+    </Effect>
+  </Augment>
+  <Augment>
+    <Name>+1 Quality Wisdom</Name>
+    <Description>+1 Quality bonus to Wisdom</Description>
+    <MinLevel>1</MinLevel>
+    <Type>Nearly Complete: Quality Ability Score (Heroic)</Type>
+    <Icon>NearlyComplete</Icon>
+    <Effect>
+      <Type>AbilityBonus</Type>
+      <Bonus>Quality</Bonus>
+      <AType>Simple</AType>
+      <Amount size="1">1</Amount>
+      <Item>Wisdom</Item>
+    </Effect>
+  </Augment>
+  <Augment>
+    <Name>+1 Quality Charisma</Name>
+    <Description>+1 Quality bonus to Charisma</Description>
+    <MinLevel>1</MinLevel>
+    <Type>Nearly Complete: Quality Ability Score (Heroic)</Type>
+    <Icon>NearlyComplete</Icon>
+    <Effect>
+      <Type>AbilityBonus</Type>
+      <Bonus>Quality</Bonus>
+      <AType>Simple</AType>
+      <Amount size="1">1</Amount>
+      <Item>Charisma</Item>
+    </Effect>
+  </Augment>
+  <Augment>
+    <Name>Charisma Skills - Exceptional Bonus +6</Name>
+    <Description>Exceptional Bonus +6 to the Charisma based skills of: Bluff, Diplomacy, Haggle,
+Intimidate, Perform and Use Magic Device (UMD).</Description>
+    <MinLevel>1</MinLevel>
+    <Type>Nearly Complete: Exceptional Skills (Heroic)</Type>
+    <Icon>NearlyComplete</Icon>
+    <Effect>
+      <Type>SkillBonusAbility</Type>
+      <Bonus>Exceptional</Bonus>
+      <AType>Simple</AType>
+      <Amount size="1">6</Amount>
+      <Item>Charisma</Item>
+    </Effect>
+  </Augment>
+  <Augment>
+    <Name>Constitution Skills - Exceptional Bonus +6</Name>
+    <Description>Exceptional Bonus +6 to the Constitution based skills of: Concentration.</Description>
+    <MinLevel>1</MinLevel>
+    <Type>Nearly Complete: Exceptional Skills (Heroic)</Type>
+    <Icon>NearlyComplete</Icon>
+    <Effect>
+      <Type>SkillBonusAbility</Type>
+      <Bonus>Exceptional</Bonus>
+      <AType>Simple</AType>
+      <Amount size="1">6</Amount>
+      <Item>Constitution</Item>
+    </Effect>
+  </Augment>
+  <Augment>
+    <Name>Dexterity Skills - Exceptional Bonus +6</Name>
+    <Description>Exceptional Bonus +6 to the Dexterity based skills of: Balance, Hide,
+Move Silently, Open Lock, and Tumble.</Description>
+    <MinLevel>1</MinLevel>
+    <Type>Nearly Complete: Exceptional Skills (Heroic)</Type>
+    <Icon>NearlyComplete</Icon>
+    <Effect>
+      <Type>SkillBonusAbility</Type>
+      <Bonus>Exceptional</Bonus>
+      <AType>Simple</AType>
+      <Amount size="1">6</Amount>
+      <Item>Dexterity</Item>
+    </Effect>
+  </Augment>
+  <Augment>
+    <Name>Intelligence Skills - Exceptional Bonus +6</Name>
+    <Description>Exceptional Bonus +6 to the Intelligence based skills of: Disable Device, Repair,
+Search, and Spellcraft.</Description>
+    <MinLevel>1</MinLevel>
+    <Type>Nearly Complete: Exceptional Skills (Heroic)</Type>
+    <Icon>NearlyComplete</Icon>
+    <Effect>
+      <Type>SkillBonusAbility</Type>
+      <Bonus>Exceptional</Bonus>
+      <AType>Simple</AType>
+      <Amount size="1">6</Amount>
+      <Item>Intelligence</Item>
+    </Effect>
+  </Augment>
+  <Augment>
+    <Name>Strength Skills - Exceptional Bonus +6</Name>
+    <Description>Exceptional Bonus +6 to the Strength based skills of: Jump and Swim.</Description>
+    <MinLevel>1</MinLevel>
+    <Type>Nearly Complete: Exceptional Skills (Heroic)</Type>
+    <Icon>NearlyComplete</Icon>
+    <Effect>
+      <Type>SkillBonusAbility</Type>
+      <Bonus>Exceptional</Bonus>
+      <AType>Simple</AType>
+      <Amount size="1">6</Amount>
+      <Item>Strength</Item>
+    </Effect>
+  </Augment>
+  <Augment>
+    <Name>Wisdom Skills - Exceptional Bonus +6</Name>
+    <Description>Exceptional Bonus +6 to the Wisdom based skills of: Heal, Listen and Spot.</Description>
+    <MinLevel>1</MinLevel>
+    <Type>Nearly Complete: Exceptional Skills (Heroic)</Type>
+    <Icon>NearlyComplete</Icon>
+    <Effect>
+      <Type>SkillBonusAbility</Type>
+      <Bonus>Exceptional</Bonus>
+      <AType>Simple</AType>
+      <Amount size="1">6</Amount>
+      <Item>Wisdom</Item>
+    </Effect>
+  </Augment>
+  <Augment>
+    <Name>Abjuration Focus +4</Name>
+    <Description>+4 Equipment bonus to the DCs of Abjuration spells.</Description>
+    <MinLevel>1</MinLevel>
+    <Type>Nearly Complete: Spell Focus (Heroic)</Type>
+    <Icon>NearlyComplete</Icon>
+    <Effect>
+      <Type>SpellDC</Type>
+      <Bonus>Equipment</Bonus>
+      <AType>Simple</AType>
+      <Amount size="1">4</Amount>
+      <Item>Abjuration</Item>
+    </Effect>
+  </Augment>
+  <Augment>
+    <Name>Conjuration Focus +4</Name>
+    <Description>+4 Equipment bonus to the DCs of Conjuration spells.</Description>
+    <MinLevel>1</MinLevel>
+    <Type>Nearly Complete: Spell Focus (Heroic)</Type>
+    <Icon>NearlyComplete</Icon>
+    <Effect>
+      <Type>SpellDC</Type>
+      <Bonus>Equipment</Bonus>
+      <AType>Simple</AType>
+      <Amount size="1">4</Amount>
+      <Item>Conjuration</Item>
+    </Effect>
+  </Augment>
+  <Augment>
+    <Name>Enchantment Focus +4</Name>
+    <Description>+4 Equipment bonus to the DCs of Enchantment spells.</Description>
+    <MinLevel>1</MinLevel>
+    <Type>Nearly Complete: Spell Focus (Heroic)</Type>
+    <Icon>NearlyComplete</Icon>
+    <Effect>
+      <Type>SpellDC</Type>
+      <Bonus>Equipment</Bonus>
+      <AType>Simple</AType>
+      <Amount size="1">4</Amount>
+      <Item>Enchantment</Item>
+    </Effect>
+  </Augment>
+  <Augment>
+    <Name>Evocation Focus +4</Name>
+    <Description>+4 Equipment bonus to the DCs of Evocation spells.</Description>
+    <MinLevel>1</MinLevel>
+    <Type>Nearly Complete: Spell Focus (Heroic)</Type>
+    <Icon>NearlyComplete</Icon>
+    <Effect>
+      <Type>SpellDC</Type>
+      <Bonus>Equipment</Bonus>
+      <AType>Simple</AType>
+      <Amount size="1">4</Amount>
+      <Item>Evocation</Item>
+    </Effect>
+  </Augment>
+  <Augment>
+    <Name>Illusion Focus +4</Name>
+    <Description>+4 Equipment bonus to the DCs of Illusion spells.</Description>
+    <MinLevel>1</MinLevel>
+    <Type>Nearly Complete: Spell Focus (Heroic)</Type>
+    <Icon>NearlyComplete</Icon>
+    <Effect>
+      <Type>SpellDC</Type>
+      <Bonus>Equipment</Bonus>
+      <AType>Simple</AType>
+      <Amount size="1">4</Amount>
+      <Item>Illusion</Item>
+    </Effect>
+  </Augment>
+  <Augment>
+    <Name>Necromancy Focus +4</Name>
+    <Description>+4 Equipment bonus to the DCs of Necromancy spells.</Description>
+    <MinLevel>1</MinLevel>
+    <Type>Nearly Complete: Spell Focus (Heroic)</Type>
+    <Icon>NearlyComplete</Icon>
+    <Effect>
+      <Type>SpellDC</Type>
+      <Bonus>Equipment</Bonus>
+      <AType>Simple</AType>
+      <Amount size="1">4</Amount>
+      <Item>Necromancy</Item>
+    </Effect>
+  </Augment>
+  <Augment>
+    <Name>Transmutation Focus +4</Name>
+    <Description>+4 Equipment bonus to the DCs of Transmutation spells.</Description>
+    <MinLevel>1</MinLevel>
+    <Type>Nearly Complete: Spell Focus (Heroic)</Type>
+    <Icon>NearlyComplete</Icon>
+    <Effect>
+      <Type>SpellDC</Type>
+      <Bonus>Equipment</Bonus>
+      <AType>Simple</AType>
+      <Amount size="1">4</Amount>
+      <Item>Transmutation</Item>
+    </Effect>
+  </Augment>
+  <!--Nearly Complete (Legendary) Augments-->
+  <Augment>
+    <Name>+15 Strength</Name>
+    <Description>+15 Enhancement bonus to Strength</Description>
+    <MinLevel>30</MinLevel>
+    <Type>Nearly Complete: Ability Score (Legendary)</Type>
+    <Type>Nearly Complete: Ability Score (Legendary) </Type>
+    <Icon>NearlyComplete</Icon>
+    <Effect>
+      <Type>AbilityBonus</Type>
+      <Bonus>Enhancement</Bonus>
+      <AType>Simple</AType>
+      <Amount size="1">15</Amount>
+      <Item>Strength</Item>
+    </Effect>
+  </Augment>
+  <Augment>
+    <Name>+15 Intelligence</Name>
+    <Description>+15 Enhancement bonus to Intelligence</Description>
+    <MinLevel>30</MinLevel>
+    <Type>Nearly Complete: Ability Score (Legendary)</Type>
+    <Type>Nearly Complete: Ability Score (Legendary) </Type>
+    <Icon>NearlyComplete</Icon>
+    <Effect>
+      <Type>AbilityBonus</Type>
+      <Bonus>Enhancement</Bonus>
+      <AType>Simple</AType>
+      <Amount size="1">15</Amount>
+      <Item>Intelligence</Item>
+    </Effect>
+  </Augment>
+  <Augment>
+    <Name>+15 Dexterity</Name>
+    <Description>+15 Enhancement bonus to Dexterity</Description>
+    <MinLevel>30</MinLevel>
+    <Type>Nearly Complete: Ability Score (Legendary)</Type>
+    <Type>Nearly Complete: Ability Score (Legendary) </Type>
+    <Icon>NearlyComplete</Icon>
+    <Effect>
+      <Type>AbilityBonus</Type>
+      <Bonus>Enhancement</Bonus>
+      <AType>Simple</AType>
+      <Amount size="1">15</Amount>
+      <Item>Dexterity</Item>
+    </Effect>
+  </Augment>
+  <Augment>
+    <Name>+15 Constitution</Name>
+    <Description>+15 Enhancement bonus to Constitution</Description>
+    <MinLevel>30</MinLevel>
+    <Type>Nearly Complete: Ability Score (Legendary)</Type>
+    <Type>Nearly Complete: Ability Score (Legendary) </Type>
+    <Icon>NearlyComplete</Icon>
+    <Effect>
+      <Type>AbilityBonus</Type>
+      <Bonus>Enhancement</Bonus>
+      <AType>Simple</AType>
+      <Amount size="1">15</Amount>
+      <Item>Constitution</Item>
+    </Effect>
+  </Augment>
+  <Augment>
+    <Name>+15 Wisdom</Name>
+    <Description>+15 Enhancement bonus to Wisdom</Description>
+    <MinLevel>30</MinLevel>
+    <Type>Nearly Complete: Ability Score (Legendary)</Type>
+    <Type>Nearly Complete: Ability Score (Legendary) </Type>
+    <Icon>NearlyComplete</Icon>
+    <Effect>
+      <Type>AbilityBonus</Type>
+      <Bonus>Enhancement</Bonus>
+      <AType>Simple</AType>
+      <Amount size="1">15</Amount>
+      <Item>Wisdom</Item>
+    </Effect>
+  </Augment>
+  <Augment>
+    <Name>+15 Charisma</Name>
+    <Description>+15 Enhancement bonus to Charisma</Description>
+    <MinLevel>30</MinLevel>
+    <Type>Nearly Complete: Ability Score (Legendary)</Type>
+    <Type>Nearly Complete: Ability Score (Legendary) </Type>
+    <Icon>NearlyComplete</Icon>
+    <Effect>
+      <Type>AbilityBonus</Type>
+      <Bonus>Enhancement</Bonus>
+      <AType>Simple</AType>
+      <Amount size="1">15</Amount>
+      <Item>Charisma</Item>
+    </Effect>
+  </Augment>
+  <Augment>
+    <Name>+16 Strength (Catalyst Crafting)</Name>
+    <Description>+16 Enhancement bonus to Strength</Description>
+    <MinLevel>30</MinLevel>
+    <Type>Nearly Complete: Ability Score (Legendary) </Type>
+    <Icon>NearlyComplete</Icon>
+    <Effect>
+      <Type>AbilityBonus</Type>
+      <Bonus>Enhancement</Bonus>
+      <AType>Simple</AType>
+      <Amount size="1">16</Amount>
+      <Item>Strength</Item>
+    </Effect>
+  </Augment>
+  <Augment>
+    <Name>+16 Intelligence (Catalyst Crafting)</Name>
+    <Description>+16 Enhancement bonus to Intelligence</Description>
+    <MinLevel>30</MinLevel>
+    <Type>Nearly Complete: Ability Score (Legendary) </Type>
+    <Icon>NearlyComplete</Icon>
+    <Effect>
+      <Type>AbilityBonus</Type>
+      <Bonus>Enhancement</Bonus>
+      <AType>Simple</AType>
+      <Amount size="1">16</Amount>
+      <Item>Intelligence</Item>
+    </Effect>
+  </Augment>
+  <Augment>
+    <Name>+16 Dexterity (Catalyst Crafting)</Name>
+    <Description>+16 Enhancement bonus to Dexterity</Description>
+    <MinLevel>30</MinLevel>
+    <Type>Nearly Complete: Ability Score (Legendary) </Type>
+    <Icon>NearlyComplete</Icon>
+    <Effect>
+      <Type>AbilityBonus</Type>
+      <Bonus>Enhancement</Bonus>
+      <AType>Simple</AType>
+      <Amount size="1">16</Amount>
+      <Item>Dexterity</Item>
+    </Effect>
+  </Augment>
+  <Augment>
+    <Name>+16 Constitution (Catalyst Crafting)</Name>
+    <Description>+16 Enhancement bonus to Constitution</Description>
+    <MinLevel>30</MinLevel>
+    <Type>Nearly Complete: Ability Score (Legendary) </Type>
+    <Icon>NearlyComplete</Icon>
+    <Effect>
+      <Type>AbilityBonus</Type>
+      <Bonus>Enhancement</Bonus>
+      <AType>Simple</AType>
+      <Amount size="1">16</Amount>
+      <Item>Constitution</Item>
+    </Effect>
+  </Augment>
+  <Augment>
+    <Name>+16 Wisdom (Catalyst Crafting)</Name>
+    <Description>+16 Enhancement bonus to Wisdom</Description>
+    <MinLevel>30</MinLevel>
+    <Type>Nearly Complete: Ability Score (Legendary) </Type>
+    <Icon>NearlyComplete</Icon>
+    <Effect>
+      <Type>AbilityBonus</Type>
+      <Bonus>Enhancement</Bonus>
+      <AType>Simple</AType>
+      <Amount size="1">16</Amount>
+      <Item>Wisdom</Item>
+    </Effect>
+  </Augment>
+  <Augment>
+    <Name>+16 Charisma (Catalyst Crafting)</Name>
+    <Description>+16 Enhancement bonus to Charisma</Description>
+    <MinLevel>30</MinLevel>
+    <Type>Nearly Complete: Ability Score (Legendary) </Type>
+    <Icon>NearlyComplete</Icon>
+    <Effect>
+      <Type>AbilityBonus</Type>
+      <Bonus>Enhancement</Bonus>
+      <AType>Simple</AType>
+      <Amount size="1">16</Amount>
+      <Item>Charisma</Item>
+    </Effect>
+  </Augment>
+  <Augment>
+    <Name>+62 Enhancement Healing Amplification</Name>
+    <Description>+62 Enhancement bonus to Healing Amplification</Description>
+    <MinLevel>30</MinLevel>
+    <Type>Nearly Complete: Healing Amplification (Legendary)</Type>
+    <Icon>NearlyComplete</Icon>
+    <Effect>
+      <Type>HealingAmplification</Type>
+      <Bonus>Enhancement</Bonus>
+      <AType>Simple</AType>
+      <Amount size="1">62</Amount>
+    </Effect>
+  </Augment>
+  <Augment>
+    <Name>+62 Negative Healing Amplification</Name>
+    <Description>+62 Enhancement bonus to Negative Healing Amplification</Description>
+    <MinLevel>30</MinLevel>
+    <Type>Nearly Complete: Healing Amplification (Legendary)</Type>
+    <Icon>NearlyComplete</Icon>
+    <Effect>
+      <Type>NegativeHealingAmplification</Type>
+      <Bonus>Enhancement</Bonus>
+      <AType>Simple</AType>
+      <Amount size="1">62</Amount>
+    </Effect>
+  </Augment>
+  <Augment>
+    <Name>+62 Enhancement Repair Amplification</Name>
+    <Description>+62 Enhancement bonus to Repair Amplification</Description>
+    <MinLevel>30</MinLevel>
+    <Type>Nearly Complete: Healing Amplification (Legendary)</Type>
+    <Icon>NearlyComplete</Icon>
+    <Effect>
+      <Type>RepairAmplification</Type>
+      <Bonus>Enhancement</Bonus>
+      <AType>Simple</AType>
+      <Amount size="1">62</Amount>
+    </Effect>
+  </Augment>
+  <Augment>
+    <Name>+7 Insightful Strength</Name>
+    <Description>+7 Insightful bonus to Strength</Description>
+    <MinLevel>30</MinLevel>
+    <Type>Nearly Complete: Insightful Ability Score (Legendary)</Type>
+    <Icon>NearlyComplete</Icon>
+    <Effect>
+      <Type>AbilityBonus</Type>
+      <Bonus>Insightful</Bonus>
+      <AType>Simple</AType>
+      <Amount size="1">7</Amount>
+      <Item>Strength</Item>
+    </Effect>
+  </Augment>
+  <Augment>
+    <Name>+7 Insightful Intelligence</Name>
+    <Description>+7 Insightful bonus to Intelligence</Description>
+    <MinLevel>30</MinLevel>
+    <Type>Nearly Complete: Insightful Ability Score (Legendary)</Type>
+    <Icon>NearlyComplete</Icon>
+    <Effect>
+      <Type>AbilityBonus</Type>
+      <Bonus>Insightful</Bonus>
+      <AType>Simple</AType>
+      <Amount size="1">7</Amount>
+      <Item>Intelligence</Item>
+    </Effect>
+  </Augment>
+  <Augment>
+    <Name>+7 Insightful Dexterity</Name>
+    <Description>+7 Insightful bonus to Dexterity</Description>
+    <MinLevel>30</MinLevel>
+    <Type>Nearly Complete: Insightful Ability Score (Legendary)</Type>
+    <Icon>NearlyComplete</Icon>
+    <Effect>
+      <Type>AbilityBonus</Type>
+      <Bonus>Insightful</Bonus>
+      <AType>Simple</AType>
+      <Amount size="1">7</Amount>
+      <Item>Dexterity</Item>
+    </Effect>
+  </Augment>
+  <Augment>
+    <Name>+7 Insightful Constitution</Name>
+    <Description>+7 Insightful bonus to Constitution</Description>
+    <MinLevel>30</MinLevel>
+    <Type>Nearly Complete: Insightful Ability Score (Legendary)</Type>
+    <Icon>NearlyComplete</Icon>
+    <Effect>
+      <Type>AbilityBonus</Type>
+      <Bonus>Insightful</Bonus>
+      <AType>Simple</AType>
+      <Amount size="1">7</Amount>
+      <Item>Constitution</Item>
+    </Effect>
+  </Augment>
+  <Augment>
+    <Name>+7 Insightful Wisdom</Name>
+    <Description>+7 Insightful bonus to Wisdom</Description>
+    <MinLevel>30</MinLevel>
+    <Type>Nearly Complete: Insightful Ability Score (Legendary)</Type>
+    <Icon>NearlyComplete</Icon>
+    <Effect>
+      <Type>AbilityBonus</Type>
+      <Bonus>Insightful</Bonus>
+      <AType>Simple</AType>
+      <Amount size="1">7</Amount>
+      <Item>Wisdom</Item>
+    </Effect>
+  </Augment>
+  <Augment>
+    <Name>+7 Insightful Charisma</Name>
+    <Description>+7 Insightful bonus to Charisma</Description>
+    <MinLevel>30</MinLevel>
+    <Type>Nearly Complete: Insightful Ability Score (Legendary)</Type>
+    <Icon>NearlyComplete</Icon>
+    <Effect>
+      <Type>AbilityBonus</Type>
+      <Bonus>Insightful</Bonus>
+      <AType>Simple</AType>
+      <Amount size="1">7</Amount>
+      <Item>Charisma</Item>
+    </Effect>
+  </Augment>
+  <Augment>
+    <Name>+3 Quality Strength</Name>
+    <Description>+3 Quality bonus to Strength</Description>
+    <MinLevel>30</MinLevel>
+    <Type>Nearly Complete: Quality Ability Score (Legendary)</Type>
+    <Icon>NearlyComplete</Icon>
+    <Effect>
+      <Type>AbilityBonus</Type>
+      <Bonus>Quality</Bonus>
+      <AType>Simple</AType>
+      <Amount size="1">3</Amount>
+      <Item>Strength</Item>
+    </Effect>
+  </Augment>
+  <Augment>
+    <Name>+3 Quality Intelligence</Name>
+    <Description>+3 Quality bonus to Intelligence</Description>
+    <MinLevel>30</MinLevel>
+    <Type>Nearly Complete: Quality Ability Score (Legendary)</Type>
+    <Icon>NearlyComplete</Icon>
+    <Effect>
+      <Type>AbilityBonus</Type>
+      <Bonus>Quality</Bonus>
+      <AType>Simple</AType>
+      <Amount size="1">3</Amount>
+      <Item>Intelligence</Item>
+    </Effect>
+  </Augment>
+  <Augment>
+    <Name>+3 Quality Dexterity</Name>
+    <Description>+3 Quality bonus to Dexterity</Description>
+    <MinLevel>30</MinLevel>
+    <Type>Nearly Complete: Quality Ability Score (Legendary)</Type>
+    <Icon>NearlyComplete</Icon>
+    <Effect>
+      <Type>AbilityBonus</Type>
+      <Bonus>Quality</Bonus>
+      <AType>Simple</AType>
+      <Amount size="1">3</Amount>
+      <Item>Dexterity</Item>
+    </Effect>
+  </Augment>
+  <Augment>
+    <Name>+3 Quality Constitution</Name>
+    <Description>+3 Quality bonus to Constitution</Description>
+    <MinLevel>30</MinLevel>
+    <Type>Nearly Complete: Quality Ability Score (Legendary)</Type>
+    <Icon>NearlyComplete</Icon>
+    <Effect>
+      <Type>AbilityBonus</Type>
+      <Bonus>Quality</Bonus>
+      <AType>Simple</AType>
+      <Amount size="1">3</Amount>
+      <Item>Constitution</Item>
+    </Effect>
+  </Augment>
+  <Augment>
+    <Name>+3 Quality Wisdom</Name>
+    <Description>+3 Quality bonus to Wisdom</Description>
+    <MinLevel>30</MinLevel>
+    <Type>Nearly Complete: Quality Ability Score (Legendary)</Type>
+    <Icon>NearlyComplete</Icon>
+    <Effect>
+      <Type>AbilityBonus</Type>
+      <Bonus>Quality</Bonus>
+      <AType>Simple</AType>
+      <Amount size="1">3</Amount>
+      <Item>Wisdom</Item>
+    </Effect>
+  </Augment>
+  <Augment>
+    <Name>+3 Quality Charisma</Name>
+    <Description>+3 Quality bonus to Charisma</Description>
+    <MinLevel>30</MinLevel>
+    <Type>Nearly Complete: Quality Ability Score (Legendary)</Type>
+    <Icon>NearlyComplete</Icon>
+    <Effect>
+      <Type>AbilityBonus</Type>
+      <Bonus>Quality</Bonus>
+      <AType>Simple</AType>
+      <Amount size="1">3</Amount>
+      <Item>Charisma</Item>
+    </Effect>
+  </Augment>
+  <Augment>
+    <Name>Charisma Skills - Exceptional Bonus +11</Name>
+    <Description>Exceptional Bonus +11 to the Charisma based skills of: Bluff, Diplomacy, Haggle,
+Intimidate, Perform and Use Magic Device (UMD).</Description>
+    <MinLevel>30</MinLevel>
+    <Type>Nearly Complete: Exceptional Skills (Legendary)</Type>
+    <Icon>NearlyComplete</Icon>
+    <Effect>
+      <Type>SkillBonusAbility</Type>
+      <Bonus>Exceptional</Bonus>
+      <AType>Simple</AType>
+      <Amount size="1">11</Amount>
+      <Item>Charisma</Item>
+    </Effect>
+  </Augment>
+  <Augment>
+    <Name>Constitution Skills - Exceptional Bonus +11</Name>
+    <Description>Exceptional Bonus +11 to the Constitution based skills of: Concentration.</Description>
+    <MinLevel>30</MinLevel>
+    <Type>Nearly Complete: Exceptional Skills (Legendary)</Type>
+    <Icon>NearlyComplete</Icon>
+    <Effect>
+      <Type>SkillBonusAbility</Type>
+      <Bonus>Exceptional</Bonus>
+      <AType>Simple</AType>
+      <Amount size="1">11</Amount>
+      <Item>Constitution</Item>
+    </Effect>
+  </Augment>
+  <Augment>
+    <Name>Dexterity Skills - Exceptional Bonus +11</Name>
+    <Description>Exceptional Bonus +11 to the Dexterity based skills of: Balance, Hide,
+Move Silently, Open Lock, and Tumble.</Description>
+    <MinLevel>30</MinLevel>
+    <Type>Nearly Complete: Exceptional Skills (Legendary)</Type>
+    <Icon>NearlyComplete</Icon>
+    <Effect>
+      <Type>SkillBonusAbility</Type>
+      <Bonus>Exceptional</Bonus>
+      <AType>Simple</AType>
+      <Amount size="1">11</Amount>
+      <Item>Dexterity</Item>
+    </Effect>
+  </Augment>
+  <Augment>
+    <Name>Intelligence Skills - Exceptional Bonus +11</Name>
+    <Description>Exceptional Bonus +11 to the Intelligence based skills of: Disable Device, Repair,
+Search, and Spellcraft.</Description>
+    <MinLevel>30</MinLevel>
+    <Type>Nearly Complete: Exceptional Skills (Legendary)</Type>
+    <Icon>NearlyComplete</Icon>
+    <Effect>
+      <Type>SkillBonusAbility</Type>
+      <Bonus>Exceptional</Bonus>
+      <AType>Simple</AType>
+      <Amount size="1">11</Amount>
+      <Item>Intelligence</Item>
+    </Effect>
+  </Augment>
+  <Augment>
+    <Name>Strength Skills - Exceptional Bonus +11</Name>
+    <Description>Exceptional Bonus +11 to the Strength based skills of: Jump and Swim.</Description>
+    <MinLevel>30</MinLevel>
+    <Type>Nearly Complete: Exceptional Skills (Legendary)</Type>
+    <Icon>NearlyComplete</Icon>
+    <Effect>
+      <Type>SkillBonusAbility</Type>
+      <Bonus>Exceptional</Bonus>
+      <AType>Simple</AType>
+      <Amount size="1">11</Amount>
+      <Item>Strength</Item>
+    </Effect>
+  </Augment>
+  <Augment>
+    <Name>Wisdom Skills - Exceptional Bonus +11</Name>
+    <Description>Exceptional Bonus +11 to the Wisdom based skills of: Heal, Listen and Spot.</Description>
+    <MinLevel>30</MinLevel>
+    <Type>Nearly Complete: Exceptional Skills (Legendary)</Type>
+    <Icon>NearlyComplete</Icon>
+    <Effect>
+      <Type>SkillBonusAbility</Type>
+      <Bonus>Exceptional</Bonus>
+      <AType>Simple</AType>
+      <Amount size="1">11</Amount>
+      <Item>Wisdom</Item>
+    </Effect>
+  </Augment>
+  <Augment>
+    <Name>Abjuration Focus +13</Name>
+    <Description>+13 Equipment bonus to the DCs of Abjuration spells.</Description>
+    <MinLevel>30</MinLevel>
+    <Type>Nearly Complete: Spell Focus (Legendary)</Type>
+    <Icon>NearlyComplete</Icon>
+    <Effect>
+      <Type>SpellDC</Type>
+      <Bonus>Equipment</Bonus>
+      <AType>Simple</AType>
+      <Amount size="1">13</Amount>
+      <Item>Abjuration</Item>
+    </Effect>
+  </Augment>
+  <Augment>
+    <Name>Conjuration Focus +13</Name>
+    <Description>+13 Equipment bonus to the DCs of Conjuration spells.</Description>
+    <MinLevel>30</MinLevel>
+    <Type>Nearly Complete: Spell Focus (Legendary)</Type>
+    <Icon>NearlyComplete</Icon>
+    <Effect>
+      <Type>SpellDC</Type>
+      <Bonus>Equipment</Bonus>
+      <AType>Simple</AType>
+      <Amount size="1">13</Amount>
+      <Item>Conjuration</Item>
+    </Effect>
+  </Augment>
+  <Augment>
+    <Name>Enchantment Focus +13</Name>
+    <Description>+13 Equipment bonus to the DCs of Enchantment spells.</Description>
+    <MinLevel>30</MinLevel>
+    <Type>Nearly Complete: Spell Focus (Legendary)</Type>
+    <Icon>NearlyComplete</Icon>
+    <Effect>
+      <Type>SpellDC</Type>
+      <Bonus>Equipment</Bonus>
+      <AType>Simple</AType>
+      <Amount size="1">13</Amount>
+      <Item>Enchantment</Item>
+    </Effect>
+  </Augment>
+  <Augment>
+    <Name>Evocation Focus +13</Name>
+    <Description>+13 Equipment bonus to the DCs of Evocation spells.</Description>
+    <MinLevel>30</MinLevel>
+    <Type>Nearly Complete: Spell Focus (Legendary)</Type>
+    <Icon>NearlyComplete</Icon>
+    <Effect>
+      <Type>SpellDC</Type>
+      <Bonus>Equipment</Bonus>
+      <AType>Simple</AType>
+      <Amount size="1">13</Amount>
+      <Item>Evocation</Item>
+    </Effect>
+  </Augment>
+  <Augment>
+    <Name>Illusion Focus +13</Name>
+    <Description>+13 Equipment bonus to the DCs of Illusion spells.</Description>
+    <MinLevel>30</MinLevel>
+    <Type>Nearly Complete: Spell Focus (Legendary)</Type>
+    <Icon>NearlyComplete</Icon>
+    <Effect>
+      <Type>SpellDC</Type>
+      <Bonus>Equipment</Bonus>
+      <AType>Simple</AType>
+      <Amount size="1">13</Amount>
+      <Item>Illusion</Item>
+    </Effect>
+  </Augment>
+  <Augment>
+    <Name>Necromancy Focus +13</Name>
+    <Description>+13 Equipment bonus to the DCs of Necromancy spells.</Description>
+    <MinLevel>30</MinLevel>
+    <Type>Nearly Complete: Spell Focus (Legendary)</Type>
+    <Icon>NearlyComplete</Icon>
+    <Effect>
+      <Type>SpellDC</Type>
+      <Bonus>Equipment</Bonus>
+      <AType>Simple</AType>
+      <Amount size="1">13</Amount>
+      <Item>Necromancy</Item>
+    </Effect>
+  </Augment>
+  <Augment>
+    <Name>Transmutation Focus +13</Name>
+    <Description>+13 Equipment bonus to the DCs of Transmutation spells.</Description>
+    <MinLevel>30</MinLevel>
+    <Type>Nearly Complete: Spell Focus (Legendary)</Type>
+    <Icon>NearlyComplete</Icon>
+    <Effect>
+      <Type>SpellDC</Type>
+      <Bonus>Equipment</Bonus>
+      <AType>Simple</AType>
+      <Amount size="1">13</Amount>
+      <Item>Transmutation</Item>
+    </Effect>
+  </Augment>
+</Augments>

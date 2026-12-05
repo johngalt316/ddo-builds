@@ -1339,6 +1339,7 @@ Passive: +3% bonus to dodge.</Description>
       </Requirements>
       <Effect>
         <Type>DodgeBonus</Type>
+        <Type>DodgeCapBonus</Type>
         <Bonus>Enhancement</Bonus>
         <AType>SliderValue</AType>
         <Amount size="1">5</Amount>
@@ -1800,11 +1801,10 @@ and Critical Damage Multiplier.
           <Icon>ATNotHalfBadBlade</Icon>
           <CostPerRank size="1">2</CostPerRank>
           <Effect>
-            <Type>Hitpoints</Type>
+            <Type>HitpointsPercent</Type>
             <Bonus>Competence</Bonus>
             <AType>Simple</AType>
             <Amount size="1">15</Amount>
-            <Percent/>
             <ApplyAsItemEffect/>
           </Effect>
           <Effect>

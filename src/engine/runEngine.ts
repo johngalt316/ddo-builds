@@ -450,9 +450,19 @@ export function runEngine(input: RunEngineInput): EngineResult {
         continue;
       }
       const items = effect.items?.length ? effect.items : [''];
+      // Upstream encodes "this source is worth N stacks" by repeating the
+      // `<Type>` list N times (metamagic feats carry Sharp Magic / Lunar
+      // Studies / Metamagic Mastery with every type doubled; the matching
+      // enhancement lists each type once, so its odd stack is what moves
+      // the group off the zero slots of the Amount table). Collapse the
+      // repeats so both sides share one group and count stacks properly.
+      const uniqueTypes = [...new Set(effect.types)];
+      const repeat = effect.types.length / uniqueTypes.length;
+      const stackWeight = Number.isInteger(repeat) ? repeat : 1;
+      const groupTypes = stackWeight > 1 ? uniqueTypes : effect.types;
       const key = JSON.stringify([
         effect.displayName,
-        [...effect.types].sort(),
+        [...groupTypes].sort(),
         effect.bonus ?? '',
         [...items].sort(),
         !!effect.isPercent,
@@ -462,7 +472,7 @@ export function runEngine(input: RunEngineInput): EngineResult {
       if (!g) {
         g = {
           displayName: effect.displayName,
-          types: effect.types,
+          types: groupTypes,
           bonus: effect.bonus ?? '',
           items,
           amount: effect.amount ?? [],
@@ -478,7 +488,7 @@ export function runEngine(input: RunEngineInput): EngineResult {
       // as N separate single-rank sources — DDOBuilderV2's Amount table is
       // sized for max-stacks-across-all-sources (e.g. EPL FatePoint at 54
       // = 18 distinct EPLs × 3 ranks each).
-      g.count += rankCount;
+      g.count += rankCount * stackWeight;
       g.sources.push(source);
       continue;
     }

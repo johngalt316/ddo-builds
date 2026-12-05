@@ -1,5 +1,5 @@
 {
-  "count": 23,
+  "count": 24,
   "groupSizes": [
     {
       "name": "Martial",
@@ -16,6 +16,10 @@
     {
       "name": "One Handed",
       "weaponCount": 21
+    },
+    {
+      "name": "Hand and a Half",
+      "weaponCount": 4
     },
     {
       "name": "Two Handed",
@@ -71,7 +75,7 @@
     },
     {
       "name": "Slashing",
-      "weaponCount": 15
+      "weaponCount": 14
     },
     {
       "name": "Bludgeoning",
@@ -79,7 +83,7 @@
     },
     {
       "name": "Piercing",
-      "weaponCount": 5
+      "weaponCount": 6
     },
     {
       "name": "Swashbuckling",

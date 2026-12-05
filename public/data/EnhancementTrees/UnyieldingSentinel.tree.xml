@@ -315,6 +315,7 @@ ability will put every Epic Strike onto this ability's cooldown.</Description>
                  <Amount size="3">0 0 5</Amount>
                </Effect>
                <Effect>
+                 <DisplayName>Battle Guard</DisplayName>
                  <Type>PRR</Type>
                  <Type>MRR</Type>
                  <Bonus>Enhancement</Bonus>
@@ -960,20 +961,18 @@ Rank 3: Double this bonus if you are using the Unyielding Sentinel Destiny Mantl
          </Requirements>
          <Effect>
             <DisplayName>Unyielding Sentinel: Strength of Vitality (No mantle)</DisplayName>
-            <Type>Hitpoints</Type>
+            <Type>HitpointsPercent</Type>
             <Bonus>Insightful</Bonus>
             <AType>Stacks</AType>
             <Amount size="3">3 6 10</Amount>
-            <Percent/>
             <ApplyAsItemEffect/>
          </Effect>
          <Effect>
             <DisplayName>Unyielding Sentinel: Strength of Vitality (with mantle)</DisplayName>
-            <Type>Hitpoints</Type>
+            <Type>HitpointsPercent</Type>
             <Bonus>Insightful</Bonus>
             <AType>Stacks</AType>
             <Amount size="3">0 0 20</Amount>
-            <Percent/>
             <ApplyAsItemEffect/>
             <Requirements>
                <Requirement>
@@ -1034,11 +1033,10 @@ bonus to Maximum Hit Points.</Description>
          </Effect>
          <Effect>
             <DisplayName>Unyielding Sentinel: Deific Resilience</DisplayName>
-            <Type>Hitpoints</Type>
+            <Type>HitpointsPercent</Type>
             <Bonus>Quality</Bonus>
             <AType>Stacks</AType>
             <Amount size="1">5</Amount>
-            <Percent/>
             <ApplyAsItemEffect/>
              <Requirements>
                  <Requirement>

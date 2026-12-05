@@ -620,7 +620,7 @@
     "sources": [
       {
         "source": "[A] Necklace: Legendary Black Dynamo → Melancholic False Life (Legendary)",
-        "bonusType": "False Life",
+        "bonusType": "Enhancement",
         "value": 57
       },
       {
@@ -2175,14 +2175,19 @@
     ]
   },
   "ac": {
-    "total": 132,
-    "appliedCount": 17,
+    "total": 70,
+    "appliedCount": 16,
     "dominatedCount": 0,
     "sources": [
       {
         "source": "[A] Armor: Dinosaur Bone Outfit → +5% Reaper Bonus to AC and +3 PRR",
         "bonusType": "Reaper",
         "value": 5
+      },
+      {
+        "source": "[D] Grandmaster of Flowers: Grandmaster of Flowers: Catch the Wind",
+        "bonusType": "Destiny",
+        "value": 6
       },
       {
         "source": "[E] Shintao: Shintao: Argent Fist",
@@ -2203,16 +2208,6 @@
         "source": "[F] Attack: Base AC",
         "bonusType": "Base",
         "value": 10
-      },
-      {
-        "source": "[F] Fount of Life",
-        "bonusType": "Destiny",
-        "value": 0
-      },
-      {
-        "source": "[F] Fount of Life",
-        "bonusType": "Destiny",
-        "value": 0
       },
       {
         "source": "[F] Fount of Life",
@@ -2241,28 +2236,28 @@
       },
       {
         "source": "[PL] Past Life: Martial Sphere: Ancient Tactics ×3",
-        "bonusType": "Unique",
-        "value": 15
+        "bonusType": "Stacking",
+        "value": 3
       },
       {
         "source": "[PL] Past Life: Martial Sphere: Doublestrike ×3",
-        "bonusType": "Unique",
-        "value": 15
+        "bonusType": "Stacking",
+        "value": 3
       },
       {
         "source": "[PL] Past Life: Martial Sphere: Fortification ×3",
-        "bonusType": "Unique",
-        "value": 15
+        "bonusType": "Stacking",
+        "value": 3
       },
       {
         "source": "[PL] Past Life: Martial Sphere: Skill Mastery ×3",
-        "bonusType": "Unique",
-        "value": 15
+        "bonusType": "Stacking",
+        "value": 3
       },
       {
         "source": "[PL] Past Life: Martial Sphere: Trap Damage Absorption ×3",
-        "bonusType": "Unique",
-        "value": 15
+        "bonusType": "Stacking",
+        "value": 3
       }
     ]
   },
@@ -2335,7 +2330,7 @@
   },
   "prr": {
     "total": 243,
-    "appliedCount": 32,
+    "appliedCount": 30,
     "dominatedCount": 0,
     "sources": [
       {
@@ -2419,16 +2414,6 @@
         "value": 0
       },
       {
-        "source": "[F] Fount of Life",
-        "bonusType": "Destiny",
-        "value": 0
-      },
-      {
-        "source": "[F] Fount of Life",
-        "bonusType": "Destiny",
-        "value": 0
-      },
-      {
         "source": "[F] Next Fall: +1 Attack and Damage (rare): Next Fall: Attack and Damage: +2 PRR",
         "bonusType": "Stacking",
         "value": 2
@@ -2501,8 +2486,8 @@
     ]
   },
   "mrr": {
-    "total": 122,
-    "appliedCount": 16,
+    "total": 137,
+    "appliedCount": 21,
     "dominatedCount": 0,
     "sources": [
       {
@@ -2564,6 +2549,31 @@
         "source": "[PL] Past Life: Deep Gnome ×3",
         "bonusType": "Stacking",
         "value": 9
+      },
+      {
+        "source": "[PL] Past Life: Martial Sphere: Ancient Tactics ×3",
+        "bonusType": "Stacking",
+        "value": 3
+      },
+      {
+        "source": "[PL] Past Life: Martial Sphere: Doublestrike ×3",
+        "bonusType": "Stacking",
+        "value": 3
+      },
+      {
+        "source": "[PL] Past Life: Martial Sphere: Fortification ×3",
+        "bonusType": "Stacking",
+        "value": 3
+      },
+      {
+        "source": "[PL] Past Life: Martial Sphere: Skill Mastery ×3",
+        "bonusType": "Stacking",
+        "value": 3
+      },
+      {
+        "source": "[PL] Past Life: Martial Sphere: Trap Damage Absorption ×3",
+        "bonusType": "Stacking",
+        "value": 3
       },
       {
         "source": "[PL] Past Life: Warlock - Acolyte of the Skin ×3",
@@ -2980,21 +2990,10 @@
     ]
   },
   "universalSpellCriticalChance": {
-    "total": 10,
-    "appliedCount": 2,
+    "total": 0,
+    "appliedCount": 0,
     "dominatedCount": 0,
-    "sources": [
-      {
-        "source": "[D] Shadowdancer: Shadowdancer: Shadow Training → Magical Training",
-        "bonusType": "Feat",
-        "value": 5
-      },
-      {
-        "source": "[F] Monk 1: Magical Training",
-        "bonusType": "Feat",
-        "value": 5
-      }
-    ]
+    "sources": []
   },
   "universalSpellCriticalDamage": {
     "total": 0,
@@ -3373,173 +3372,82 @@
   },
   "spellCriticalChance": {
     "Acid": {
-      "total": 10,
-      "appliedCount": 1,
+      "total": 0,
+      "appliedCount": 0,
       "dominatedCount": 0,
-      "sources": [
-        {
-          "source": "Universal Spell Lore",
-          "bonusType": "(untyped)",
-          "value": 10,
-          "target": "Acid"
-        }
-      ]
+      "sources": []
     },
     "Chaos": {
-      "total": 10,
-      "appliedCount": 1,
+      "total": 0,
+      "appliedCount": 0,
       "dominatedCount": 0,
-      "sources": [
-        {
-          "source": "Universal Spell Lore",
-          "bonusType": "(untyped)",
-          "value": 10,
-          "target": "Chaos"
-        }
-      ]
+      "sources": []
     },
     "Cold": {
-      "total": 10,
-      "appliedCount": 1,
+      "total": 0,
+      "appliedCount": 0,
       "dominatedCount": 0,
-      "sources": [
-        {
-          "source": "Universal Spell Lore",
-          "bonusType": "(untyped)",
-          "value": 10,
-          "target": "Cold"
-        }
-      ]
+      "sources": []
     },
     "Electric": {
-      "total": 10,
-      "appliedCount": 1,
+      "total": 0,
+      "appliedCount": 0,
       "dominatedCount": 0,
-      "sources": [
-        {
-          "source": "Universal Spell Lore",
-          "bonusType": "(untyped)",
-          "value": 10,
-          "target": "Electric"
-        }
-      ]
+      "sources": []
     },
     "Evil": {
-      "total": 10,
-      "appliedCount": 1,
+      "total": 0,
+      "appliedCount": 0,
       "dominatedCount": 0,
-      "sources": [
-        {
-          "source": "Universal Spell Lore",
-          "bonusType": "(untyped)",
-          "value": 10,
-          "target": "Evil"
-        }
-      ]
+      "sources": []
     },
     "Fire": {
-      "total": 10,
-      "appliedCount": 1,
+      "total": 0,
+      "appliedCount": 0,
       "dominatedCount": 0,
-      "sources": [
-        {
-          "source": "Universal Spell Lore",
-          "bonusType": "(untyped)",
-          "value": 10,
-          "target": "Fire"
-        }
-      ]
+      "sources": []
     },
     "Force": {
-      "total": 10,
-      "appliedCount": 1,
+      "total": 0,
+      "appliedCount": 0,
       "dominatedCount": 0,
-      "sources": [
-        {
-          "source": "Universal Spell Lore",
-          "bonusType": "(untyped)",
-          "value": 10,
-          "target": "Force"
-        }
-      ]
+      "sources": []
     },
     "Light/Alignment": {
-      "total": 10,
-      "appliedCount": 1,
+      "total": 0,
+      "appliedCount": 0,
       "dominatedCount": 0,
-      "sources": [
-        {
-          "source": "Universal Spell Lore",
-          "bonusType": "(untyped)",
-          "value": 10,
-          "target": "Light/Alignment"
-        }
-      ]
+      "sources": []
     },
     "Negative": {
-      "total": 10,
-      "appliedCount": 1,
+      "total": 0,
+      "appliedCount": 0,
       "dominatedCount": 0,
-      "sources": [
-        {
-          "source": "Universal Spell Lore",
-          "bonusType": "(untyped)",
-          "value": 10,
-          "target": "Negative"
-        }
-      ]
+      "sources": []
     },
     "Poison": {
-      "total": 10,
-      "appliedCount": 1,
+      "total": 0,
+      "appliedCount": 0,
       "dominatedCount": 0,
-      "sources": [
-        {
-          "source": "Universal Spell Lore",
-          "bonusType": "(untyped)",
-          "value": 10,
-          "target": "Poison"
-        }
-      ]
+      "sources": []
     },
     "Positive": {
-      "total": 10,
-      "appliedCount": 1,
+      "total": 0,
+      "appliedCount": 0,
       "dominatedCount": 0,
-      "sources": [
-        {
-          "source": "Universal Spell Lore",
-          "bonusType": "(untyped)",
-          "value": 10,
-          "target": "Positive"
-        }
-      ]
+      "sources": []
     },
     "Repair": {
-      "total": 10,
-      "appliedCount": 1,
+      "total": 0,
+      "appliedCount": 0,
       "dominatedCount": 0,
-      "sources": [
-        {
-          "source": "Universal Spell Lore",
-          "bonusType": "(untyped)",
-          "value": 10,
-          "target": "Repair"
-        }
-      ]
+      "sources": []
     },
     "Sonic": {
-      "total": 10,
-      "appliedCount": 1,
+      "total": 0,
+      "appliedCount": 0,
       "dominatedCount": 0,
-      "sources": [
-        {
-          "source": "Universal Spell Lore",
-          "bonusType": "(untyped)",
-          "value": 10,
-          "target": "Sonic"
-        }
-      ]
+      "sources": []
     }
   },
   "spellCriticalDamage": {

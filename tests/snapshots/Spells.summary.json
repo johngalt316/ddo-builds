@@ -1,5 +1,5 @@
 {
-  "count": 729,
+  "count": 733,
   "schools": [
     "",
     "Abjuration",
@@ -12,19 +12,19 @@
     "Necromancy",
     "Transmutation"
   ],
-  "withDamage": 284,
-  "withDC": 245,
+  "withDamage": 304,
+  "withDC": 265,
   "withEffects": 106,
   "metamagicCounts": {
     "enlarge": 284,
-    "quicken": 591,
-    "extend": 143,
+    "quicken": 615,
+    "extend": 144,
     "accelerate": 56,
-    "empower": 253,
+    "empower": 273,
     "empowerHealing": 33,
-    "intensify": 244,
-    "maximize": 258,
-    "embolden": 226,
+    "intensify": 264,
+    "maximize": 278,
+    "embolden": 246,
     "heighten": 234
   },
   "sample": {
@@ -118,7 +118,7 @@
         }
       ],
       "effects": [],
-      "maxCasterLevel": 5,
+      "maxCasterLevel": 20,
       "maxTargetCap": 100,
       "cooldown": 2
     }

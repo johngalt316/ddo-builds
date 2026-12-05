@@ -5,6 +5,7 @@
 export type EffectTypeName =
   | 'ACBonus'
   | 'ACBonusShield'
+  | 'ACPercent'
   | 'AbilityBonus'
   | 'AddGroupWeapon'
   | 'ArcaneSpellFailure'
@@ -72,6 +73,7 @@ export type EffectTypeName =
   | 'HirelingSaveBonus'
   | 'HirelingSpellPower'
   | 'Hitpoints'
+  | 'HitpointsPercent'
   | 'HitpointsReaper'
   | 'HitpointsStyleBonus'
   | 'ImbueDice'
@@ -157,7 +159,6 @@ export type EffectTypeName =
   | 'SongUniversalSpellPower'
   | 'SpellCostReduction'
   | 'SpellCriticalDamage'
-  | 'SpellCooldownReduction'
   | 'SpellDC'
   | 'SpellLikeAbility'
   | 'SpellListAddition'
@@ -228,6 +229,7 @@ export type EffectTypeName =
 export const EFFECT_TYPE_NAMES: readonly EffectTypeName[] = [
   'ACBonus',
   'ACBonusShield',
+  'ACPercent',
   'AbilityBonus',
   'AddGroupWeapon',
   'ArcaneSpellFailure',
@@ -295,6 +297,7 @@ export const EFFECT_TYPE_NAMES: readonly EffectTypeName[] = [
   'HirelingSaveBonus',
   'HirelingSpellPower',
   'Hitpoints',
+  'HitpointsPercent',
   'HitpointsReaper',
   'HitpointsStyleBonus',
   'ImbueDice',
@@ -380,7 +383,6 @@ export const EFFECT_TYPE_NAMES: readonly EffectTypeName[] = [
   'SongUniversalSpellPower',
   'SpellCostReduction',
   'SpellCriticalDamage',
-  'SpellCooldownReduction',
   'SpellDC',
   'SpellLikeAbility',
   'SpellListAddition',

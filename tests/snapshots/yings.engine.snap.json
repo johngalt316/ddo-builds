@@ -14,19 +14,25 @@
     },
     "requirementsFailedCount": 108,
     "totalSourcedEffects": 1120,
-    "totalAppliedBonuses": 1282
+    "totalAppliedBonuses": 1284
   },
   "abilityScores": {
     "STR": {
-      "total": 26,
-      "appliedCount": 9,
-      "dominatedCount": 4,
+      "total": 28,
+      "appliedCount": 10,
+      "dominatedCount": 2,
       "sources": [
         {
           "source": "[A] Helmet: Legendary Dread Stalker's Skullcap → Globe of True Imperial Blood",
           "bonusType": "Exceptional",
           "value": 1,
           "target": "All"
+        },
+        {
+          "source": "[D] Fury of the Wild: Fury of the Wild: Primal Scream",
+          "bonusType": "Morale",
+          "value": 2,
+          "target": "Strength"
         },
         {
           "source": "[F] Aasimar: Fallen Bond",
@@ -78,9 +84,9 @@
       ]
     },
     "DEX": {
-      "total": 57,
-      "appliedCount": 17,
-      "dominatedCount": 2,
+      "total": 59,
+      "appliedCount": 18,
+      "dominatedCount": 0,
       "sources": [
         {
           "source": "[A] Helmet: Legendary Dread Stalker's Skullcap → Globe of True Imperial Blood",
@@ -92,6 +98,12 @@
           "source": "[D] Fury of the Wild: Fury of the Wild: Fury Selector → Spirit of the Beast",
           "bonusType": "Penalty",
           "value": 0,
+          "target": "Dexterity"
+        },
+        {
+          "source": "[D] Fury of the Wild: Fury of the Wild: Primal Scream",
+          "bonusType": "Morale",
+          "value": 2,
           "target": "Dexterity"
         },
         {
@@ -186,9 +198,9 @@
       ]
     },
     "CON": {
-      "total": 59,
-      "appliedCount": 14,
-      "dominatedCount": 3,
+      "total": 61,
+      "appliedCount": 15,
+      "dominatedCount": 1,
       "sources": [
         {
           "source": "[A] Cloak: Legendary Dread Stalker's Cloak → Diamond of Insightful Constitution",
@@ -207,6 +219,12 @@
           "bonusType": "Exceptional",
           "value": 1,
           "target": "All"
+        },
+        {
+          "source": "[D] Fury of the Wild: Fury of the Wild: Primal Scream",
+          "bonusType": "Morale",
+          "value": 2,
+          "target": "Constitution"
         },
         {
           "source": "[F] Completionist",
@@ -523,7 +541,7 @@
     }
   },
   "hitPoints": {
-    "total": 4109,
+    "total": 4156,
     "appliedCount": 41,
     "dominatedCount": 0,
     "sources": [
@@ -723,9 +741,9 @@
         "value": 172
       },
       {
-        "source": "Constitution mod (+24) × 34 levels",
+        "source": "Constitution mod (+25) × 34 levels",
         "bonusType": "Stacking",
-        "value": 816
+        "value": 850
       },
       {
         "source": "Fate Points (×2 HP each, 60 fate points)",
@@ -1121,7 +1139,7 @@
     }
   },
   "meleePower": {
-    "total": 393,
+    "total": 399,
     "appliedCount": 77,
     "dominatedCount": 0,
     "sources": [
@@ -1489,12 +1507,12 @@
       {
         "source": "[R] Dread Adversary: Reaper's Blade IV",
         "bonusType": "Reaper",
-        "value": 3
+        "value": 6
       },
       {
         "source": "[R] Dread Adversary: Reaper's Blade V",
         "bonusType": "Reaper",
-        "value": 3
+        "value": 6
       },
       {
         "source": "[R] Dread Adversary: Reaper's Offense V",
@@ -1514,7 +1532,7 @@
     ]
   },
   "rangedPower": {
-    "total": 251,
+    "total": 257,
     "appliedCount": 43,
     "dominatedCount": 0,
     "sources": [
@@ -1722,12 +1740,12 @@
       {
         "source": "[R] Dread Adversary: Reaper's Shot IV",
         "bonusType": "Reaper",
-        "value": 3
+        "value": 6
       },
       {
         "source": "[R] Dread Adversary: Reaper's Shot V",
         "bonusType": "Reaper",
-        "value": 3
+        "value": 6
       },
       {
         "source": "[S] Dread Stalker (3-piece tier ≥ 3)",
@@ -2104,7 +2122,7 @@
     ]
   },
   "ac": {
-    "total": 139,
+    "total": 74,
     "appliedCount": 15,
     "dominatedCount": 0,
     "sources": [
@@ -2160,28 +2178,28 @@
       },
       {
         "source": "[PL] Past Life: Martial Sphere: Ancient Tactics ×3",
-        "bonusType": "Unique",
-        "value": 15
+        "bonusType": "Stacking",
+        "value": 3
       },
       {
         "source": "[PL] Past Life: Martial Sphere: Doublestrike ×3",
-        "bonusType": "Unique",
-        "value": 15
+        "bonusType": "Stacking",
+        "value": 3
       },
       {
         "source": "[PL] Past Life: Martial Sphere: Fortification ×3",
-        "bonusType": "Unique",
-        "value": 15
+        "bonusType": "Stacking",
+        "value": 3
       },
       {
         "source": "[PL] Past Life: Martial Sphere: Skill Mastery ×3",
-        "bonusType": "Unique",
-        "value": 15
+        "bonusType": "Stacking",
+        "value": 3
       },
       {
         "source": "[PL] Past Life: Martial Sphere: Trap Damage Absorption ×3",
-        "bonusType": "Unique",
-        "value": 15
+        "bonusType": "Stacking",
+        "value": 3
       }
     ]
   },
@@ -2410,8 +2428,8 @@
     ]
   },
   "mrr": {
-    "total": 68,
-    "appliedCount": 9,
+    "total": 83,
+    "appliedCount": 14,
     "dominatedCount": 0,
     "sources": [
       {
@@ -2438,6 +2456,31 @@
         "source": "[PL] Past Life: Deep Gnome ×3",
         "bonusType": "Stacking",
         "value": 9
+      },
+      {
+        "source": "[PL] Past Life: Martial Sphere: Ancient Tactics ×3",
+        "bonusType": "Stacking",
+        "value": 3
+      },
+      {
+        "source": "[PL] Past Life: Martial Sphere: Doublestrike ×3",
+        "bonusType": "Stacking",
+        "value": 3
+      },
+      {
+        "source": "[PL] Past Life: Martial Sphere: Fortification ×3",
+        "bonusType": "Stacking",
+        "value": 3
+      },
+      {
+        "source": "[PL] Past Life: Martial Sphere: Skill Mastery ×3",
+        "bonusType": "Stacking",
+        "value": 3
+      },
+      {
+        "source": "[PL] Past Life: Martial Sphere: Trap Damage Absorption ×3",
+        "bonusType": "Stacking",
+        "value": 3
       },
       {
         "source": "[PL] Past Life: Warlock - Acolyte of the Skin ×3",
@@ -3123,21 +3166,10 @@
     ]
   },
   "universalSpellCriticalChance": {
-    "total": 10,
-    "appliedCount": 2,
+    "total": 0,
+    "appliedCount": 0,
     "dominatedCount": 0,
-    "sources": [
-      {
-        "source": "[D] Shadowdancer: Shadowdancer: Shadow Training → Magical Training",
-        "bonusType": "Feat",
-        "value": 5
-      },
-      {
-        "source": "[F] Monk 1: Magical Training",
-        "bonusType": "Feat",
-        "value": 5
-      }
-    ]
+    "sources": []
   },
   "universalSpellCriticalDamage": {
     "total": 0,
@@ -3582,173 +3614,82 @@
   },
   "spellCriticalChance": {
     "Acid": {
-      "total": 10,
-      "appliedCount": 1,
+      "total": 0,
+      "appliedCount": 0,
       "dominatedCount": 0,
-      "sources": [
-        {
-          "source": "Universal Spell Lore",
-          "bonusType": "(untyped)",
-          "value": 10,
-          "target": "Acid"
-        }
-      ]
+      "sources": []
     },
     "Chaos": {
-      "total": 10,
-      "appliedCount": 1,
+      "total": 0,
+      "appliedCount": 0,
       "dominatedCount": 0,
-      "sources": [
-        {
-          "source": "Universal Spell Lore",
-          "bonusType": "(untyped)",
-          "value": 10,
-          "target": "Chaos"
-        }
-      ]
+      "sources": []
     },
     "Cold": {
-      "total": 10,
-      "appliedCount": 1,
+      "total": 0,
+      "appliedCount": 0,
       "dominatedCount": 0,
-      "sources": [
-        {
-          "source": "Universal Spell Lore",
-          "bonusType": "(untyped)",
-          "value": 10,
-          "target": "Cold"
-        }
-      ]
+      "sources": []
     },
     "Electric": {
-      "total": 10,
-      "appliedCount": 1,
+      "total": 0,
+      "appliedCount": 0,
       "dominatedCount": 0,
-      "sources": [
-        {
-          "source": "Universal Spell Lore",
-          "bonusType": "(untyped)",
-          "value": 10,
-          "target": "Electric"
-        }
-      ]
+      "sources": []
     },
     "Evil": {
-      "total": 10,
-      "appliedCount": 1,
+      "total": 0,
+      "appliedCount": 0,
       "dominatedCount": 0,
-      "sources": [
-        {
-          "source": "Universal Spell Lore",
-          "bonusType": "(untyped)",
-          "value": 10,
-          "target": "Evil"
-        }
-      ]
+      "sources": []
     },
     "Fire": {
-      "total": 10,
-      "appliedCount": 1,
+      "total": 0,
+      "appliedCount": 0,
       "dominatedCount": 0,
-      "sources": [
-        {
-          "source": "Universal Spell Lore",
-          "bonusType": "(untyped)",
-          "value": 10,
-          "target": "Fire"
-        }
-      ]
+      "sources": []
     },
     "Force": {
-      "total": 10,
-      "appliedCount": 1,
+      "total": 0,
+      "appliedCount": 0,
       "dominatedCount": 0,
-      "sources": [
-        {
-          "source": "Universal Spell Lore",
-          "bonusType": "(untyped)",
-          "value": 10,
-          "target": "Force"
-        }
-      ]
+      "sources": []
     },
     "Light/Alignment": {
-      "total": 10,
-      "appliedCount": 1,
+      "total": 0,
+      "appliedCount": 0,
       "dominatedCount": 0,
-      "sources": [
-        {
-          "source": "Universal Spell Lore",
-          "bonusType": "(untyped)",
-          "value": 10,
-          "target": "Light/Alignment"
-        }
-      ]
+      "sources": []
     },
     "Negative": {
-      "total": 10,
-      "appliedCount": 1,
+      "total": 0,
+      "appliedCount": 0,
       "dominatedCount": 0,
-      "sources": [
-        {
-          "source": "Universal Spell Lore",
-          "bonusType": "(untyped)",
-          "value": 10,
-          "target": "Negative"
-        }
-      ]
+      "sources": []
     },
     "Poison": {
-      "total": 10,
-      "appliedCount": 1,
+      "total": 0,
+      "appliedCount": 0,
       "dominatedCount": 0,
-      "sources": [
-        {
-          "source": "Universal Spell Lore",
-          "bonusType": "(untyped)",
-          "value": 10,
-          "target": "Poison"
-        }
-      ]
+      "sources": []
     },
     "Positive": {
-      "total": 10,
-      "appliedCount": 1,
+      "total": 0,
+      "appliedCount": 0,
       "dominatedCount": 0,
-      "sources": [
-        {
-          "source": "Universal Spell Lore",
-          "bonusType": "(untyped)",
-          "value": 10,
-          "target": "Positive"
-        }
-      ]
+      "sources": []
     },
     "Repair": {
-      "total": 10,
-      "appliedCount": 1,
+      "total": 0,
+      "appliedCount": 0,
       "dominatedCount": 0,
-      "sources": [
-        {
-          "source": "Universal Spell Lore",
-          "bonusType": "(untyped)",
-          "value": 10,
-          "target": "Repair"
-        }
-      ]
+      "sources": []
     },
     "Sonic": {
-      "total": 10,
-      "appliedCount": 1,
+      "total": 0,
+      "appliedCount": 0,
       "dominatedCount": 0,
-      "sources": [
-        {
-          "source": "Universal Spell Lore",
-          "bonusType": "(untyped)",
-          "value": 10,
-          "target": "Sonic"
-        }
-      ]
+      "sources": []
     }
   },
   "spellCriticalDamage": {
@@ -3833,7 +3774,7 @@
   },
   "skills": {
     "balance": {
-      "total": 65,
+      "total": 66,
       "appliedCount": 17,
       "dominatedCount": 0,
       "sources": [
@@ -3930,7 +3871,7 @@
         {
           "source": "Dexterity modifier",
           "bonusType": "(untyped)",
-          "value": 23
+          "value": 24
         },
         {
           "source": "Ranks (21)",
@@ -4030,7 +3971,7 @@
       ]
     },
     "concentration": {
-      "total": 90,
+      "total": 91,
       "appliedCount": 18,
       "dominatedCount": 0,
       "sources": [
@@ -4133,7 +4074,7 @@
         {
           "source": "Constitution modifier",
           "bonusType": "(untyped)",
-          "value": 24
+          "value": 25
         },
         {
           "source": "Ranks (23)",
@@ -4449,7 +4390,7 @@
       ]
     },
     "hide": {
-      "total": 49,
+      "total": 50,
       "appliedCount": 16,
       "dominatedCount": 1,
       "sources": [
@@ -4546,7 +4487,7 @@
         {
           "source": "Dexterity modifier",
           "bonusType": "(untyped)",
-          "value": 23
+          "value": 24
         }
       ]
     },
@@ -4653,7 +4594,7 @@
       ]
     },
     "jump": {
-      "total": 28,
+      "total": 29,
       "appliedCount": 15,
       "dominatedCount": 0,
       "sources": [
@@ -4744,7 +4685,7 @@
         {
           "source": "Strength modifier",
           "bonusType": "(untyped)",
-          "value": 8
+          "value": 9
         }
       ]
     },
@@ -4851,7 +4792,7 @@
       ]
     },
     "move_silently": {
-      "total": 50,
+      "total": 51,
       "appliedCount": 17,
       "dominatedCount": 1,
       "sources": [
@@ -4954,7 +4895,7 @@
         {
           "source": "Dexterity modifier",
           "bonusType": "(untyped)",
-          "value": 23
+          "value": 24
         }
       ]
     },
@@ -5306,7 +5247,7 @@
       ]
     },
     "swim": {
-      "total": 27,
+      "total": 28,
       "appliedCount": 14,
       "dominatedCount": 0,
       "sources": [
@@ -5391,12 +5332,12 @@
         {
           "source": "Strength modifier",
           "bonusType": "(untyped)",
-          "value": 8
+          "value": 9
         }
       ]
     },
     "tumble": {
-      "total": 64,
+      "total": 65,
       "appliedCount": 17,
       "dominatedCount": 0,
       "sources": [
@@ -5493,7 +5434,7 @@
         {
           "source": "Dexterity modifier",
           "bonusType": "(untyped)",
-          "value": 23
+          "value": 24
         },
         {
           "source": "Ranks (20)",

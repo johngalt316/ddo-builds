@@ -13,8 +13,8 @@
       "Slider": 3
     },
     "requirementsFailedCount": 99,
-    "totalSourcedEffects": 1091,
-    "totalAppliedBonuses": 1288
+    "totalSourcedEffects": 1096,
+    "totalAppliedBonuses": 1284
   },
   "abilityScores": {
     "STR": {
@@ -1370,8 +1370,8 @@
     ]
   },
   "sneakAttackDice": {
-    "total": 56,
-    "appliedCount": 40,
+    "total": 48,
+    "appliedCount": 39,
     "dominatedCount": 0,
     "sources": [
       {
@@ -1563,12 +1563,7 @@
       {
         "source": "[F] Arcane Trickster: Sharp Magic",
         "bonusType": "Enhancement",
-        "value": 4
-      },
-      {
-        "source": "[F] Arcane Trickster: Sharp Magic",
-        "bonusType": "Enhancement",
-        "value": 4
+        "value": 0
       },
       {
         "source": "[F] Improved Sneak Attack",
@@ -1772,7 +1767,7 @@
     ]
   },
   "ac": {
-    "total": 108,
+    "total": 18,
     "appliedCount": 9,
     "dominatedCount": 0,
     "sources": [
@@ -1798,28 +1793,28 @@
       },
       {
         "source": "[PL] Past Life: Martial Sphere: Ancient Tactics ×3",
-        "bonusType": "Unique",
-        "value": 15
+        "bonusType": "Stacking",
+        "value": 3
       },
       {
         "source": "[PL] Past Life: Martial Sphere: Doublestrike ×3",
-        "bonusType": "Unique",
-        "value": 15
+        "bonusType": "Stacking",
+        "value": 3
       },
       {
         "source": "[PL] Past Life: Martial Sphere: Fortification ×3",
-        "bonusType": "Unique",
-        "value": 15
+        "bonusType": "Stacking",
+        "value": 3
       },
       {
         "source": "[PL] Past Life: Martial Sphere: Skill Mastery ×3",
-        "bonusType": "Unique",
-        "value": 15
+        "bonusType": "Stacking",
+        "value": 3
       },
       {
         "source": "[PL] Past Life: Martial Sphere: Trap Damage Absorption ×3",
-        "bonusType": "Unique",
-        "value": 15
+        "bonusType": "Stacking",
+        "value": 3
       }
     ]
   },
@@ -1954,8 +1949,8 @@
     ]
   },
   "mrr": {
-    "total": 94,
-    "appliedCount": 12,
+    "total": 85,
+    "appliedCount": 16,
     "dominatedCount": 0,
     "sources": [
       {
@@ -1986,12 +1981,7 @@
       {
         "source": "[F] Magus of the Eclipse: Lunar Studies",
         "bonusType": "Destiny",
-        "value": 12
-      },
-      {
-        "source": "[F] Magus of the Eclipse: Lunar Studies",
-        "bonusType": "Destiny",
-        "value": 12
+        "value": 0
       },
       {
         "source": "[PL] Inherent Magical Resistance ×2",
@@ -2002,6 +1992,31 @@
         "source": "[PL] Past Life: Deep Gnome ×3",
         "bonusType": "Stacking",
         "value": 9
+      },
+      {
+        "source": "[PL] Past Life: Martial Sphere: Ancient Tactics ×3",
+        "bonusType": "Stacking",
+        "value": 3
+      },
+      {
+        "source": "[PL] Past Life: Martial Sphere: Doublestrike ×3",
+        "bonusType": "Stacking",
+        "value": 3
+      },
+      {
+        "source": "[PL] Past Life: Martial Sphere: Fortification ×3",
+        "bonusType": "Stacking",
+        "value": 3
+      },
+      {
+        "source": "[PL] Past Life: Martial Sphere: Skill Mastery ×3",
+        "bonusType": "Stacking",
+        "value": 3
+      },
+      {
+        "source": "[PL] Past Life: Martial Sphere: Trap Damage Absorption ×3",
+        "bonusType": "Stacking",
+        "value": 3
       },
       {
         "source": "[PL] Past Life: Warlock ×3",
@@ -2021,19 +2036,14 @@
     ]
   },
   "spellResistance": {
-    "total": 24,
-    "appliedCount": 2,
+    "total": 0,
+    "appliedCount": 1,
     "dominatedCount": 0,
     "sources": [
       {
         "source": "[F] Magus of the Eclipse: Lunar Studies",
         "bonusType": "Destiny",
-        "value": 12
-      },
-      {
-        "source": "[F] Magus of the Eclipse: Lunar Studies",
-        "bonusType": "Destiny",
-        "value": 12
+        "value": 0
       }
     ]
   },
@@ -2700,7 +2710,7 @@
       {
         "source": "[F] Intensify Spell",
         "bonusType": "Feat",
-        "value": 75
+        "value": 125
       },
       {
         "source": "[F] Legendary 1: Legendary Power",
@@ -2725,7 +2735,7 @@
       {
         "source": "[F] Maximize Spell",
         "bonusType": "Feat",
-        "value": 150
+        "value": 100
       },
       {
         "source": "[FA] Coalesced Magic: +1% Universal Spell Critical Damage (rare): Coalesced Magic: Universal Spell Critical Damage : Rare +4 Universal Spell Power",
@@ -2800,25 +2810,10 @@
     ]
   },
   "universalSpellCriticalChance": {
-    "total": 42,
-    "appliedCount": 13,
+    "total": 27,
+    "appliedCount": 10,
     "dominatedCount": 0,
     "sources": [
-      {
-        "source": "[D] Machrotechnic: Machrotechnic: Maker's Touch → Magical Training",
-        "bonusType": "Feat",
-        "value": 5
-      },
-      {
-        "source": "[D] Shadowdancer: Shadowdancer: Shadow Training → Magical Training",
-        "bonusType": "Feat",
-        "value": 5
-      },
-      {
-        "source": "[D] Shiradi Champion: Shiradi Champion: Fey Favor → Magical Training",
-        "bonusType": "Feat",
-        "value": 5
-      },
       {
         "source": "[E] Arcane Trickster: Arcane Trickster: Not Half Bad...",
         "bonusType": "Enhancement",
@@ -2873,13 +2868,18 @@
   },
   "universalSpellCriticalDamage": {
     "total": 56,
-    "appliedCount": 11,
+    "appliedCount": 12,
     "dominatedCount": 0,
     "sources": [
       {
         "source": "[A] Helmet: Legendary Helm of Workplace Safety → Solar Gem of Spell Critical Damage (Legendary)",
         "bonusType": "Legendary",
         "value": 15
+      },
+      {
+        "source": "[F] Archmage: Metamagic Mastery",
+        "bonusType": "Enhancement",
+        "value": 0
       },
       {
         "source": "[F] Coalesced Magic: +1% Universal Spell Critical Damage",
@@ -3885,7 +3885,7 @@
   },
   "spellCriticalChance": {
     "Acid": {
-      "total": 75,
+      "total": 60,
       "appliedCount": 5,
       "dominatedCount": 0,
       "sources": [
@@ -3916,13 +3916,13 @@
         {
           "source": "Universal Spell Lore",
           "bonusType": "(untyped)",
-          "value": 42,
+          "value": 27,
           "target": "Acid"
         }
       ]
     },
     "Chaos": {
-      "total": 66,
+      "total": 51,
       "appliedCount": 4,
       "dominatedCount": 0,
       "sources": [
@@ -3947,13 +3947,13 @@
         {
           "source": "Universal Spell Lore",
           "bonusType": "(untyped)",
-          "value": 42,
+          "value": 27,
           "target": "Chaos"
         }
       ]
     },
     "Cold": {
-      "total": 75,
+      "total": 60,
       "appliedCount": 5,
       "dominatedCount": 0,
       "sources": [
@@ -3984,13 +3984,13 @@
         {
           "source": "Universal Spell Lore",
           "bonusType": "(untyped)",
-          "value": 42,
+          "value": 27,
           "target": "Cold"
         }
       ]
     },
     "Electric": {
-      "total": 75,
+      "total": 60,
       "appliedCount": 5,
       "dominatedCount": 0,
       "sources": [
@@ -4021,13 +4021,13 @@
         {
           "source": "Universal Spell Lore",
           "bonusType": "(untyped)",
-          "value": 42,
+          "value": 27,
           "target": "Electric"
         }
       ]
     },
     "Evil": {
-      "total": 66,
+      "total": 51,
       "appliedCount": 4,
       "dominatedCount": 0,
       "sources": [
@@ -4052,13 +4052,13 @@
         {
           "source": "Universal Spell Lore",
           "bonusType": "(untyped)",
-          "value": 42,
+          "value": 27,
           "target": "Evil"
         }
       ]
     },
     "Fire": {
-      "total": 84,
+      "total": 69,
       "appliedCount": 5,
       "dominatedCount": 1,
       "sources": [
@@ -4089,13 +4089,13 @@
         {
           "source": "Universal Spell Lore",
           "bonusType": "(untyped)",
-          "value": 42,
+          "value": 27,
           "target": "Fire"
         }
       ]
     },
     "Force": {
-      "total": 77,
+      "total": 62,
       "appliedCount": 4,
       "dominatedCount": 1,
       "sources": [
@@ -4120,13 +4120,13 @@
         {
           "source": "Universal Spell Lore",
           "bonusType": "(untyped)",
-          "value": 42,
+          "value": 27,
           "target": "Force"
         }
       ]
     },
     "Light/Alignment": {
-      "total": 66,
+      "total": 51,
       "appliedCount": 4,
       "dominatedCount": 0,
       "sources": [
@@ -4151,13 +4151,13 @@
         {
           "source": "Universal Spell Lore",
           "bonusType": "(untyped)",
-          "value": 42,
+          "value": 27,
           "target": "Light/Alignment"
         }
       ]
     },
     "Negative": {
-      "total": 66,
+      "total": 51,
       "appliedCount": 4,
       "dominatedCount": 0,
       "sources": [
@@ -4182,13 +4182,13 @@
         {
           "source": "Universal Spell Lore",
           "bonusType": "(untyped)",
-          "value": 42,
+          "value": 27,
           "target": "Negative"
         }
       ]
     },
     "Poison": {
-      "total": 66,
+      "total": 51,
       "appliedCount": 4,
       "dominatedCount": 0,
       "sources": [
@@ -4213,13 +4213,13 @@
         {
           "source": "Universal Spell Lore",
           "bonusType": "(untyped)",
-          "value": 42,
+          "value": 27,
           "target": "Poison"
         }
       ]
     },
     "Positive": {
-      "total": 66,
+      "total": 51,
       "appliedCount": 4,
       "dominatedCount": 0,
       "sources": [
@@ -4244,13 +4244,13 @@
         {
           "source": "Universal Spell Lore",
           "bonusType": "(untyped)",
-          "value": 42,
+          "value": 27,
           "target": "Positive"
         }
       ]
     },
     "Repair": {
-      "total": 66,
+      "total": 51,
       "appliedCount": 4,
       "dominatedCount": 0,
       "sources": [
@@ -4275,13 +4275,13 @@
         {
           "source": "Universal Spell Lore",
           "bonusType": "(untyped)",
-          "value": 42,
+          "value": 27,
           "target": "Repair"
         }
       ]
     },
     "Sonic": {
-      "total": 75,
+      "total": 60,
       "appliedCount": 5,
       "dominatedCount": 0,
       "sources": [
@@ -4312,7 +4312,7 @@
         {
           "source": "Universal Spell Lore",
           "bonusType": "(untyped)",
-          "value": 42,
+          "value": 27,
           "target": "Sonic"
         }
       ]

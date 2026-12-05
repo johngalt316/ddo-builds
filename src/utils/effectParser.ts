@@ -97,11 +97,23 @@ function parseAmountText(raw: string): number[] {
     .filter(n => Number.isFinite(n));
 }
 
+/** Upstream percent-only effect types → the base type the engine stacks. */
+const PERCENT_TYPE_ALIASES: Record<string, string> = {
+  HitpointsPercent: 'Hitpoints',
+  ACPercent: 'ACBonus',
+};
+
 export function parseEffect(el: Element): DDOEffect {
   // <Type> may appear multiple times — capture all.
-  const types = directChildren(el, 'Type')
+  const rawTypes = directChildren(el, 'Type')
     .map(t => t.textContent?.trim() ?? '')
     .filter(Boolean);
+  // DDOBuilderV2 2.0.0.8x split percent bonuses into dedicated effect
+  // types (`HitpointsPercent`, `ACPercent`) instead of the base type plus
+  // a `<Percent/>` flag. Fold them back to base type + isPercent so the
+  // engine's percent stacking keeps working with either encoding.
+  const hasPercentType = rawTypes.some(t => t in PERCENT_TYPE_ALIASES);
+  const types = rawTypes.map(t => PERCENT_TYPE_ALIASES[t] ?? t);
 
   // <Item> may appear multiple times (e.g. SkillBonus targeting multiple skills)
   const items = directChildren(el, 'Item')
@@ -128,7 +140,7 @@ export function parseEffect(el: Element): DDOEffect {
   const displayName = textOf(el, 'DisplayName');
   const bonus = textOf(el, 'Bonus');
   const description = textOf(el, 'Description');
-  const isPercent = firstChild(el, 'Percent') !== null;
+  const isPercent = hasPercentType || firstChild(el, 'Percent') !== null;
   const isApplyAsItemEffect = firstChild(el, 'ApplyAsItemEffect') !== null;
   const rankRaw = textOf(el, 'Rank');
   const minRank = rankRaw ? parseInt(rankRaw, 10) : undefined;

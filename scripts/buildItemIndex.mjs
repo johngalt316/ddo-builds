@@ -47,6 +47,11 @@ const KNOWN_SLOTS = new Set([
   'Weapon1','Weapon2','Quiver','Arrow','Ring',
 ]);
 
+// Hand-verified corrections to upstream item data (see docs/DATA_PATCHES.md).
+const ITEM_CATALOG_PATCHES = [
+  { item: 'Legendary Goggles of the Archer', type: 'Doubleshot', bonusType: 'Enhancement', from: 9, to: 10 },
+];
+
 // ── Parsing helpers ──────────────────────────────────────────────────────
 
 const window = new Window();
@@ -118,8 +123,14 @@ function parseRequirements(block) {
   return { allOf, oneOf, noneOf };
 }
 
+// Mirrors PERCENT_TYPE_ALIASES in src/utils/effectParser.ts: upstream's
+// dedicated percent effect types fold back to base type + isPercent.
+const PERCENT_TYPE_ALIASES = { HitpointsPercent: 'Hitpoints', ACPercent: 'ACBonus' };
+
 function parseEffect(el) {
-  const types = directChildren(el, 'Type').map(t => t.textContent?.trim()).filter(Boolean);
+  const rawTypes = directChildren(el, 'Type').map(t => t.textContent?.trim()).filter(Boolean);
+  const hasPercentType = rawTypes.some(t => t in PERCENT_TYPE_ALIASES);
+  const types = rawTypes.map(t => PERCENT_TYPE_ALIASES[t] ?? t);
   const items = directChildren(el, 'Item').map(t => t.textContent?.trim()).filter(Boolean);
   const aType = textOf(el, 'AType') || undefined;
   const amountEl = firstChild(el, 'Amount');
@@ -142,7 +153,7 @@ function parseEffect(el) {
   if (dn) out.displayName = dn;
   const desc = textOf(el, 'Description');
   if (desc) out.description = desc;
-  if (firstChild(el, 'Percent') !== null) out.isPercent = true;
+  if (hasPercentType || firstChild(el, 'Percent') !== null) out.isPercent = true;
   if (firstChild(el, 'ApplyAsItemEffect') !== null) out.isApplyAsItemEffect = true;
   return out;
 }
@@ -333,6 +344,16 @@ function main() {
       console.warn(`  ${file}: ${error}`);
     }
     if (errors.length > 10) console.warn(`  …and ${errors.length - 10} more errors.`);
+  }
+
+  // Re-apply catalog overrides from docs/DATA_PATCHES.md so a regenerate
+  // doesn't silently revert them.
+  for (const patch of ITEM_CATALOG_PATCHES) {
+    const item = allItems.find(i => i.name === patch.item);
+    const buff = item?.buffs?.find(b => b.type === patch.type && b.bonusType === patch.bonusType);
+    if (!buff) { console.warn(`  patch target not found: ${patch.item} / ${patch.type}`); continue; }
+    if (buff.value1 === patch.from) buff.value1 = patch.to;
+    else if (buff.value1 !== patch.to) console.warn(`  patch stale: ${patch.item} ${patch.type} is ${buff.value1}, expected ${patch.from}`);
   }
 
   // Build per-slot shards

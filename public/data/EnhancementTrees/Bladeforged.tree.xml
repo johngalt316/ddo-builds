@@ -291,30 +291,26 @@
 Greatly repairs an ally construct, restoring 10 hit points per caster level (max 150hp),
 while simultaneously granting it an increase in attack speed (15% for melee and 22%
 for ranged) for a short time.
-Cost: [35/30/25] SP
-Cooldown: [30/15/6] seconds.</Description>
+Cost: 25 SP
+Cooldown: 6 seconds.</Description>
          <Icon>BladeforgedCommunionOfScribing</Icon>
          <XPosition>0</XPosition>
          <YPosition>2</YPosition>
          <CostPerRank size="1">2</CostPerRank>
-         <Ranks>3</Ranks>
+         <Ranks>1</Ranks>
          <MinSpent>5</MinSpent>
          <Clickie/>
-         <!-- ddo-builds patch: rank 2 cost was 15 (looks like the cd
-              value was repeated as cost). Description says cost
-              [35/30/25], cooldown [30/15/6]; corrected rank 2 cost
-              from 15 → 30. The Renegade Mastermaker version of the
-              same SLA already had the correct progression. -->
          <Effect>
             <Type>SpellLikeAbility</Type>
             <Bonus>Enhancement</Bonus>
             <Item>Reconstruct</Item>
             <AType>SpellInfo</AType>
-            <Amount size="12">0 35 0 30 0 30 0 15 0 25 0 6</Amount>
+            <Amount size="4">0 25 0 6</Amount>
             <Item>None</Item>
          </Effect>
          <Category>heal</Category>
          <PlaceholderDamage/>
+         <Cooldown>6</Cooldown>
       </EnhancementTreeItem>
       <EnhancementTreeItem>
          <Name>Bladeforged: Tactics</Name>
@@ -428,13 +424,13 @@ reduction by [1/2/3]/Adamantine.</Description>
       <EnhancementTreeItem>
          <Name>Bladeforged: Brute Fighting</Name>
          <InternalName>BladeforgedBruteFighting</InternalName>
-         <Description>Activate this ability to cause your melee attacks to generate [25/50/75]% more hate,
+         <Description>Activate this ability to cause your melee attacks to generate 75% more hate,
 making enemies more likely to attack you. (Cooldown: 2 seconds)</Description>
          <Icon>WarforgedBruteFighting</Icon>
          <XPosition>1</XPosition>
          <YPosition>3</YPosition>
-         <CostPerRank size="1">1</CostPerRank>
-         <Ranks>3</Ranks>
+         <CostPerRank size="1">2</CostPerRank>
+         <Ranks>1</Ranks>
          <MinSpent>10</MinSpent>
          <Clickie/>
          <Stance>
@@ -447,7 +443,7 @@ making enemies more likely to attack you.</Description>
             <Type>ThreatBonusMelee</Type>
             <Bonus>Enhancement</Bonus>
             <AType>Stacks</AType>
-            <Amount size="3">25 50 75</Amount>
+            <Amount size="1">75</Amount>
              <Requirements>
                  <Requirement>
                      <Type>Stance</Type>
@@ -672,9 +668,8 @@ Cooldown: 30 seconds</Description>
          <Ranks>1</Ranks>
          <MinSpent>15</MinSpent>
         <Effect>
-            <Type>Hitpoints</Type>
+            <Type>HitpointsPercent</Type>
             <Bonus>Quality</Bonus>
-            <Percent/>
             <AType>Simple</AType>
             <Amount size="1">5</Amount>
             <ApplyAsItemEffect/>
