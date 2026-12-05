@@ -26,6 +26,9 @@ export function Layout() {
         <p className={styles.version} title="Auto-bumped on every push">
           v{__APP_VERSION__} · <code>{__APP_SHA__}</code> · {__APP_COMMIT_DATE__}
         </p>
+        <p className={styles.version} title="Upstream game-data release this site is synced to">
+          Game data: {__DATA_VERSION__}
+        </p>
       </footer>
     </div>
   );

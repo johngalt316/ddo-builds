@@ -22,12 +22,26 @@ const APP_VERSION      = `${pkgMajor}.${pkgMinor}.${commitCount}`;
 const APP_SHA          = commitShaShort;
 const APP_COMMIT_DATE  = commitDateRaw.slice(0, 16);   // "2026-05-07 19:33"
 
+// Game-data version: written by `npm run sync-upstream -- --apply`.
+// Shown in the footer so users can tell which DDOBuilderV2 release the
+// site's data matches.
+function dataVersion(): string {
+  try {
+    const v = JSON.parse(readFileSync(fileURLToPath(new URL('./public/data/version.json', import.meta.url)), 'utf8'));
+    const build = v.build ? ` ${v.build}` : '';
+    return `${v.source}${build} · ${String(v.commit).slice(0, 8)} · ${v.date}`;
+  } catch {
+    return 'unknown';
+  }
+}
+
 export default defineConfig({
   plugins: [react()],
   define: {
     __APP_VERSION__:     JSON.stringify(APP_VERSION),
     __APP_SHA__:         JSON.stringify(APP_SHA),
     __APP_COMMIT_DATE__: JSON.stringify(APP_COMMIT_DATE),
+    __DATA_VERSION__:    JSON.stringify(dataVersion()),
   },
   resolve: {
     alias: {

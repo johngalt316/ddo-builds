@@ -37,6 +37,7 @@ const SOURCE_ABS = resolve(ROOT, sourceArg
   : '../DDOBuilderV2/Output/DataFiles');
 
 const SYNC_MD = join(EXTERNAL, 'SYNC.md');
+const DATA_VERSION_JSON = resolve(ROOT, 'public/data/version.json');
 
 // Folders inside upstream Output/DataFiles/ that we DON'T snapshot —
 // either too large (Items), already mirrored elsewhere (image dirs),
@@ -64,9 +65,22 @@ function gitInfo() {
   try {
     const sha  = execSync(`git -C "${dir}" rev-parse HEAD`, { encoding: 'utf8' }).trim();
     const date = execSync(`git -C "${dir}" log -1 --format=%ai`, { encoding: 'utf8' }).trim().split(' ')[0];
-    return { sha, date };
+    return { sha, date, build: upstreamBuild(dir) };
   } catch {
     return null;
+  }
+}
+
+// DDOBuilderV2's release number (e.g. "2.0.0.87") lives in BuildInfo.h
+// at the repo root as four BUILDINFO_VERSION_* defines.
+function upstreamBuild(repoDir) {
+  try {
+    const h = readFileSync(join(repoDir, 'BuildInfo.h'), 'utf8');
+    const part = (k) => h.match(new RegExp(`#define BUILDINFO_VERSION_${k}\\s+(\\d+)`))?.[1];
+    const parts = ['MAJOR', 'MINOR', 'MODIF', 'BUILD'].map(part);
+    return parts.every(Boolean) ? parts.join('.') : '';
+  } catch {
+    return '';
   }
 }
 
@@ -216,7 +230,18 @@ if (APPLY) {
       .replace(/(\| Upstream commit \| `)([^`]+)(` \|)/, `$1${upstreamGit.sha}$3`)
       .replace(/(\| Upstream date\s+\| )([\d-]+)( \|)/,   `$1${upstreamGit.date}$3`)
       .replace(/(\| Pulled into ddo-builds \| )([\d-]+)( \|)/, `$1${today}$3`);
-    writeFileSync(SYNC_MD, md);
+    writeFileSync(SYNC_MD, md.replace(/(\| Upstream build\s+\| )([^|]*)( \|)/, `$1${upstreamGit.build || 'unknown'}$3`));
+  }
+  // Machine-readable copy — vite.config.ts reads this to show the data
+  // version in the site footer, and it is served at /data/version.json.
+  if (upstreamGit) {
+    writeFileSync(DATA_VERSION_JSON, JSON.stringify({
+      source: 'DDOBuilderV2',
+      build: upstreamGit.build,
+      commit: upstreamGit.sha,
+      date: upstreamGit.date,
+      syncedOn: new Date().toISOString().slice(0, 10),
+    }, null, 2) + '\n');
   }
   console.log(`Done. external/ddobuilderv2/ now matches upstream @ ${upstreamGit ? upstreamGit.sha.slice(0, 12) : 'HEAD'}.`);
   console.log(`Next: review with 'git diff external/ddobuilderv2/' and curate which`);

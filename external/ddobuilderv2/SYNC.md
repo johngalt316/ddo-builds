@@ -9,6 +9,7 @@ sync upstream changes — `public/data/` is our authoritative copy.
 | | |
 |---|---|
 | Upstream commit | `dfd96c44a44167655e46c278db1b7d3ed76b281b` |
+| Upstream build | 2.0.0.87 |
 | Upstream date   | 2026-10-25 |
 | Pulled into ddo-builds | 2026-12-04 |
 
@@ -48,6 +49,7 @@ git -C ../DDOBuilderV2 pull
 
 For now the refresh is manual: copy the listed files/dirs from
 `../DDOBuilderV2/Output/DataFiles/` over `external/ddobuilderv2/`,
-update the commit hash + sync date above, then run `git diff
+update the commit hash + sync date above (and `public/data/version.json`,
+which the site footer reads), then run `git diff
 external/` to review what changed upstream and decide what (if
 anything) to merge into `public/data/`.
