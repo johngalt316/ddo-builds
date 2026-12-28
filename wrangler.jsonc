@@ -20,6 +20,7 @@
     { "binding": "RUN_FILES", "bucket_name": "ddo-traces-production" }
   ],
   "assets": {
+    "run_worker_first": ["/downloads/unbalanced/*"],
     "directory": "./dist",
     "not_found_handling": "single-page-application",
     "binding": "ASSETS"

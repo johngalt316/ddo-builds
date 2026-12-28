@@ -12,6 +12,7 @@ const router = createBrowserRouter([
     element: <Layout />,
     children: [
       { index: true, element: <Home /> },
+      { path: 'terms', lazy: async () => ({ Component: (await import('@/pages/Terms')).Terms }) },
       { path: 'builder', element: <BuildEditor /> },
       { path: 'account', lazy: async () => ({ Component: (await import('@/pages/Account')).Account }) },
 

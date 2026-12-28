@@ -28,6 +28,7 @@ New-Item -ItemType Directory -Path $dir |Out-Null
 foreach($ext in 'dll','deps.json'){Copy-Item -LiteralPath "$source\Unbalanced.$ext" -Destination $dir}
 foreach($ext in 'entitlement','entitlement.sig'){Copy-Item -LiteralPath "$Registration\Unbalanced.$ext" -Destination $dir}
 Copy-Item -LiteralPath "$Registration\public.pem" -Destination "$dir\Unbalanced.pem"
+Copy-Item -LiteralPath "$PSScriptRoot\TERMS.txt" -Destination $dir
 $tool=Get-ChildItem "${env:ProgramFiles(x86)}\Windows Kits\10\bin\*\x64\signtool.exe" |Sort-Object FullName -Descending|Select-Object -First 1
 & $tool.FullName sign /fd SHA256 /s My /sha1 $cert.Thumbprint "$dir\Unbalanced.dll"
 if($LASTEXITCODE){throw "DLL signing failed"}

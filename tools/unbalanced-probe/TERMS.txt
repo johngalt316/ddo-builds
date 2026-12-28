@@ -1,0 +1,22 @@
+Unbalanced Terms of Use and Disclaimer
+
+Scope
+These terms cover downloading and using Unbalanced, a free, unofficial plugin for Dungeon Helper. If you do not agree, do not download or use the plugin.
+
+Use at your own risk
+Unbalanced is experimental. It may produce inaccurate results, stop working after a game update, interfere with gameplay, cause crashes or damage saved data. Back up important files before installing it.
+
+Game rules and account risks
+Unbalanced is independent of Standing Stone Games and Daybreak Game Company. Neither company sponsors or endorses it. You are responsible for checking and following the game's current rules on third-party software. The developers cannot guarantee that using the plugin will be permitted or that your game account will be free from restrictions, suspension or termination.
+
+Sharing your data
+You can record and replay locally without an account. Uploading a run makes your character name, build and replay public. Review what you share before uploading.
+
+No warranty
+To the fullest extent permitted by applicable law, the developers and contributors provide Unbalanced “as is” and “as available” without express or implied warranties, including merchantability, fitness for a particular purpose and noninfringement. They do not guarantee accuracy, security, uninterrupted operation or compatibility.
+
+Limits on liability
+To the fullest extent permitted by applicable law, the developers and contributors are not liable for damages arising from downloading, installing, using or being unable to use Unbalanced. This includes direct, indirect, incidental, special and consequential damages, loss of data, system instability and loss of access to a game account.
+
+Your rights
+These terms do not exclude or limit rights, warranties or liabilities that applicable law does not allow anyone to exclude or limit. They do not change the rights granted by the MIT license for the source code.

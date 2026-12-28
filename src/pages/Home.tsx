@@ -32,28 +32,39 @@ export function Home() {
       </div>
 
       <section className={styles.hero}>
-          <div>
+        <div>
           <h1 className={styles.title}>DDO DPS Tracker</h1>
           <p className={styles.subtitle}>
             Track your damage in <em>Dungeons &amp; Dragons Online</em> with Unbalanced.
             Replay a fight, inspect the build behind a leaderboard run, or plan your next character.
           </p>
+          {release && (
+            <form id="download" className={styles.download} method="post" action={release.url}>
+              <label className={styles.consent}>
+                <input type="checkbox" name="agree" value={release.version} required autoComplete="off" />
+                <span>
+                  I have read and agree to the{' '}
+                  <Link to="/terms" target="_blank" rel="noopener">Terms of Use</Link>{' '}
+                  and understand that I use Unbalanced at my own risk.
+                </span>
+              </label>
+              <button className={styles.cta} type="submit">Download Unbalanced ↓</button>
+              <p className={styles.release}>
+                Dungeon Helper 5 · v{release.version} · {(release.bytes/1048576).toFixed(2)} MiB
+              </p>
+            </form>
+          )}
           <div className={styles.actions}>
-            {release&&<a className={styles.cta} href={release.url+'?download=1'} download>Download Unbalanced ↓</a>}
             <Link to="/leaderboards">View leaderboards</Link>
             <Link to="/builder">Open the builder</Link>
           </div>
           {release && (
-            <>
               <p className={styles.release}>
-                Dungeon Helper 5 · v{release.version} · {(release.bytes/1048576).toFixed(2)} MiB
-              </p>
-              <p className={styles.release}>
+                <strong>Use Unbalanced at your own risk.</strong>{' '}
                 Chrome may flag this ZIP because it isn’t commonly downloaded.{' '}
                 You can check the <a href={release.url + '.sha256'}>SHA-256 checksum</a>{' '}
                 and review the <a href="https://github.com/johngalt316/ddo-builds/tree/master/tools/unbalanced-probe">plugin source</a>.
               </p>
-            </>
           )}
           <p className={styles.release}>Record and replay locally without an account. <Link to="/account">Log in via Discord</Link> to publish your character, build and replay.</p>
         </div>

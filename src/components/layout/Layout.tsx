@@ -28,7 +28,7 @@ export function Layout() {
         <Outlet />
       </main>
       <footer className={styles.footer}>
-        <p>DDO DPS Tracker — a fan-made hobby project. Not affiliated with Standing Stone Games.</p>
+        <p>DDO DPS Tracker — a fan-made hobby project. Not affiliated with Standing Stone Games. <NavLink to="/terms">Terms of Use</NavLink></p>
         <p className={styles.version} title="Auto-bumped on every push">
           v{__APP_VERSION__} · <code>{__APP_SHA__}</code> · {__APP_COMMIT_DATE__}
         </p>

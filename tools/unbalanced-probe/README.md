@@ -1,6 +1,6 @@
 # Unbalanced for Dungeon Helper 5
 
-Unbalanced 0.17.16 uses SDK 5.4.1. Local Reload activates the signed replacement.
+Unbalanced 0.17.17 uses SDK 5.4.1. Local Reload activates the signed replacement.
 Build `Unbalanced.csproj` from this directory in a full checkout. It also
 compiles shared code from [ddo-meter](../ddo-meter/) and embeds the repository's
 gear catalogs and icons. The website and Worker do not need to be running.
@@ -44,6 +44,9 @@ when needed and always returns to review before publication.
 ## Build and distribution
 
 Keep signing material outside the repository. Use .NET 10 and PowerShell 7.
+The website and signed archive share `TERMS.txt`. Keep each heading and its
+paragraph together, with blank lines between sections. Package a new release
+when the terms change.
 - `dotnet build -c Release` creates the production DLL without probe code.
 - `dotnet build -c Release -p:DEV=true` creates a separate DEV build in bin/DEV.
 - `dotnet run --project tests -c Release` tests the DEV build.
