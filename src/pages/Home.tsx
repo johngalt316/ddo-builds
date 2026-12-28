@@ -32,18 +32,25 @@ export function Home() {
       </div>
 
       <section className={styles.hero}>
-        <h1 className={styles.title}>DDO DPS Tracker</h1>
-        <p className={styles.subtitle}>
-          Track your damage in <em>Dungeons &amp; Dragons Online</em> with Unbalanced.
-          Replay a fight, inspect the build behind a leaderboard run, or plan your next character.
-        </p>
-        <div className={styles.actions}>
-          {release&&<a className={styles.cta} href={release.url+'?download=1'} download>Download Unbalanced ↓</a>}
-          <Link to="/leaderboards">View leaderboards</Link>
-          <Link to="/builder">Open the builder</Link>
+          <div>
+          <h1 className={styles.title}>DDO DPS Tracker</h1>
+          <p className={styles.subtitle}>
+            Track your damage in <em>Dungeons &amp; Dragons Online</em> with Unbalanced.
+            Replay a fight, inspect the build behind a leaderboard run, or plan your next character.
+          </p>
+          <div className={styles.actions}>
+            {release&&<a className={styles.cta} href={release.url+'?download=1'} download>Download Unbalanced ↓</a>}
+            <Link to="/leaderboards">View leaderboards</Link>
+            <Link to="/builder">Open the builder</Link>
+          </div>
+          {release&&<p className={styles.release}>Dungeon Helper 5 · v{release.version} · {(release.bytes/1048576).toFixed(2)} MiB · <a href={release.url+'.sha256'}>SHA-256</a></p>}
+          <p className={styles.release}>Record and replay locally without an account. <Link to="/account">Log in via Discord</Link> to publish your character, build and replay.</p>
         </div>
-        {release&&<p className={styles.release}>Dungeon Helper 5 · v{release.version} · {(release.bytes/1048576).toFixed(2)} MiB · <a href={release.url+'.sha256'}>SHA-256</a></p>}
-        <p className={styles.release}>Record and replay locally without an account. <Link to="/account">Log in via Discord</Link> to publish your character, build and replay.</p>
+        <a className={styles.preview} href="/unbalanced-replay.png"
+          aria-label="Open the Unbalanced replay screenshot at full size">
+          <img src="/unbalanced-replay.png" width="469" height="502"
+            alt="Unbalanced replay showing damage, DPS and damage per cast for Ice Flowers, Moonlance and other abilities" />
+        </a>
       </section>
 
       <section className={styles.features}>
