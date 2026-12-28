@@ -1,0 +1,4514 @@
+{
+  "selections": [
+    {
+      "source": "Dragon Lord (Ftr)",
+      "tree": "Dragon Lord",
+      "id": "DragonLordCore1",
+      "choice": "Soul of the Red Dragon",
+      "name": "Soul of the Red Dragon",
+      "ids": [
+        1879289328
+      ]
+    },
+    {
+      "source": "Dragon Lord (Ftr)",
+      "tree": "Dragon Lord",
+      "id": "DragonLordDragonsProtectionI",
+      "name": "Dragon's Protection I",
+      "ids": [
+        1879289324
+      ]
+    },
+    {
+      "source": "Dragon Lord (Ftr)",
+      "tree": "Dragon Lord",
+      "id": "DragonLordMartialSuperioirity",
+      "choice": "Dragon Lord: Martial Superiority: Improved Second Strikes",
+      "name": "Improved Second Strikes",
+      "ids": [
+        1879289322,
+        1879289303,
+        1879289307
+      ]
+    },
+    {
+      "source": "Dragon Lord (Ftr)",
+      "tree": "Dragon Lord",
+      "id": "DragonLordActionBoost",
+      "choice": "Action Boost: Haste",
+      "name": "Action Boost: Haste",
+      "ids": [
+        1879289341
+      ]
+    },
+    {
+      "source": "Dragon Lord (Ftr)",
+      "tree": "Dragon Lord",
+      "id": "DragonLordCore2",
+      "name": "Draconic Arms",
+      "ids": [
+        1879289313
+      ]
+    },
+    {
+      "source": "Dragon Lord (Ftr)",
+      "tree": "Dragon Lord",
+      "id": "DragonLordBattlefieldTacticianI",
+      "name": "Battlefield Tactician I",
+      "ids": [
+        1879289311
+      ]
+    },
+    {
+      "source": "Dragon Lord (Ftr)",
+      "tree": "Dragon Lord",
+      "id": "DragonLordDragonsProtectionII",
+      "name": "Dragon's Protection II",
+      "ids": [
+        1879289381
+      ]
+    },
+    {
+      "source": "Dragon Lord (Ftr)",
+      "tree": "Dragon Lord",
+      "id": "DragonLordMightOrOutburst",
+      "choice": "Might in Order",
+      "name": "Might in Order",
+      "ids": [
+        1879289367
+      ]
+    },
+    {
+      "source": "Dragon Lord (Ftr)",
+      "tree": "Dragon Lord",
+      "id": "DragonLordCore3",
+      "name": "Reckless Devotion",
+      "ids": [
+        1879289310
+      ]
+    },
+    {
+      "source": "Dragon Lord (Ftr)",
+      "tree": "Dragon Lord",
+      "id": "DragonLordDragonsRoar",
+      "name": "Dragon's Roar",
+      "ids": [
+        1879289378
+      ]
+    },
+    {
+      "source": "Dragon Lord (Ftr)",
+      "tree": "Dragon Lord",
+      "id": "DragonLordBattlefieldTacticianII",
+      "name": "Battlefield Tactician II",
+      "ids": [
+        1879289336
+      ]
+    },
+    {
+      "source": "Ravager (Ftr)",
+      "tree": "Ravager (Fighter)",
+      "id": "DLRavCore1",
+      "name": "Furious Rage",
+      "ids": [
+        1879289250
+      ]
+    },
+    {
+      "source": "Ravager (Ftr)",
+      "tree": "Ravager (Fighter)",
+      "id": "DLRavHate",
+      "name": "Hate",
+      "ids": [
+        1879289238
+      ]
+    },
+    {
+      "source": "Ravager (Ftr)",
+      "tree": "Ravager (Fighter)",
+      "id": "DLRavDoYouLikePain",
+      "name": "Do You Like Pain?",
+      "ids": [
+        1879289254,
+        1879289243,
+        1879289177
+      ]
+    },
+    {
+      "source": "Ravager (Ftr)",
+      "tree": "Ravager (Fighter)",
+      "id": "DLRavILikePain",
+      "name": "I Like Pain",
+      "ids": [
+        1879289249,
+        1879289237,
+        1879289173
+      ]
+    },
+    {
+      "source": "Ravager (Ftr)",
+      "tree": "Ravager (Fighter)",
+      "id": "DLRavDraconicPowerAttack",
+      "name": "Draconic Power Attack",
+      "ids": [
+        1879289171
+      ]
+    },
+    {
+      "source": "Ravager (Ftr)",
+      "tree": "Ravager (Fighter)",
+      "id": "DLRavCore2",
+      "name": "Pain Touch",
+      "ids": [
+        1879289269
+      ]
+    },
+    {
+      "source": "Ravager (Ftr)",
+      "tree": "Ravager (Fighter)",
+      "id": "DLRavCore3",
+      "name": "Demoralizing Success",
+      "ids": [
+        1879289202
+      ]
+    },
+    {
+      "source": "Duergar",
+      "tree": "Duergar",
+      "id": "DuergarCore1",
+      "name": "Underdark Upbringing",
+      "ids": [
+        1879304852
+      ]
+    },
+    {
+      "source": "Duergar",
+      "tree": "Duergar",
+      "id": "DuergarDwarvenWeaponTrainingI",
+      "choice": "Axe Training",
+      "name": "Axe Training",
+      "ids": [
+        1879151652
+      ]
+    },
+    {
+      "source": "Duergar",
+      "tree": "Duergar",
+      "id": "DuergarShapeI",
+      "name": "Duergar Shape I",
+      "ids": [
+        1879304867
+      ]
+    },
+    {
+      "source": "Duergar",
+      "tree": "Duergar",
+      "id": "DuergarArmorMastery",
+      "name": "Dwarven Armor Mastery",
+      "ids": [
+        1879151720,
+        1879151632,
+        1879151708
+      ]
+    },
+    {
+      "source": "Duergar",
+      "tree": "Duergar",
+      "id": "DuergarDwarvenWeaponTrainingII",
+      "choice": "Axe Training",
+      "name": "Axe Training",
+      "ids": [
+        1879151702
+      ]
+    },
+    {
+      "source": "Duergar",
+      "tree": "Duergar",
+      "id": "DuergarShapeII",
+      "name": "Duergar Shape II",
+      "ids": [
+        1879304850
+      ]
+    },
+    {
+      "source": "Duergar",
+      "tree": "Duergar",
+      "id": "DuergarDwarvenWeaponTrainingIII",
+      "choice": "Axe Training",
+      "name": "Axe Training",
+      "ids": [
+        1879151640
+      ]
+    },
+    {
+      "source": "Duergar",
+      "tree": "Duergar",
+      "id": "DuergarShapeIII",
+      "name": "Duergar Shape III",
+      "ids": [
+        1879304837
+      ]
+    },
+    {
+      "source": "Duergar",
+      "tree": "Duergar",
+      "id": "DuergarFavoredEnemies",
+      "choice": "Favored Enemy: Monstrous Humanoid",
+      "name": "Favored Enemy: Monstrous Humanoid",
+      "ids": [
+        1879304846
+      ]
+    },
+    {
+      "source": "Duergar",
+      "tree": "Duergar",
+      "id": "DuergarForgemaster",
+      "name": "Forgemaster",
+      "ids": [
+        1879304843
+      ]
+    },
+    {
+      "source": "Duergar",
+      "tree": "Duergar",
+      "id": "DuergarDwarvenWeaponTrainingIV",
+      "choice": "Axe Training",
+      "name": "Axe Training",
+      "ids": [
+        1879151684
+      ]
+    },
+    {
+      "source": "Duergar",
+      "tree": "Duergar",
+      "id": "DuergarShapeIV",
+      "name": "Duergar Shape IV",
+      "ids": [
+        1879304827
+      ]
+    },
+    {
+      "source": "Duergar",
+      "tree": "Duergar",
+      "id": "DuergarSizeMastery",
+      "name": "Size Mastery",
+      "ids": [
+        1879304829
+      ]
+    },
+    {
+      "source": "Falconry",
+      "tree": "Falconry",
+      "id": "FalconCore1",
+      "choice": "Summon Raven",
+      "name": "Summon Raven",
+      "ids": [
+        1879247842
+      ]
+    },
+    {
+      "source": "Falconry",
+      "tree": "Falconry",
+      "id": "FalconPracticedAccuracy",
+      "name": "Practiced Accuracy",
+      "ids": [
+        1879247860,
+        1879247859,
+        1879287836
+      ]
+    },
+    {
+      "source": "Falconry",
+      "tree": "Falconry",
+      "id": "FalconHuntersKnowledge",
+      "name": "Hunter's Knowledge",
+      "ids": [
+        1879247977
+      ]
+    },
+    {
+      "source": "Falconry",
+      "tree": "Falconry",
+      "id": "FalconActionBoostSprint",
+      "name": "Action Boost: Sprint",
+      "ids": [
+        1879247878
+      ]
+    },
+    {
+      "source": "Grim Barricade",
+      "tree": "Grim Barricade",
+      "id": "GrimCore1",
+      "name": "Reaper's Defense I",
+      "ids": [
+        1879236859
+      ]
+    },
+    {
+      "source": "Grim Barricade",
+      "tree": "Grim Barricade",
+      "id": "GrimBulwarkShroudI",
+      "choice": "PRR",
+      "name": "Reaper's Bulwark",
+      "ids": [
+        1879237272,
+        1879237285,
+        1879237334
+      ]
+    },
+    {
+      "source": "Grim Barricade",
+      "tree": "Grim Barricade",
+      "id": "GrimReapersSaveI",
+      "choice": "Reflex Save",
+      "name": "Reaper's Reflex",
+      "ids": [
+        1879237340,
+        1879237229,
+        1879237277
+      ]
+    },
+    {
+      "source": "Grim Barricade",
+      "tree": "Grim Barricade",
+      "id": "GrimReapersLuck",
+      "name": "Memento: Reaper's Luck",
+      "ids": [
+        1879237158
+      ]
+    },
+    {
+      "source": "Grim Barricade",
+      "tree": "Grim Barricade",
+      "id": "GrimAbilityI",
+      "name": "Reaper's Constitution I",
+      "ids": [
+        1879236838
+      ]
+    },
+    {
+      "source": "Grim Barricade",
+      "tree": "Grim Barricade",
+      "id": "GrimReapersEvasionI",
+      "name": "Reaper's Evasion",
+      "ids": [
+        1879237336,
+        1879237256,
+        1879237310
+      ]
+    },
+    {
+      "source": "Dire Thaumaturge",
+      "tree": "Dire Thaumaturge",
+      "id": "DireCore1",
+      "name": "Reaper's Arcanum I",
+      "ids": [
+        1879236869
+      ]
+    },
+    {
+      "source": "Dire Thaumaturge",
+      "tree": "Dire Thaumaturge",
+      "id": "DireArcanaI",
+      "name": "Reaper's Arcana",
+      "ids": [
+        1879237249,
+        1879237330,
+        1879237281
+      ]
+    },
+    {
+      "source": "Dire Thaumaturge",
+      "tree": "Dire Thaumaturge",
+      "id": "DireFocusI",
+      "name": "Reaper's Focus",
+      "ids": [
+        1879237288
+      ]
+    },
+    {
+      "source": "Dire Thaumaturge",
+      "tree": "Dire Thaumaturge",
+      "id": "DirePower",
+      "name": "Memento: Reaper's Power",
+      "ids": [
+        1879237146
+      ]
+    },
+    {
+      "source": "Dire Thaumaturge",
+      "tree": "Dire Thaumaturge",
+      "id": "DireAbilityI",
+      "choice": "+1 Intelligence",
+      "name": "Reaper's Intelligence I",
+      "ids": [
+        1879236863
+      ]
+    },
+    {
+      "source": "Dire Thaumaturge",
+      "tree": "Dire Thaumaturge",
+      "id": "DireDeepMagicI",
+      "name": "Reaper's Deep Magic",
+      "ids": [
+        1879237247
+      ]
+    },
+    {
+      "source": "Dread Adversary",
+      "tree": "Dread Adversary",
+      "id": "DreadAdversaryCore1",
+      "name": "Reaper's Offense I",
+      "ids": [
+        1879236854
+      ]
+    },
+    {
+      "source": "Dread Adversary",
+      "tree": "Dread Adversary",
+      "id": "DAReapersBladeI",
+      "name": "Reaper's Blade",
+      "ids": [
+        1879237258,
+        1879237338,
+        1879237289
+      ]
+    },
+    {
+      "source": "Dread Adversary",
+      "tree": "Dread Adversary",
+      "id": "DAReapersTacticsI",
+      "name": "Reaper's Tactics",
+      "ids": [
+        1879237242
+      ]
+    },
+    {
+      "source": "Dread Adversary",
+      "tree": "Dread Adversary",
+      "id": "DAReapersStrike",
+      "name": "Memento: Reaper's Strike",
+      "ids": [
+        1879237133
+      ]
+    },
+    {
+      "source": "Dread Adversary",
+      "tree": "Dread Adversary",
+      "id": "DAReapersAbilityI",
+      "choice": "+1 Strength",
+      "name": "Reaper's Strength I",
+      "ids": [
+        1879236847
+      ]
+    },
+    {
+      "source": "Dread Adversary",
+      "tree": "Dread Adversary",
+      "id": "DAReapersShotI",
+      "name": "Reaper's Shot",
+      "ids": [
+        1879237260,
+        1879237313,
+        1879237355
+      ]
+    },
+    {
+      "source": "Primal Avatar",
+      "tree": "Primal Avatar",
+      "id": "U51PrimalAvatarCore1",
+      "choice": "Sky",
+      "name": "This Is Your Nature: Sky",
+      "ids": [
+        1879269770
+      ]
+    },
+    {
+      "source": "Primal Avatar",
+      "tree": "Primal Avatar",
+      "id": "U51PrimalAvatarWellWeathered",
+      "name": "Well Weathered",
+      "ids": [
+        1879269781,
+        1879269785
+      ]
+    },
+    {
+      "source": "Primal Avatar",
+      "tree": "Primal Avatar",
+      "id": "U51PrimalAvatarRejuvenationCocoon",
+      "name": "Rejuvenation Cocoon",
+      "ids": [
+        1879269790
+      ]
+    },
+    {
+      "source": "Primal Avatar",
+      "tree": "Primal Avatar",
+      "id": "U51PrimalAvatarSpiritBoon",
+      "choice": "Mind",
+      "name": "Spirit Boon - Mind",
+      "ids": [
+        1879271031,
+        1879271032
+      ]
+    },
+    {
+      "source": "Primal Avatar",
+      "tree": "Primal Avatar",
+      "id": "U51PrimalAvatarCore2",
+      "choice": "Thorn",
+      "name": "Now Grow: Thorn",
+      "ids": [
+        1879269773
+      ]
+    },
+    {
+      "source": "Primal Avatar",
+      "tree": "Primal Avatar",
+      "id": "U51PrimalAvatarPrimalSpell",
+      "choice": "Shard Storm",
+      "name": "Shard Storm",
+      "ids": [
+        1879269853
+      ]
+    },
+    {
+      "source": "Primal Avatar",
+      "tree": "Primal Avatar",
+      "id": "U51PrimalAvatarEverGreen",
+      "name": "Evergreen",
+      "ids": [
+        1879269862,
+        1879269863,
+        1879269865
+      ]
+    },
+    {
+      "source": "Primal Avatar",
+      "tree": "Primal Avatar",
+      "id": "U51PrimalAvatarAtItsCreUpgradePrimalSpell",
+      "name": "At Its Core",
+      "ids": [
+        1879269867
+      ]
+    },
+    {
+      "source": "Primal Avatar",
+      "tree": "Primal Avatar",
+      "id": "U51PrimalAvatarCore3",
+      "name": "Weathering the Elements",
+      "ids": [
+        1879269767
+      ]
+    },
+    {
+      "source": "Primal Avatar",
+      "tree": "Primal Avatar",
+      "id": "U51PrimalAvatarMagicOfTheOldWorld",
+      "choice": "Transmutation",
+      "name": "Primal Avatar Spell Focus: Transmutation",
+      "ids": [
+        1879274798,
+        1879274799,
+        1879274800
+      ]
+    },
+    {
+      "source": "Primal Avatar",
+      "tree": "Primal Avatar",
+      "id": "U51PrimalAvatarMantleOfNature",
+      "choice": "Sky",
+      "name": "Mantle of Nature - Sky",
+      "ids": [
+        1879269820
+      ]
+    },
+    {
+      "source": "Primal Avatar",
+      "tree": "Primal Avatar",
+      "id": "U51PrimalAvatarCore4",
+      "name": "Regrowth",
+      "ids": [
+        1879269774
+      ]
+    },
+    {
+      "source": "Magus of the Eclipse",
+      "tree": "Magus of the Eclipse",
+      "id": "U51MagusOfTheEclipseCore1",
+      "name": "Touched by the Moon",
+      "ids": [
+        1879274093
+      ]
+    },
+    {
+      "source": "Magus of the Eclipse",
+      "tree": "Magus of the Eclipse",
+      "id": "MoEImperceptableCasting",
+      "name": "Imperceptable Casting",
+      "ids": [
+        1879274102,
+        1879274076,
+        1879274113
+      ]
+    },
+    {
+      "source": "Magus of the Eclipse",
+      "tree": "Magus of the Eclipse",
+      "id": "U51MagusMoonLance",
+      "choice": "Moon Lance",
+      "name": "Moon Lance",
+      "ids": [
+        1879274072
+      ]
+    },
+    {
+      "source": "Magus of the Eclipse",
+      "tree": "Magus of the Eclipse",
+      "id": "U51MagusCloakOfSilver",
+      "name": "Cloak of Silver",
+      "ids": [
+        1879274045,
+        1879274120,
+        1879274070
+      ]
+    },
+    {
+      "source": "Magus of the Eclipse",
+      "tree": "Magus of the Eclipse",
+      "id": "U51MagusSelfOrSummons",
+      "choice": "Impregnable Mind",
+      "name": "Impregnable Mind",
+      "ids": [
+        1879274091
+      ]
+    },
+    {
+      "source": "Magus of the Eclipse",
+      "tree": "Magus of the Eclipse",
+      "id": "U51MagusMoonlight",
+      "choice": "Cold Light of the Moon",
+      "name": "Cold Light of the Moon",
+      "ids": [
+        1879274086
+      ]
+    },
+    {
+      "source": "Magus of the Eclipse",
+      "tree": "Magus of the Eclipse",
+      "id": "U51MagusPartialEclipse",
+      "choice": "Evocation",
+      "name": "Magus Spell Focus: Evocation",
+      "ids": [
+        1879274081,
+        1879274107,
+        1879274069
+      ]
+    },
+    {
+      "source": "Magus of the Eclipse",
+      "tree": "Magus of the Eclipse",
+      "id": "U51MagusLunarImbuement",
+      "name": "Lunar Imbuement",
+      "ids": [
+        1879274108
+      ]
+    },
+    {
+      "source": "Magus of the Eclipse",
+      "tree": "Magus of the Eclipse",
+      "id": "U51MagusStarlight",
+      "name": "Starlight",
+      "ids": [
+        1879274103,
+        1879274059,
+        1879274094
+      ]
+    },
+    {
+      "source": "Magus of the Eclipse",
+      "tree": "Magus of the Eclipse",
+      "id": "U51MagusPiercingSpellcraft",
+      "name": "Piercing Spellcraft",
+      "ids": [
+        1879274062,
+        1879274044,
+        1879274090
+      ]
+    },
+    {
+      "source": "Magus of the Eclipse",
+      "tree": "Magus of the Eclipse",
+      "id": "U51MagusGreaterBeams",
+      "name": "Greater Beams",
+      "ids": [
+        1879274085
+      ]
+    },
+    {
+      "source": "Magus of the Eclipse",
+      "tree": "Magus of the Eclipse",
+      "id": "U51MagusEnhancedMetamagics",
+      "choice": "Maximize",
+      "name": "Enhanced Metamagics: Maximize",
+      "ids": [
+        1879274122,
+        1879274054
+      ]
+    },
+    {
+      "source": "Magus of the Eclipse",
+      "tree": "Magus of the Eclipse",
+      "id": "U51MagusOfTheEclipseCore2",
+      "name": "Deepening Arcana",
+      "ids": [
+        1879274079
+      ]
+    },
+    {
+      "source": "Magus of the Eclipse",
+      "tree": "Magus of the Eclipse",
+      "id": "U51MagusOfTheEclipseCore3",
+      "name": "Nullmagic Aura",
+      "ids": [
+        1879274042
+      ]
+    },
+    {
+      "source": "Magus of the Eclipse",
+      "tree": "Magus of the Eclipse",
+      "id": "U51MagusOfTheEclipseCore4",
+      "name": "Nightwind",
+      "ids": [
+        1879274067
+      ]
+    },
+    {
+      "source": "Magus of the Eclipse",
+      "tree": "Magus of the Eclipse",
+      "id": "U51MagusTotalEclipse",
+      "name": "Total Eclipse",
+      "ids": [
+        1879274047,
+        1879274061,
+        1879274106
+      ]
+    },
+    {
+      "source": "Magus of the Eclipse",
+      "tree": "Magus of the Eclipse",
+      "id": "U51MagusLunarPower",
+      "name": "Lunar Power",
+      "ids": [
+        1879274040
+      ]
+    },
+    {
+      "source": "Magus of the Eclipse",
+      "tree": "Magus of the Eclipse",
+      "id": "U51MagusTimeStop",
+      "name": "Time Stop",
+      "ids": [
+        1879274095
+      ]
+    },
+    {
+      "source": "Magus of the Eclipse",
+      "tree": "Magus of the Eclipse",
+      "id": "U51MagusCosmos",
+      "choice": "Zero Degree Comet",
+      "name": "Zero Degree Comet",
+      "ids": [
+        1879274053
+      ]
+    },
+    {
+      "source": "Magus of the Eclipse",
+      "tree": "Magus of the Eclipse",
+      "id": "U51MagusEpicMetamagicFeatsIntensify",
+      "name": "Enhanced Metamagics: Intensify",
+      "ids": [
+        1879274051
+      ]
+    },
+    {
+      "source": "Draconic Incarnation",
+      "tree": "Draconic Incarnation",
+      "id": "U51DraconicIncarnationCore1",
+      "choice": "Draconic Bloodline: White",
+      "name": "Draconic Bloodline: White",
+      "ids": [
+        1879267687
+      ]
+    },
+    {
+      "source": "Draconic Incarnation",
+      "tree": "Draconic Incarnation",
+      "id": "U51DraconicIncarnationDragonBreath",
+      "choice": "White Dragon Breath",
+      "name": "White Dragon Breath",
+      "ids": [
+        1879267730
+      ]
+    },
+    {
+      "source": "Draconic Incarnation",
+      "tree": "Draconic Incarnation",
+      "id": "U51DraconicIncarnationArcaneStudies",
+      "name": "Arcane Studies",
+      "ids": [
+        1879267751,
+        1879267733
+      ]
+    },
+    {
+      "source": "Draconic Incarnation",
+      "tree": "Draconic Incarnation",
+      "id": "U51DraconicIncarnationAttuneTheArcane",
+      "name": "Attune the Arcane",
+      "ids": [
+        1879267670
+      ]
+    },
+    {
+      "source": "Draconic Incarnation",
+      "tree": "Draconic Incarnation",
+      "id": "U51DraconicIncarnationConduit",
+      "name": "Conduit",
+      "ids": [
+        1879267704
+      ]
+    },
+    {
+      "source": "Draconic Incarnation",
+      "tree": "Draconic Incarnation",
+      "id": "U51DraconicIncarnationCore2",
+      "name": "Draconic Heritage I",
+      "ids": [
+        1879267699
+      ]
+    },
+    {
+      "source": "Draconic Incarnation",
+      "tree": "Draconic Incarnation",
+      "id": "U51DraconicIncarnationCore3",
+      "name": "Elemental Blood",
+      "ids": [
+        1879267737
+      ]
+    },
+    {
+      "source": "Draconic Incarnation",
+      "tree": "Draconic Incarnation",
+      "id": "U51DraconicIncarnationInevitable",
+      "name": "Inevitable",
+      "ids": [
+        1879267740
+      ]
+    },
+    {
+      "source": "Draconic Incarnation",
+      "tree": "Draconic Incarnation",
+      "id": "U51DraconicIncarnationDraconicSpellFocus",
+      "choice": "Necromancy",
+      "name": "Draconic Spell Focus: Necromancy",
+      "ids": [
+        1879273995
+      ]
+    },
+    {
+      "source": "Shadowdancer",
+      "tree": "Shadowdancer",
+      "id": "U51ShadowdancerCore1",
+      "name": "Shadow Training",
+      "ids": [
+        1879263717
+      ]
+    },
+    {
+      "source": "Shadowdancer",
+      "tree": "Shadowdancer",
+      "id": "U51ShadowdancerCoverOfDarkness",
+      "name": "Cover of Darkness",
+      "ids": [
+        1879263736,
+        1879263735,
+        1879263732
+      ]
+    },
+    {
+      "source": "Shadowdancer",
+      "tree": "Shadowdancer",
+      "id": "U51ShadowdancerTechnician",
+      "name": "Technician",
+      "ids": [
+        1879263712,
+        1879263715
+      ]
+    },
+    {
+      "source": "Shadowdancer",
+      "tree": "Shadowdancer",
+      "id": "U51ShadowdancerDanceInTheDark",
+      "name": "Dance in the Dark",
+      "ids": [
+        1879263746,
+        1879263760,
+        1879263764
+      ]
+    },
+    {
+      "source": "Shadowdancer",
+      "tree": "Shadowdancer",
+      "id": "U51ShadowdancerEpicStrike",
+      "choice": "Shadowstrike (Ranged)",
+      "name": "Shadowstrike (Ranged)",
+      "ids": [
+        1879263767
+      ]
+    },
+    {
+      "source": "Shadowdancer",
+      "tree": "Shadowdancer",
+      "id": "U51ShadowdancerGrimPrecision",
+      "name": "Grim Precision",
+      "ids": [
+        1879263765,
+        1879263789,
+        1879263768
+      ]
+    },
+    {
+      "source": "Shadowdancer",
+      "tree": "Shadowdancer",
+      "id": "U51ShadowdancerShadowcaster",
+      "choice": "Shadowstriker",
+      "name": "Shadowstriker",
+      "ids": [
+        1879263774
+      ]
+    },
+    {
+      "source": "Shadowdancer",
+      "tree": "Shadowdancer",
+      "id": "U51ShadowdancerEpicStrikeUpgrade",
+      "choice": "Dark Imbuement",
+      "name": "Dark Imbuement",
+      "ids": [
+        1879263726
+      ]
+    },
+    {
+      "source": "Shadowdancer",
+      "tree": "Shadowdancer",
+      "id": "U51ShadowdancerCore2",
+      "name": "Step through Shadow",
+      "ids": [
+        1879263782
+      ]
+    },
+    {
+      "source": "Shadowdancer",
+      "tree": "Shadowdancer",
+      "id": "U51ShadowdancerCore3",
+      "name": "The Darkest Luck",
+      "ids": [
+        1879263784
+      ]
+    },
+    {
+      "source": "Shadowdancer",
+      "tree": "Shadowdancer",
+      "id": "U51ShadowdancerCore4",
+      "name": "Cut to the Soul",
+      "ids": [
+        1879263786
+      ]
+    },
+    {
+      "source": "Shadowdancer",
+      "tree": "Shadowdancer",
+      "id": "U51ShadowdancerBringDarkness",
+      "name": "Bring Darkness",
+      "ids": [
+        1879263733
+      ]
+    },
+    {
+      "source": "Fatesinger",
+      "tree": "Fatesinger",
+      "id": "U51FatesingerCore1",
+      "name": "Fate's Repertoire",
+      "ids": [
+        1879274498
+      ]
+    },
+    {
+      "source": "Fatesinger",
+      "tree": "Fatesinger",
+      "id": "U51FatesingerEpicStrike",
+      "choice": "The Pluck of a String",
+      "name": "The Pluck of a String",
+      "ids": [
+        1879274721
+      ]
+    },
+    {
+      "source": "Fatesinger",
+      "tree": "Fatesinger",
+      "id": "U51FatesingerHarmonicResonance",
+      "name": "Harmonic Resonance",
+      "ids": [
+        1879274484
+      ]
+    },
+    {
+      "source": "Fatesinger",
+      "tree": "Fatesinger",
+      "id": "U51FatesingerPianissimo",
+      "name": "Pianissimo",
+      "ids": [
+        1879274560,
+        1879274483
+      ]
+    },
+    {
+      "source": "Fatesinger",
+      "tree": "Fatesinger",
+      "id": "U51FatesingerDiscord",
+      "choice": "Arrow of Discord",
+      "name": "Arrow of Discord",
+      "ids": [
+        1879274719
+      ]
+    },
+    {
+      "source": "Fatesinger",
+      "tree": "Fatesinger",
+      "id": "U51FatesingerCore2",
+      "name": "Intoxicating Presence",
+      "ids": [
+        1879274547
+      ]
+    },
+    {
+      "source": "Fatesinger",
+      "tree": "Fatesinger",
+      "id": "U51FatesingerCore3",
+      "name": "Glitter of Fame",
+      "ids": [
+        1879274508
+      ]
+    },
+    {
+      "source": "Fatesinger",
+      "tree": "Fatesinger",
+      "id": "U51FatesingerMasterTheAcoustics",
+      "name": "Master the Acoustics",
+      "ids": [
+        1879274537,
+        1879274517,
+        1879274564
+      ]
+    },
+    {
+      "source": "Shiradi Champion",
+      "tree": "Shiradi Champion",
+      "id": "U51ShiradiChampionCore1",
+      "name": "Fey Favor",
+      "ids": [
+        1879269129
+      ]
+    },
+    {
+      "source": "Shiradi Champion",
+      "tree": "Shiradi Champion",
+      "id": "U51ShiradiChampionPrism",
+      "name": "Prism",
+      "ids": [
+        1879269096
+      ]
+    },
+    {
+      "source": "Shiradi Champion",
+      "tree": "Shiradi Champion",
+      "id": "U51ShiradiChampionWildMagics",
+      "name": "Wild Magics",
+      "ids": [
+        1879269083,
+        1879269095,
+        1879269093
+      ]
+    },
+    {
+      "source": "Shiradi Champion",
+      "tree": "Shiradi Champion",
+      "id": "U51ShiradiChampionGoodLuck",
+      "name": "Good Luck",
+      "ids": [
+        1879269073,
+        1879269075,
+        1879269079
+      ]
+    },
+    {
+      "source": "Shiradi Champion",
+      "tree": "Shiradi Champion",
+      "id": "U51ShiradiChampionFeySight",
+      "name": "Fey Sight",
+      "ids": [
+        1879269124
+      ]
+    },
+    {
+      "source": "Shiradi Champion",
+      "tree": "Shiradi Champion",
+      "id": "U51ShiradiChampionStay",
+      "choice": "Stay Loud",
+      "name": "Stay Loud",
+      "ids": [
+        1879273526,
+        1879273512,
+        1879273510
+      ]
+    },
+    {
+      "source": "Shiradi Champion",
+      "tree": "Shiradi Champion",
+      "id": "U51ShiradiChampionFadeOrPresence",
+      "choice": "Phase Double",
+      "name": "Phase Double",
+      "ids": [
+        1879269139,
+        1879269136,
+        1879269134
+      ]
+    },
+    {
+      "source": "Shiradi Champion",
+      "tree": "Shiradi Champion",
+      "id": "U51ShiradiChampionFriendOrFoe",
+      "choice": "Enemy Of My Own",
+      "name": "Enemy Of My Own",
+      "ids": [
+        1879269142
+      ]
+    },
+    {
+      "source": "Shiradi Champion",
+      "tree": "Shiradi Champion",
+      "id": "U51ShiradiChampionDoubleRainbow",
+      "name": "Double Rainbow",
+      "ids": [
+        1879269086
+      ]
+    },
+    {
+      "source": "Shiradi Champion",
+      "tree": "Shiradi Champion",
+      "id": "U51ShiradiChampionPierceDeception",
+      "name": "Pierce Deception",
+      "ids": [
+        1879269131
+      ]
+    },
+    {
+      "source": "Shiradi Champion",
+      "tree": "Shiradi Champion",
+      "id": "U51ShiradiChampionBeguileOrHuntsEnd",
+      "choice": "Hunt's End",
+      "name": "Hunt's End",
+      "ids": [
+        1879269081
+      ]
+    },
+    {
+      "source": "Shiradi Champion",
+      "tree": "Shiradi Champion",
+      "id": "U51ShiradiChampionCrueltyOfTheHunt",
+      "name": "Cruelty of the Hunt",
+      "ids": [
+        1879269091
+      ]
+    },
+    {
+      "source": "Shiradi Champion",
+      "tree": "Shiradi Champion",
+      "id": "U51ShiradiChampionTrack",
+      "name": "Track",
+      "ids": [
+        1879269098
+      ]
+    },
+    {
+      "source": "Shiradi Champion",
+      "tree": "Shiradi Champion",
+      "id": "U51ShiradiChampionQueensDiplomacy",
+      "name": "Queen's Diplomacy",
+      "ids": [
+        1879269118
+      ]
+    },
+    {
+      "source": "Shiradi Champion",
+      "tree": "Shiradi Champion",
+      "id": "U51ShiradiChampionCrookedTouch",
+      "choice": "Flickering Fingers",
+      "name": "Flickering Fingers",
+      "ids": [
+        1879269123,
+        1879269116,
+        1879269112
+      ]
+    },
+    {
+      "source": "Shiradi Champion",
+      "tree": "Shiradi Champion",
+      "id": "U51ShiradiChampionCore2",
+      "name": "Vision",
+      "ids": [
+        1879269140
+      ]
+    },
+    {
+      "source": "Shiradi Champion",
+      "tree": "Shiradi Champion",
+      "id": "U51ShiradiChampionCore3",
+      "name": "Audience with the Queen",
+      "ids": [
+        1879269137
+      ]
+    },
+    {
+      "source": "Shiradi Champion",
+      "tree": "Shiradi Champion",
+      "id": "U51ShiradiChampionCore4",
+      "name": "Fey Countenance",
+      "ids": [
+        1879269135
+      ]
+    },
+    {
+      "source": "Shiradi Champion",
+      "tree": "Shiradi Champion",
+      "id": "U51ShiradiChampionNerveVenom",
+      "name": "Nerve Venom",
+      "ids": [
+        1879273527
+      ]
+    },
+    {
+      "source": "Shiradi Champion",
+      "tree": "Shiradi Champion",
+      "id": "U51ShiradiChampionLoreOfTheHunt",
+      "name": "Lore of the Hunt",
+      "ids": [
+        1879269122
+      ]
+    },
+    {
+      "source": "Shiradi Champion",
+      "tree": "Shiradi Champion",
+      "id": "U51ShiradiChampionFeywildAttunement",
+      "name": "Feywild Attunement",
+      "ids": [
+        1879269074
+      ]
+    },
+    {
+      "source": "Shiradi Champion",
+      "tree": "Shiradi Champion",
+      "id": "U51ShiradiChampionEpicMoment",
+      "choice": "Inexorable Advance",
+      "name": "Inexorable Advance",
+      "ids": [
+        1879273522
+      ]
+    }
+  ],
+  "classes": {
+    "Acolyte of the Skin": {
+      "skills": [
+        "Bluff",
+        "Concentration",
+        "Intimidate",
+        "Jump",
+        "Spellcraft",
+        "Use Magic Device"
+      ],
+      "slots": [
+        "1|True Patron",
+        "4|Pact Save Bonus",
+        "6|Pact Ability",
+        "8|Pact Save Bonus",
+        "12|Pact Save Bonus",
+        "16|Pact Save Bonus",
+        "20|Pact Save Bonus"
+      ]
+    },
+    "Alchemist": {
+      "skills": [
+        "Balance",
+        "Bluff",
+        "Concentration",
+        "Diplomacy",
+        "Haggle",
+        "Heal",
+        "Search",
+        "Spellcraft",
+        "Spot",
+        "Use Magic Device"
+      ],
+      "slots": [
+        "4|Alchemist Bonus Feat",
+        "8|Alchemist Bonus Feat",
+        "12|Alchemist Bonus Feat",
+        "16|Alchemist Bonus Feat",
+        "20|Alchemist Bonus Feat"
+      ]
+    },
+    "Arcane Trickster": {
+      "skills": [
+        "Balance",
+        "Bluff",
+        "Concentration",
+        "Diplomacy",
+        "Disable Device",
+        "Haggle",
+        "Hide",
+        "Jump",
+        "Listen",
+        "Move Silently",
+        "Open Lock",
+        "Repair",
+        "Search",
+        "Spell Craft",
+        "Spot",
+        "Tumble",
+        "Use Magic Device"
+      ],
+      "slots": [
+        "6|Bonus Magical Feat",
+        "12|Bonus Magical Feat",
+        "18|Bonus Magical Feat"
+      ]
+    },
+    "Artificer": {
+      "skills": [
+        "Concentration",
+        "Disable Device",
+        "Haggle",
+        "Open Lock",
+        "Repair",
+        "Search",
+        "Spellcraft",
+        "Spot",
+        "Use Magic Device"
+      ],
+      "slots": [
+        "4|Artificer Bonus Feat",
+        "8|Artificer Bonus Feat",
+        "12|Artificer Bonus Feat",
+        "16|Artificer Bonus Feat",
+        "20|Artificer Bonus Feat"
+      ]
+    },
+    "Barbarian": {
+      "skills": [
+        "Intimidate",
+        "Jump",
+        "Listen",
+        "Swim"
+      ],
+      "slots": []
+    },
+    "Bard": {
+      "skills": [
+        "Balance",
+        "Bluff",
+        "Concentration",
+        "Diplomacy",
+        "Haggle",
+        "Hide",
+        "Jump",
+        "Listen",
+        "Move Silently",
+        "Perform",
+        "Spellcraft",
+        "Swim",
+        "Tumble",
+        "Use Magic Device"
+      ],
+      "slots": []
+    },
+    "Blight Caster": {
+      "skills": [
+        "Concentration",
+        "Diplomacy",
+        "Heal",
+        "Intimidate",
+        "Listen",
+        "Spellcraft",
+        "Spot",
+        "Swim"
+      ],
+      "slots": [
+        "2|Wild Shape",
+        "2|Toggle Imbue",
+        "4|Kin Form",
+        "8|Kin Form",
+        "11|Wild Shape",
+        "11|Toggle Imbue",
+        "13|Wild Shape",
+        "17|Wild Shape"
+      ]
+    },
+    "Cleric": {
+      "skills": [
+        "Concentration",
+        "Diplomacy",
+        "Heal",
+        "Spellcraft"
+      ],
+      "slots": [
+        "1|Follower Of",
+        "2|Domain",
+        "5|Domain Feat",
+        "6|Deity",
+        "9|Domain Feat",
+        "14|Domain Feat"
+      ]
+    },
+    "Dark Apostate": {
+      "skills": [
+        "Concentration",
+        "Diplomacy",
+        "Heal",
+        "Spellcraft"
+      ],
+      "slots": [
+        "1|Follower Of",
+        "2|Domain",
+        "5|Domain Feat",
+        "6|Deity",
+        "9|Domain Feat",
+        "14|Domain Feat"
+      ]
+    },
+    "Dark Hunter": {
+      "skills": [
+        "Concentration",
+        "Disable Device",
+        "Heal",
+        "Hide",
+        "Jump",
+        "Listen",
+        "Move Silently",
+        "Open Lock",
+        "Search",
+        "Spot",
+        "Swim"
+      ],
+      "slots": [
+        "1|Favored Enemy ",
+        "5|Favored Enemy ",
+        "10|Favored Enemy ",
+        "15|Favored Enemy ",
+        "20|Favored Enemy "
+      ]
+    },
+    "Dragon Disciple": {
+      "skills": [
+        "Balance",
+        "Concentration",
+        "Diplomacy",
+        "Hide",
+        "Jump",
+        "Listen",
+        "Move Silently",
+        "Spellcraft",
+        "Swim",
+        "Tumble"
+      ],
+      "slots": [
+        "1|Dragon Arts",
+        "2|Dragon Arts",
+        "3|Monk Philosophy",
+        "6|Dragon Arts"
+      ]
+    },
+    "Dragon Lord": {
+      "skills": [
+        "Intimidate",
+        "Jump",
+        "Repair",
+        "Swim"
+      ],
+      "slots": [
+        "1|Minor Draconic Aura",
+        "2|Fighter Bonus Feat",
+        "4|Fighter Bonus Feat",
+        "6|Fighter Bonus Feat",
+        "8|Major Draconic Aura",
+        "10|Fighter Bonus Feat",
+        "12|Fighter Bonus Feat",
+        "14|Fighter Bonus Feat",
+        "16|Superior Draconic Aura",
+        "18|Fighter Bonus Feat",
+        "20|Fighter Bonus Feat"
+      ]
+    },
+    "Druid": {
+      "skills": [
+        "Concentration",
+        "Diplomacy",
+        "Heal",
+        "Intimidate",
+        "Listen",
+        "Spellcraft",
+        "Spot",
+        "Swim"
+      ],
+      "slots": [
+        "2|Wild Shape",
+        "5|Wild Shape",
+        "8|Wild Shape",
+        "11|Wild Shape",
+        "13|Wild Shape",
+        "17|Wild Shape"
+      ]
+    },
+    "Epic": {
+      "skills": [],
+      "slots": [
+        "1|Epic Feat",
+        "2|Epic Destiny Feat",
+        "4|Epic Feat",
+        "5|Epic Destiny Feat",
+        "7|Epic Feat",
+        "8|Epic Destiny Feat",
+        "10|Epic Feat",
+        "10|Legendary Feat",
+        "10|Dark Gift Upgrade"
+      ]
+    },
+    "Favored Soul": {
+      "skills": [
+        "Concentration",
+        "Diplomacy",
+        "Heal",
+        "Jump",
+        "Spellcraft"
+      ],
+      "slots": [
+        "1|Follower Of",
+        "2|Battle Feat",
+        "3|Child Of",
+        "5|Energy Resistance",
+        "6|Deity",
+        "7|Heart Feat",
+        "10|Energy Resistance",
+        "12|Beloved Of",
+        "15|Energy Resistance",
+        "20|Damage Reduction"
+      ]
+    },
+    "Fighter": {
+      "skills": [
+        "Intimidate",
+        "Jump",
+        "Repair",
+        "Swim"
+      ],
+      "slots": [
+        "1|Fighter Bonus Feat",
+        "2|Fighter Bonus Feat",
+        "4|Fighter Bonus Feat",
+        "6|Fighter Bonus Feat",
+        "8|Fighter Bonus Feat",
+        "10|Fighter Bonus Feat",
+        "12|Fighter Bonus Feat",
+        "14|Fighter Bonus Feat",
+        "16|Fighter Bonus Feat",
+        "18|Fighter Bonus Feat",
+        "20|Fighter Bonus Feat"
+      ]
+    },
+    "Legendary": {
+      "skills": [],
+      "slots": [
+        "1|Epic Destiny Feat",
+        "3|Epic Feat",
+        "4|Epic Destiny Feat",
+        "6|Epic Feat",
+        "7|Epic Destiny Feat",
+        "9|Epic Feat"
+      ]
+    },
+    "Monk": {
+      "skills": [
+        "Balance",
+        "Concentration",
+        "Diplomacy",
+        "Hide",
+        "Jump",
+        "Listen",
+        "Move Silently",
+        "Spot",
+        "Swim",
+        "Tumble"
+      ],
+      "slots": [
+        "1|Monk Bonus",
+        "2|Monk Bonus",
+        "3|Monk Philosophy",
+        "6|Monk Bonus"
+      ]
+    },
+    "Paladin": {
+      "skills": [
+        "Concentration",
+        "Diplomacy",
+        "Heal",
+        "Intimidate"
+      ],
+      "slots": [
+        "1|Follower Of",
+        "6|Deity"
+      ]
+    },
+    "Ranger": {
+      "skills": [
+        "Concentration",
+        "Heal",
+        "Hide",
+        "Jump",
+        "Listen",
+        "Move Silently",
+        "Search",
+        "Spot",
+        "Swim"
+      ],
+      "slots": [
+        "1|Favored Enemy",
+        "5|Favored Enemy",
+        "10|Favored Enemy",
+        "15|Favored Enemy",
+        "20|Favored Enemy"
+      ]
+    },
+    "Rogue": {
+      "skills": [
+        "Balance",
+        "Bluff",
+        "Diplomacy",
+        "Disable Device",
+        "Haggle",
+        "Hide",
+        "Intimidate",
+        "Jump",
+        "Listen",
+        "Move Silently",
+        "Open Lock",
+        "Repair",
+        "Search",
+        "Spot",
+        "Swim",
+        "Tumble",
+        "Use Magic Device"
+      ],
+      "slots": [
+        "10|Rogue Special Ability",
+        "13|Rogue Special Ability",
+        "16|Rogue Special Ability",
+        "19|Rogue Special Ability"
+      ]
+    },
+    "Sacred Fist": {
+      "skills": [
+        "Concentration",
+        "Diplomacy",
+        "Heal",
+        "Intimidate"
+      ],
+      "slots": []
+    },
+    "Sorcerer": {
+      "skills": [
+        "Bluff",
+        "Concentration",
+        "Spellcraft"
+      ],
+      "slots": []
+    },
+    "Stormsinger": {
+      "skills": [
+        "Balance",
+        "Bluff",
+        "Concentration",
+        "Diplomacy",
+        "Haggle",
+        "Hide",
+        "Jump",
+        "Listen",
+        "Move Silently",
+        "Perform",
+        "Spellcraft",
+        "Swim",
+        "Tumble",
+        "Use Magic Device"
+      ],
+      "slots": []
+    },
+    "Unknown": {
+      "skills": [],
+      "slots": []
+    },
+    "Warlock": {
+      "skills": [
+        "Bluff",
+        "Concentration",
+        "Intimidate",
+        "Jump",
+        "Spellcraft",
+        "Use Magic Device"
+      ],
+      "slots": [
+        "1|Warlock Pact",
+        "4|Pact Save Bonus",
+        "5|Pact Spell",
+        "6|Pact Ability",
+        "8|Pact Save Bonus",
+        "9|Pact Spell",
+        "10|Warlock Resistance",
+        "12|Pact Save Bonus",
+        "14|Pact Spell",
+        "15|Pact Ability",
+        "16|Pact Save Bonus",
+        "17|Pact Spell",
+        "19|Pact Spell",
+        "20|Pact Save Bonus"
+      ]
+    },
+    "Wild Mage": {
+      "skills": [
+        "Bluff",
+        "Concentration",
+        "Spellcraft"
+      ],
+      "slots": []
+    },
+    "Wizard": {
+      "skills": [
+        "Concentration",
+        "Repair",
+        "Spellcraft"
+      ],
+      "slots": [
+        "1|Metamagic Feat",
+        "5|Metamagic Feat",
+        "10|Metamagic Feat",
+        "15|Metamagic Feat",
+        "20|Metamagic Feat"
+      ]
+    }
+  },
+  "races": [
+    "Aasimar",
+    "Aasimar Scourge",
+    "Bladeforged",
+    "Dhampir Dark Bargainer",
+    "Deep Gnome",
+    "Dhampir",
+    "Dragonborn",
+    "Drow",
+    "Duergar",
+    "Duergar Mindcleaver",
+    "Dwarf",
+    "Eladrin",
+    "Eladrin Chaosmancer",
+    "Elf",
+    "Gnome",
+    "Half-Elf",
+    "Halfling",
+    "Half-Orc",
+    "Human",
+    "Morninglord",
+    "Purple Dragon Knight",
+    "Razorclaw Shifter",
+    "Shadar-Kai",
+    "Shifter",
+    "Tabaxi",
+    "Tabaxi Trailblazer",
+    "Tiefling",
+    "Tiefling Scoundrel",
+    "Warforged",
+    "Wood Elf"
+  ],
+  "past": {
+    "warlockacolyteoftheskin": "HeroicPastLife|Past Life: Warlock - Acolyte of the Skin",
+    "alchemist": "HeroicPastLife|Past Life: Alchemist",
+    "roguearcanetrickster": "HeroicPastLife|Past Life: Rogue - Arcane Trickster",
+    "artificer": "HeroicPastLife|Past Life: Artificer",
+    "barbarian": "HeroicPastLife|Past Life: Barbarian",
+    "bard": "HeroicPastLife|Past Life: Bard",
+    "druidblightcaster": "HeroicPastLife|Past Life: Druid - Blight Caster",
+    "cleric": "HeroicPastLife|Past Life: Cleric",
+    "clericdarkapostate": "HeroicPastLife|Past Life: Cleric - Dark Apostate",
+    "rangerdarkhunter": "HeroicPastLife|Past Life: Ranger - Dark Hunter",
+    "monkdragondisciple": "HeroicPastLife|Past Life: Monk - Dragon Disciple",
+    "fighterdragonlord": "HeroicPastLife|Past Life: Fighter - Dragon Lord",
+    "druid": "HeroicPastLife|Past Life: Druid",
+    "favoredsoul": "HeroicPastLife|Past Life: Favored Soul",
+    "fighter": "HeroicPastLife|Past Life: Fighter",
+    "monk": "HeroicPastLife|Past Life: Monk",
+    "paladin": "HeroicPastLife|Past Life: Paladin",
+    "ranger": "HeroicPastLife|Past Life: Ranger",
+    "rogue": "HeroicPastLife|Past Life: Rogue",
+    "paladinsacredfist": "HeroicPastLife|Past Life: Paladin - Sacred Fist",
+    "sorcerer": "HeroicPastLife|Past Life: Sorcerer",
+    "bardstormsinger": "HeroicPastLife|Past Life: Bard - Stormsinger",
+    "warlock": "HeroicPastLife|Past Life: Warlock",
+    "sorcererwildmage": "HeroicPastLife|Past Life: Sorcerer - Wild Mage",
+    "wizard": "HeroicPastLife|Past Life: Wizard",
+    "aasimar": "RacialPastLife|Past Life: Aasimar",
+    "aasimarscourge": "IconicPastLife|Past Life: Aasimar Scourge",
+    "bladeforged": "IconicPastLife|Past Life: Bladeforged",
+    "darkbargainer": "IconicPastLife|Past Life: Dark Bargainer",
+    "deepgnome": "IconicPastLife|Past Life: Deep Gnome",
+    "dhampir": "RacialPastLife|Past Life: Dhampir",
+    "dragonborn": "RacialPastLife|Past Life: Dragonborn",
+    "drow": "RacialPastLife|Past Life: Drow",
+    "duergar": "RacialPastLife|Past Life: Duergar",
+    "duergarmindcleaver": "IconicPastLife|Past Life: Duergar Mindcleaver",
+    "dwarf": "RacialPastLife|Past Life: Dwarf",
+    "eladrin": "RacialPastLife|Past Life: Eladrin",
+    "eladrinchaosmancer": "IconicPastLife|Past Life: Eladrin Chaosmancer",
+    "elf": "RacialPastLife|Past Life: Elf",
+    "gnome": "RacialPastLife|Past Life: Gnome",
+    "halfelf": "RacialPastLife|Past Life: Half-Elf",
+    "halfling": "RacialPastLife|Past Life: Halfling",
+    "halforc": "RacialPastLife|Past Life: Half-Orc",
+    "human": "RacialPastLife|Past Life: Human",
+    "morninglord": "IconicPastLife|Past Life: Morninglord",
+    "purpledragonknight": "IconicPastLife|Past Life: Purple Dragon Knight",
+    "razorclawshifter": "IconicPastLife|Past Life: Razorclaw Shifter",
+    "shadarkai": "IconicPastLife|Past Life: Shadar-Kai",
+    "shifter": "RacialPastLife|Past Life: Shifter",
+    "tabaxi": "RacialPastLife|Past Life: Tabaxi",
+    "tabaxitrailblazer": "IconicPastLife|Past Life: Tabaxi Trailblazer",
+    "tiefling": "RacialPastLife|Past Life: Tiefling",
+    "tieflingscoundrel": "IconicPastLife|Past Life: Tiefling Scoundrel",
+    "warforged": "RacialPastLife|Past Life: Warforged"
+  },
+  "epic": [
+    "Past Life: Arcane Sphere: Ancient Knowledge",
+    "Past Life: Arcane Sphere: Energy Criticals",
+    "Past Life: Arcane Sphere: Enchant Weapon",
+    "Past Life: Arcane Sphere: Arcane Alacrity",
+    "Past Life: Arcane Sphere: Eclipse Power",
+    "Past Life: Divine Sphere: Ancient Blessings",
+    "Past Life: Divine Sphere: Power Over Life and Death",
+    "Past Life: Divine Sphere: Brace",
+    "Past Life: Divine Sphere: Block Energy",
+    "Past Life: Martial Sphere: Ancient Tactics",
+    "Past Life: Martial Sphere: Doublestrike",
+    "Past Life: Martial Sphere: Trap Damage Absorption",
+    "Past Life: Martial Sphere: Skill Mastery",
+    "Past Life: Martial Sphere: Fortification",
+    "Past Life: Primal Sphere: Ancient Power",
+    "Past Life: Primal Sphere: Doubleshot",
+    "Past Life: Primal Sphere: Fast Healing",
+    "Past Life: Primal Sphere: Colors of the Queen"
+  ],
+  "costs": {
+    "DLRavCore1": [
+      1
+    ],
+    "DLRavCore2": [
+      1
+    ],
+    "DLRavCore3": [
+      1
+    ],
+    "DLRavCore4": [
+      1
+    ],
+    "DLRavCore5": [
+      1
+    ],
+    "DLRavCore6": [
+      1
+    ],
+    "DLRavRitualScarring": [
+      1
+    ],
+    "DLRavHate": [
+      1
+    ],
+    "DLRavDoYouLikePain": [
+      1
+    ],
+    "DLRavDraconicPowerAttack": [
+      1
+    ],
+    "DLRavHardyRage": [
+      1
+    ],
+    "DLRavFearMe": [
+      2
+    ],
+    "DLRavMutilate": [
+      1
+    ],
+    "DLRavILikePain": [
+      1
+    ],
+    "DLRavCruelCut": [
+      2
+    ],
+    "DLRavActionBoostMeleePower": [
+      2
+    ],
+    "DLRavAuraOfFear": [
+      1
+    ],
+    "DLRavSlaughter": [
+      2
+    ],
+    "DLRavFesteringWound": [
+      1
+    ],
+    "DLRavAbilityScoreI|+1 Constitution": [
+      2
+    ],
+    "DLRavAbilityScoreI|+1 Strength": [
+      2
+    ],
+    "DLRavAbilityScoreI": [
+      2
+    ],
+    "DLRavLaughter": [
+      2
+    ],
+    "DLRavIHitBack": [
+      1
+    ],
+    "DLRavDismember": [
+      1
+    ],
+    "DLRavAbilityScoreII|+1 Constitution": [
+      2
+    ],
+    "DLRavAbilityScoreII|+1 Strength": [
+      2
+    ],
+    "DLRavAbilityScoreII": [
+      2
+    ],
+    "DLRavBloodStrength": [
+      2
+    ],
+    "DLRavBully": [
+      1
+    ],
+    "DLRavUncannyBalance": [
+      2
+    ],
+    "DLRavCriticalRage": [
+      1
+    ],
+    "DragonLordCore1|Soul of the Black Dragon": [
+      1
+    ],
+    "DragonLordCore1|Soul of the Blue Dragon": [
+      1
+    ],
+    "DragonLordCore1|Soul of the Green Dragon": [
+      1
+    ],
+    "DragonLordCore1|Soul of the Red Dragon": [
+      1
+    ],
+    "DragonLordCore1|Soul of the White Dragon": [
+      1
+    ],
+    "DragonLordCore1": [
+      1
+    ],
+    "DragonLordCore2": [
+      1
+    ],
+    "DragonLordCore3": [
+      1
+    ],
+    "DragonLordCore4": [
+      1
+    ],
+    "DragonLordCore5": [
+      1
+    ],
+    "DragonLordCore6": [
+      1
+    ],
+    "DragonLordDragonsProtectionI": [
+      1
+    ],
+    "DragonLordBattlefieldTacticianI": [
+      1
+    ],
+    "DragonLordUnbreakableWill": [
+      1
+    ],
+    "DragonLordFieldSkills": [
+      1
+    ],
+    "DragonLordMartialSuperioirity|Dragon Lord: Martial Superiority: Deft Strikes": [
+      1
+    ],
+    "DragonLordMartialSuperioirity|Dragon Lord: Martial Superiority: Improved Second Strikes": [
+      1
+    ],
+    "DragonLordMartialSuperioirity|Dragon Lord: Martial Superiority: Shoot Twice": [
+      1
+    ],
+    "DragonLordMartialSuperioirity|Dragon Lord: Martial Superiority: Strike Twice": [
+      1
+    ],
+    "DragonLordMartialSuperioirity": [
+      1
+    ],
+    "DragonLordDragonsProtectionII": [
+      1
+    ],
+    "DragonLordBattlefieldTacticianII": [
+      1
+    ],
+    "DragonLordDraconicResilience": [
+      1
+    ],
+    "DragonLordActionBoost|Action Boost: Haste": [
+      2
+    ],
+    "DragonLordActionBoost|Action Boost: Tactics": [
+      2
+    ],
+    "DragonLordActionBoost": [
+      2
+    ],
+    "DragonLordDragonslayer": [
+      1
+    ],
+    "DragonLordDragonsProtectionIII": [
+      1
+    ],
+    "DragonLordBattlefieldTacticianIII": [
+      2
+    ],
+    "DragonLordDragonsRoar": [
+      2
+    ],
+    "DragonLordMightOrOutburst|Draconic Conviction": [
+      2
+    ],
+    "DragonLordMightOrOutburst|Might in Order": [
+      2
+    ],
+    "DragonLordMightOrOutburst": [
+      2
+    ],
+    "DragonLordAbilityI|+1 Strength": [
+      2
+    ],
+    "DragonLordAbilityI|+1 Charisma": [
+      2
+    ],
+    "DragonLordAbilityI": [
+      2
+    ],
+    "DragonLordDragonsProtectionIV": [
+      1
+    ],
+    "DragonLordBattlefieldTacticianIV": [
+      2
+    ],
+    "DragonLordUntouchableSoul": [
+      2
+    ],
+    "DragonLordLeadTheCharge": [
+      2
+    ],
+    "DragonLordAbilityII|+1 Strength": [
+      2
+    ],
+    "DragonLordAbilityII|+1 Charisma": [
+      2
+    ],
+    "DragonLordAbilityII": [
+      2
+    ],
+    "DragonLordSoulScales": [
+      1
+    ],
+    "DragonLordTacticalCommander": [
+      1
+    ],
+    "DragonLordImprovedDragonsRoar": [
+      1
+    ],
+    "DragonLordFlightOfKings": [
+      1
+    ],
+    "DragonLordConqueror": [
+      1
+    ],
+    "DuergarCore1": [
+      1
+    ],
+    "DuergarCore2|+1 Constitution": [
+      2
+    ],
+    "DuergarCore2|+1 Strength": [
+      2
+    ],
+    "DuergarCore2": [
+      2
+    ],
+    "DuergarCore3": [
+      1
+    ],
+    "DuergarCore4|+1 Constitution": [
+      2
+    ],
+    "DuergarCore4|+1 Strength": [
+      2
+    ],
+    "DuergarCore4": [
+      2
+    ],
+    "DuergarCore5": [
+      1
+    ],
+    "DuergarDwarvenWeaponTrainingI|Axe Training": [
+      2
+    ],
+    "DuergarDwarvenWeaponTrainingI|Pick and Hammer Training": [
+      2
+    ],
+    "DuergarDwarvenWeaponTrainingI": [
+      2
+    ],
+    "DuergarShapeI": [
+      1
+    ],
+    "DuergarMentalFortitude": [
+      1
+    ],
+    "DuergarArmorMastery": [
+      1
+    ],
+    "DuergarForgeApprentice": [
+      1
+    ],
+    "DuergarDwarvenWeaponTrainingII|Axe Training": [
+      2
+    ],
+    "DuergarDwarvenWeaponTrainingII|Pick and Hammer Training": [
+      2
+    ],
+    "DuergarDwarvenWeaponTrainingII": [
+      2
+    ],
+    "DuergarShapeII": [
+      1
+    ],
+    "DuergarChildOfTheMountain": [
+      1
+    ],
+    "DuergarArcanum": [
+      1
+    ],
+    "DuergarForgeFamiliarity": [
+      1
+    ],
+    "DuergarDwarvenWeaponTrainingIII|Axe Training": [
+      2
+    ],
+    "DuergarDwarvenWeaponTrainingIII|Pick and Hammer Training": [
+      2
+    ],
+    "DuergarDwarvenWeaponTrainingIII": [
+      2
+    ],
+    "DuergarShapeIII": [
+      1
+    ],
+    "DuergarFavoredEnemies|Favored Enemy: Giant": [
+      2
+    ],
+    "DuergarFavoredEnemies|Favored Enemy: Monstrous Humanoid": [
+      1
+    ],
+    "DuergarFavoredEnemies|Favored Enemy: Vermin": [
+      2
+    ],
+    "DuergarFavoredEnemies": [
+      1
+    ],
+    "DuergarUnderdarkKnowledge": [
+      1
+    ],
+    "DuergarForgemaster": [
+      1
+    ],
+    "DuergarDwarvenWeaponTrainingIV|Axe Training": [
+      2
+    ],
+    "DuergarDwarvenWeaponTrainingIV|Pick and Hammer Training": [
+      2
+    ],
+    "DuergarDwarvenWeaponTrainingIV": [
+      2
+    ],
+    "DuergarShapeIV": [
+      1
+    ],
+    "DuergarSizeMastery": [
+      1
+    ],
+    "DuergarInvisibility": [
+      1
+    ],
+    "DuergarDeepMagicTransmutation": [
+      1
+    ],
+    "SHCore1": [
+      1
+    ],
+    "SHCore2": [
+      1
+    ],
+    "SHCore3": [
+      1
+    ],
+    "SHCore4": [
+      1
+    ],
+    "SHCore5": [
+      1
+    ],
+    "SHCore6": [
+      1
+    ],
+    "SHBeguile": [
+      1
+    ],
+    "SHSharedSpirit": [
+      1
+    ],
+    "SHProduceFlame": [
+      1
+    ],
+    "SHWaxAndWaneI": [
+      2
+    ],
+    "SHDruidicWisdom": [
+      1
+    ],
+    "SHImprovedMetamagicsI|Efficient Empower": [
+      2
+    ],
+    "SHImprovedMetamagicsI|Efficient Enlarge": [
+      2
+    ],
+    "SHImprovedMetamagicsI|Efficient Maximize": [
+      2
+    ],
+    "SHImprovedMetamagicsI|Efficient Quicken": [
+      2
+    ],
+    "SHImprovedMetamagicsI": [
+      2
+    ],
+    "SHImprovedMetamagicsII|Efficient Empower": [
+      2
+    ],
+    "SHImprovedMetamagicsII|Efficient Enlarge": [
+      2
+    ],
+    "SHImprovedMetamagicsII|Efficient Maximize": [
+      2
+    ],
+    "SHImprovedMetamagicsII|Efficient Quicken": [
+      2
+    ],
+    "SHImprovedMetamagicsII": [
+      2
+    ],
+    "SHCreepingCold": [
+      2
+    ],
+    "SHWaxAndWaneII": [
+      2
+    ],
+    "SHActionBoostSpellpower": [
+      2
+    ],
+    "SHAutumnWinds": [
+      1
+    ],
+    "SHEfficientHeighten": [
+      2
+    ],
+    "SHCallLightning": [
+      2
+    ],
+    "SHWaxAndWaneIII": [
+      2
+    ],
+    "SHAbilityI": [
+      2
+    ],
+    "ShSpringsResurgence": [
+      2
+    ],
+    "SHStrengthOfTheSolstice": [
+      2
+    ],
+    "SHSaltRay": [
+      2
+    ],
+    "SHWaxAndWaneIV": [
+      2
+    ],
+    "SHAbilityII": [
+      2
+    ],
+    "SHCrownOfSummer": [
+      2
+    ],
+    "SHElementalMastery": [
+      1
+    ],
+    "SHWordOfBalance": [
+      2
+    ],
+    "SHTimeAndTide": [
+      2
+    ],
+    "SHWintersHeart": [
+      2
+    ],
+    "NPCore1": [
+      1
+    ],
+    "NPCore2": [
+      1
+    ],
+    "NPCore3": [
+      1
+    ],
+    "NPCore4": [
+      1
+    ],
+    "NPCore5": [
+      1
+    ],
+    "NPCore6": [
+      1
+    ],
+    "NPRageOfTheBeast": [
+      1
+    ],
+    "NPBloodyClawsI": [
+      1
+    ],
+    "NPImprovedNaturesDefenseI|Enchanted Defense": [
+      1
+    ],
+    "NPImprovedNaturesDefenseI|Fierce Defense": [
+      1
+    ],
+    "NPImprovedNaturesDefenseI|Grizzled Defense": [
+      1
+    ],
+    "NPImprovedNaturesDefenseI": [
+      1
+    ],
+    "NPFeysBlessing": [
+      1
+    ],
+    "NPAnimalBrutality": [
+      1
+    ],
+    "NPPrimalBeast": [
+      1
+    ],
+    "NPBloodyClawsII": [
+      1
+    ],
+    "NPImprovedNaturesDefenseII|Enchanted Defense": [
+      1
+    ],
+    "NPImprovedNaturesDefenseII|Fierce Defense": [
+      1
+    ],
+    "NPImprovedNaturesDefenseII|Grizzled Defense": [
+      1
+    ],
+    "NPImprovedNaturesDefenseII": [
+      1
+    ],
+    "NPThickHide": [
+      1
+    ],
+    "NPBeastAtBay": [
+      2
+    ],
+    "NPEnduringBeast": [
+      1
+    ],
+    "NPSavageRoar": [
+      1
+    ],
+    "NPImprovedNaturesDefenseIII|Enchanted Defense": [
+      1
+    ],
+    "NPImprovedNaturesDefenseIII|Fierce Defense": [
+      1
+    ],
+    "NPImprovedNaturesDefenseIII|Grizzled Defense": [
+      1
+    ],
+    "NPImprovedNaturesDefenseIII": [
+      1
+    ],
+    "NPGreaterNaturesDefenseI|Ursa's Heart": [
+      1
+    ],
+    "NPGreaterNaturesDefenseI|Ursa's Spirit": [
+      1
+    ],
+    "NPGreaterNaturesDefenseI|Ursa's Will": [
+      1
+    ],
+    "NPGreaterNaturesDefenseI": [
+      1
+    ],
+    "NPAbilityI|+1 Constitution": [
+      2
+    ],
+    "NPAbilityI|+1 Strength": [
+      2
+    ],
+    "NPAbilityI": [
+      2
+    ],
+    "NPUndyingBeast": [
+      1
+    ],
+    "NPBeastAwakened": [
+      2
+    ],
+    "NPGreaterNaturesDefenseII|Ursa's Heart": [
+      1
+    ],
+    "NPGreaterNaturesDefenseII|Ursa's Spirit": [
+      1
+    ],
+    "NPGreaterNaturesDefenseII|Ursa's Will": [
+      1
+    ],
+    "NPGreaterNaturesDefenseII": [
+      1
+    ],
+    "NPAbilityII|+1 Constitution": [
+      2
+    ],
+    "NPAbilityII|+1 Strength": [
+      2
+    ],
+    "NPAbilityII": [
+      2
+    ],
+    "NPBeastUnleashed": [
+      1
+    ],
+    "NPBearCharge": [
+      1
+    ],
+    "NPLightningStrikesTheMountain": [
+      1
+    ],
+    "NPGreaterNaturesDefenseIII|Ursa's Heart": [
+      1
+    ],
+    "NPGreaterNaturesDefenseIII|Ursa's Spirit": [
+      1
+    ],
+    "NPGreaterNaturesDefenseIII|Ursa's Will": [
+      1
+    ],
+    "NPGreaterNaturesDefenseIII": [
+      1
+    ],
+    "NPForceOfNature": [
+      1
+    ],
+    "FeydarkCore1|Fox": [
+      1
+    ],
+    "FeydarkCore1|Illusory Sprite": [
+      1
+    ],
+    "FeydarkCore1|Pseudodragon": [
+      1
+    ],
+    "FeydarkCore1|White Cat": [
+      1
+    ],
+    "FeydarkCore1|White Tressym": [
+      1
+    ],
+    "FeydarkCore1": [
+      1
+    ],
+    "FeydarkCore2|Intelligence": [
+      2
+    ],
+    "FeydarkCore2|Wisdom": [
+      2
+    ],
+    "FeydarkCore2|Charisma": [
+      2
+    ],
+    "FeydarkCore2": [
+      2
+    ],
+    "FeydarkCore3": [
+      1
+    ],
+    "FeydarkCore4|Intelligence": [
+      2
+    ],
+    "FeydarkCore4|Wisdom": [
+      2
+    ],
+    "FeydarkCore4|Charisma": [
+      2
+    ],
+    "FeydarkCore4": [
+      2
+    ],
+    "FeydarkCore5": [
+      1
+    ],
+    "FeydarkCore6": [
+      1
+    ],
+    "FeydarkExplorer": [
+      1
+    ],
+    "FeydarkFamiliarsFlourishI": [
+      2
+    ],
+    "FeydarkTwistReality": [
+      2
+    ],
+    "FeydarkStudyTheArcane": [
+      1
+    ],
+    "FeydarkIllusoryWeaponry": [
+      2
+    ],
+    "FeydarkRealityBulwark": [
+      1
+    ],
+    "FeydarkFamiliarsFlourishII": [
+      2
+    ],
+    "FeydarkBendLight": [
+      2
+    ],
+    "FeydarkYouveGotMyBack": [
+      2
+    ],
+    "FeydarkShadowblade": [
+      2
+    ],
+    "FeydarkSpellPenetration": [
+      1
+    ],
+    "FeydarkDistract": [
+      2
+    ],
+    "FeydarkMagicalAttunementI": [
+      2
+    ],
+    "FeydarkRefraction": [
+      2
+    ],
+    "FeydarkAbilityI|Intelligence": [
+      2
+    ],
+    "FeydarkAbilityI|Wisdom": [
+      2
+    ],
+    "FeydarkAbilityI|Charisma": [
+      2
+    ],
+    "FeydarkAbilityI": [
+      2
+    ],
+    "FeydarkBeMyEyes": [
+      2
+    ],
+    "FeydarkFanOfShadowblades": [
+      2
+    ],
+    "FeydarkMagicalAttunementII": [
+      2
+    ],
+    "FeydarkImprovedShadowblades": [
+      1
+    ],
+    "FeydarkAbilityII|Intelligence": [
+      2
+    ],
+    "FeydarkAbilityII|Wisdom": [
+      2
+    ],
+    "FeydarkAbilityII|Charisma": [
+      2
+    ],
+    "FeydarkAbilityII": [
+      2
+    ],
+    "FeydarkIllusoryAugmentation": [
+      2
+    ],
+    "FeydarkDispacement": [
+      2
+    ],
+    "FeydarkMagicalAttunementIII": [
+      2
+    ],
+    "FeydarkRingOfShadowblades": [
+      2
+    ],
+    "FeydarkForceInTandem": [
+      2
+    ],
+    "ShifterCore1": [
+      1
+    ],
+    "ShifterCore2|Constitution": [
+      2
+    ],
+    "ShifterCore2|Dexterity": [
+      2
+    ],
+    "ShifterCore2|Strength": [
+      2
+    ],
+    "ShifterCore2|Wisdom": [
+      2
+    ],
+    "ShifterCore2": [
+      2
+    ],
+    "ShifterCore3": [
+      1
+    ],
+    "ShifterCore4|Constitution": [
+      2
+    ],
+    "ShifterCore4|Dexterity": [
+      2
+    ],
+    "ShifterCore4|Strength": [
+      2
+    ],
+    "ShifterCore4|Wisdom": [
+      2
+    ],
+    "ShifterCore4": [
+      2
+    ],
+    "ShifterCore5": [
+      1
+    ],
+    "ShifterBruteFighting|Brutal Spellcasting": [
+      1
+    ],
+    "ShifterBruteFighting|Brutal Fighting": [
+      1
+    ],
+    "ShifterBruteFighting": [
+      1
+    ],
+    "ShifterHuntAndTrack": [
+      1
+    ],
+    "ShifterExtendShifting": [
+      1
+    ],
+    "ShifterHardyShifting": [
+      1
+    ],
+    "ShifterSelfReliant": [
+      1
+    ],
+    "ShifterShiftedDefenses|Shifted Defenses": [
+      1
+    ],
+    "ShifterShiftedDefenses|Shifted Senses": [
+      1
+    ],
+    "ShifterShiftedDefenses": [
+      1
+    ],
+    "ShifterNaturalArmor": [
+      1
+    ],
+    "ShifterHowl|Beasthide Howl": [
+      2
+    ],
+    "ShifterHowl|Wildhunt Howl": [
+      2
+    ],
+    "ShifterHowl": [
+      2
+    ],
+    "ShifterMagicFang": [
+      1
+    ],
+    "ShifterMaul": [
+      2
+    ],
+    "ShifterEmpoweredByNature|Empowered by Nature: Beasthide": [
+      1
+    ],
+    "ShifterEmpoweredByNature|Empowered by Nature: Wildhide": [
+      1
+    ],
+    "ShifterEmpoweredByNature": [
+      1
+    ],
+    "ShifterAugmentSummoning": [
+      1
+    ],
+    "ShifterStrongerHowl|Stronger Howl: Beasthide": [
+      2
+    ],
+    "ShifterStrongerHowl|Stronger Howl: Wildhunt": [
+      2
+    ],
+    "ShifterStrongerHowl": [
+      2
+    ],
+    "ShifterFavoredEnemy|Favored Enemy: Animal": [
+      2
+    ],
+    "ShifterFavoredEnemy|Favored Enemy: Fey": [
+      2
+    ],
+    "ShifterFavoredEnemy|Favored Enemy: Magical Beast": [
+      2
+    ],
+    "ShifterFavoredEnemy|Favored Enemy: Plant": [
+      2
+    ],
+    "ShifterFavoredEnemy|Favored Enemy: Reptilian": [
+      2
+    ],
+    "ShifterFavoredEnemy|Favored Enemy: Vermin": [
+      2
+    ],
+    "ShifterFavoredEnemy": [
+      2
+    ],
+    "ShifterThreateningShift|Threatening Shift": [
+      1
+    ],
+    "ShifterThreateningShift|Wild Magic": [
+      1
+    ],
+    "ShifterThreateningShift": [
+      1
+    ],
+    "ShifterTrueHunter": [
+      2
+    ],
+    "ShifterHowlOfTerror": [
+      2
+    ],
+    "HWCore1": [
+      1
+    ],
+    "HWCore2": [
+      1
+    ],
+    "HWCore3": [
+      1
+    ],
+    "HWCore4": [
+      1
+    ],
+    "HWCore5": [
+      1
+    ],
+    "HWCore6": [
+      1
+    ],
+    "HWEyeForAccuracy": [
+      1
+    ],
+    "HWOpeningShot": [
+      1
+    ],
+    "HWPlanarDodge": [
+      1
+    ],
+    "HWSkills": [
+      1
+    ],
+    "HWConjureArrow": [
+      2
+    ],
+    "HWWalkerTrainingI": [
+      1
+    ],
+    "HWTakeTheOpening": [
+      2
+    ],
+    "HWProtectionFromEvilAndGood": [
+      1,
+      1,
+      2
+    ],
+    "HWSkilledNavigator": [
+      1
+    ],
+    "HWFavoredEnemy": [
+      1
+    ],
+    "HWNoStepMissed": [
+      2
+    ],
+    "HWTwoPlacesAtOnce": [
+      2
+    ],
+    "HWHuntersFocus": [
+      1
+    ],
+    "HWTenaciousHunter": [
+      1
+    ],
+    "HWAbilityI|Dexterity": [
+      2
+    ],
+    "HWAbilityI|Wisdom": [
+      2
+    ],
+    "HWAbilityI": [
+      2
+    ],
+    "HWWalkerTrainingII": [
+      1
+    ],
+    "HWCornerTheQuarry": [
+      2
+    ],
+    "HWWalkersGuidance": [
+      1
+    ],
+    "HWScattershot": [
+      2
+    ],
+    "HWAbilityII|Dexterity": [
+      2
+    ],
+    "HWAbilityII|Wisdom": [
+      2
+    ],
+    "HWAbilityII": [
+      2
+    ],
+    "HWFeywildAttunement": [
+      1
+    ],
+    "HWBanishTheQuarry": [
+      1
+    ],
+    "HWMistyStep": [
+      1
+    ],
+    "HWPowershot": [
+      1
+    ],
+    "HWImprovedArchersFocus": [
+      2
+    ],
+    "U51MagusOfTheEclipseCore1": [
+      1
+    ],
+    "U51MagusOfTheEclipseCore2": [
+      1
+    ],
+    "U51MagusOfTheEclipseCore3": [
+      1
+    ],
+    "U51MagusOfTheEclipseCore4": [
+      1
+    ],
+    "MoEImperceptableCasting": [
+      1
+    ],
+    "U51MagusMoonLance|Gloomspear": [
+      2
+    ],
+    "U51MagusMoonLance|Moon Lance": [
+      2
+    ],
+    "U51MagusMoonLance": [
+      2
+    ],
+    "U51MagusCloakOfSilver": [
+      1
+    ],
+    "U51MagusFrostlight": [
+      2
+    ],
+    "U51MagusSelfOrSummons|Great Summoner": [
+      1
+    ],
+    "U51MagusSelfOrSummons|Impregnable Mind": [
+      1
+    ],
+    "U51MagusSelfOrSummons": [
+      1
+    ],
+    "U51MagusMoontouched": [
+      1
+    ],
+    "U51MagusCallUpon|Animated Armor": [
+      2
+    ],
+    "U51MagusCallUpon|Dream Reaver": [
+      2
+    ],
+    "U51MagusCallUpon|Gargoyle": [
+      2
+    ],
+    "U51MagusCallUpon|Golem": [
+      2
+    ],
+    "U51MagusCallUpon|Lich": [
+      2
+    ],
+    "U51MagusCallUpon|Living Meteor Swarm": [
+      2
+    ],
+    "U51MagusCallUpon|Succubus": [
+      2
+    ],
+    "U51MagusCallUpon": [
+      2
+    ],
+    "U51MagusMoonlight|Cold Light of the Moon": [
+      2
+    ],
+    "U51MagusMoonlight|Dark Light of the Moon": [
+      2
+    ],
+    "U51MagusMoonlight": [
+      2
+    ],
+    "U51MagusFrostlightImprovementI|Chill Aura": [
+      2
+    ],
+    "U51MagusFrostlightImprovementI|Flash of the Eclipse": [
+      1
+    ],
+    "U51MagusFrostlightImprovementI": [
+      2
+    ],
+    "U51MagusLunarInsight|Charisma": [
+      1
+    ],
+    "U51MagusLunarInsight|Intelligence": [
+      1
+    ],
+    "U51MagusLunarInsight|Wisdom": [
+      1
+    ],
+    "U51MagusLunarInsight": [
+      1
+    ],
+    "U51MagusPartialEclipse|Enchantment": [
+      1
+    ],
+    "U51MagusPartialEclipse|Evocation": [
+      1
+    ],
+    "U51MagusPartialEclipse|Illusion": [
+      1
+    ],
+    "U51MagusPartialEclipse|Necromancy": [
+      1
+    ],
+    "U51MagusPartialEclipse": [
+      1
+    ],
+    "U51MagusLunarImbuement": [
+      2
+    ],
+    "U51MagusStarlight": [
+      1
+    ],
+    "U51MagusFrostlightImprovementII|Nullmagic Strike": [
+      1
+    ],
+    "U51MagusFrostlightImprovementII|Share the Light": [
+      1
+    ],
+    "U51MagusFrostlightImprovementII": [
+      1
+    ],
+    "U51MagusPiercingSpellcraft": [
+      1
+    ],
+    "U51MagusNullmagicProtection": [
+      2
+    ],
+    "U51MagusGreaterBeams": [
+      2
+    ],
+    "U51MagusImprovedArcanePulse": [
+      1
+    ],
+    "U51MagusNullmagicStrike": [
+      1
+    ],
+    "U51MagusEnhancedMetamagics|Empower": [
+      1
+    ],
+    "U51MagusEnhancedMetamagics|Maximize": [
+      1
+    ],
+    "U51MagusEnhancedMetamagics": [
+      1
+    ],
+    "U51MagusTotalEclipse": [
+      1
+    ],
+    "U51MagusLunarPower": [
+      1
+    ],
+    "U51MagusTimeStop": [
+      1
+    ],
+    "U51MagusCosmos|Moon's Shadow": [
+      1
+    ],
+    "U51MagusCosmos|Zero Degree Comet": [
+      1
+    ],
+    "U51MagusCosmos": [
+      1
+    ],
+    "U51MagusEpicMetamagicFeatsIntensify": [
+      1
+    ],
+    "U51ShadowdancerCore1": [
+      1
+    ],
+    "U51ShadowdancerCore2": [
+      1
+    ],
+    "U51ShadowdancerCore3": [
+      1
+    ],
+    "U51ShadowdancerCore4": [
+      1
+    ],
+    "U51ShadowdancerStealthy": [
+      1
+    ],
+    "U51ShadowdancerCoverOfDarkness": [
+      1
+    ],
+    "U51ShadowdancerWellOfDarkness": [
+      1
+    ],
+    "U51ShadowdancerAssassinate": [
+      1
+    ],
+    "U51ShadowdancerTechnician": [
+      1
+    ],
+    "U51ShadowdancerSleightOfHand": [
+      1
+    ],
+    "U51ShadowdancerDanceInTheDark": [
+      1
+    ],
+    "U51ShadowdancerShadowform": [
+      2
+    ],
+    "U51ShadowdancerLithe": [
+      1
+    ],
+    "U51ShadowdancerEpicStrike|Nightmare Lance": [
+      2
+    ],
+    "U51ShadowdancerEpicStrike|Shadowstrike (Melee)": [
+      2
+    ],
+    "U51ShadowdancerEpicStrike|Shadowstrike (Ranged)": [
+      2
+    ],
+    "U51ShadowdancerEpicStrike": [
+      1
+    ],
+    "U51ShadowdancerGrimPrecision": [
+      1
+    ],
+    "U51ShadowdancerShadowcaster|Shadowcaster": [
+      2
+    ],
+    "U51ShadowdancerShadowcaster|Shadowstriker": [
+      2
+    ],
+    "U51ShadowdancerShadowcaster": [
+      2
+    ],
+    "U51ShadowdancerDepthsOfDarkness": [
+      2
+    ],
+    "U51ShadowdancerSpellFocus|Abjuration": [
+      1
+    ],
+    "U51ShadowdancerSpellFocus|Enchantment": [
+      1
+    ],
+    "U51ShadowdancerSpellFocus|Illusion": [
+      1
+    ],
+    "U51ShadowdancerSpellFocus|Necromancy": [
+      1
+    ],
+    "U51ShadowdancerSpellFocus": [
+      1
+    ],
+    "U51ShadowdancerEpicStrikeUpgrade|Dark Imbuement": [
+      2
+    ],
+    "U51ShadowdancerEpicStrikeUpgrade|Meld into Darkness": [
+      2
+    ],
+    "U51ShadowdancerEpicStrikeUpgrade|Paranoia": [
+      2
+    ],
+    "U51ShadowdancerEpicStrikeUpgrade": [
+      2
+    ],
+    "U51ShadowdancerPierceTheGloom": [
+      1
+    ],
+    "U51ShadowdancerFromTheShadows": [
+      2
+    ],
+    "U51ShadowdancerDarkMercy": [
+      1
+    ],
+    "U51ShadowdancerBringDarkness": [
+      2
+    ],
+    "U51ShadowdancerEpicStrikeUpgradeII|Improved Imbuement": [
+      1
+    ],
+    "U51ShadowdancerEpicStrikeUpgradeII|Improved Meld": [
+      1
+    ],
+    "U51ShadowdancerEpicStrikeUpgradeII|Improved Paranoia": [
+      1
+    ],
+    "U51ShadowdancerEpicStrikeUpgradeII": [
+      1
+    ],
+    "U51ShadowdancerWeird|Shadow Expulsion": [
+      1
+    ],
+    "U51ShadowdancerWeird|Weird": [
+      2
+    ],
+    "U51ShadowdancerWeird": [
+      1
+    ],
+    "U51ShadowdancerJustATaste": [
+      1
+    ],
+    "U51ShadowdancerGreaterShadowform": [
+      1
+    ],
+    "U51ShadowdancerGreaterShadowdancerSpellFocus": [
+      1
+    ],
+    "U51ShadowdancerShadowMastery": [
+      2
+    ],
+    "GrimCore1": [
+      1
+    ],
+    "GrimCore2": [
+      1
+    ],
+    "GrimCore3": [
+      1
+    ],
+    "GrimCore4": [
+      1
+    ],
+    "GrimCore5": [
+      1
+    ],
+    "GrimCore6": [
+      1
+    ],
+    "GrimBulwarkShroudI|PRR": [
+      1
+    ],
+    "GrimBulwarkShroudI|MRR": [
+      1
+    ],
+    "GrimBulwarkShroudI": [
+      1
+    ],
+    "GrimReapersSaveI|Reflex Save": [
+      1
+    ],
+    "GrimReapersSaveI|Fortitude Save": [
+      1
+    ],
+    "GrimReapersSaveI|Will Save": [
+      1
+    ],
+    "GrimReapersSaveI": [
+      1
+    ],
+    "GrimReapersLuck": [
+      2
+    ],
+    "GrimAbilityI": [
+      1
+    ],
+    "GrimReapersEvasionI": [
+      1
+    ],
+    "GrimBulwarkShroudII|PRR": [
+      1
+    ],
+    "GrimBulwarkShroudII|MRR": [
+      1
+    ],
+    "GrimBulwarkShroudII": [
+      1
+    ],
+    "GrimReapersSaveII|Reflex Save": [
+      1
+    ],
+    "GrimReapersSaveII|Fortitude Save": [
+      1
+    ],
+    "GrimReapersSaveII|Will Save": [
+      1
+    ],
+    "GrimReapersSaveII": [
+      1
+    ],
+    "GrimAbilityII": [
+      1
+    ],
+    "GrimReapersEvasionII": [
+      1
+    ],
+    "GrimBulwarkShroudIII|PRR": [
+      1
+    ],
+    "GrimBulwarkShroudIII|MRR": [
+      1
+    ],
+    "GrimBulwarkShroudIII": [
+      1
+    ],
+    "GrimReapersSaveIII|Reflex Save": [
+      1
+    ],
+    "GrimReapersSaveIII|Fortitude Save": [
+      1
+    ],
+    "GrimReapersSaveIII|Will Save": [
+      1
+    ],
+    "GrimReapersSaveIII": [
+      1
+    ],
+    "GrimAbilityIII": [
+      1
+    ],
+    "GrimReapersEvasionIII": [
+      1
+    ],
+    "GrimBulwarkShroudIV|PRR": [
+      1
+    ],
+    "GrimBulwarkShroudIV|MRR": [
+      1
+    ],
+    "GrimBulwarkShroudIV": [
+      1
+    ],
+    "GrimReapersResistance": [
+      2
+    ],
+    "GrimReapersSteadfastness": [
+      2
+    ],
+    "GrimReapersHeightenedEvasionI": [
+      1
+    ],
+    "GrimBulwarkShroudV|PRR": [
+      1
+    ],
+    "GrimBulwarkShroudV|MRR": [
+      1
+    ],
+    "GrimBulwarkShroudV": [
+      1
+    ],
+    "GrimReapersSaveV|Reflex Save": [
+      1
+    ],
+    "GrimReapersSaveV|Fortitude Save": [
+      1
+    ],
+    "GrimReapersSaveV|Will Save": [
+      1
+    ],
+    "GrimReapersSaveV": [
+      1
+    ],
+    "GrimReapersCharge": [
+      1
+    ],
+    "GrimAbilityV": [
+      1
+    ],
+    "GrimReapersHeightenedEvasionII": [
+      1
+    ],
+    "FalconCore1|Summon Falcon": [
+      1
+    ],
+    "FalconCore1|Summon Grey Owl": [
+      1
+    ],
+    "FalconCore1|Summon Raven": [
+      1
+    ],
+    "FalconCore1|Summon Snow Owl": [
+      1
+    ],
+    "FalconCore1|Summon White Falcon": [
+      1
+    ],
+    "FalconCore1": [
+      1
+    ],
+    "FalconCore2|Strength": [
+      2
+    ],
+    "FalconCore2|Dexterity": [
+      2
+    ],
+    "FalconCore2|Constitution": [
+      2
+    ],
+    "FalconCore2|Intelligence": [
+      2
+    ],
+    "FalconCore2|Wisdom": [
+      2
+    ],
+    "FalconCore2|Charisma": [
+      2
+    ],
+    "FalconCore2": [
+      2
+    ],
+    "FalconCore3": [
+      1
+    ],
+    "FalconCore4|Strength": [
+      2
+    ],
+    "FalconCore4|Dexterity": [
+      2
+    ],
+    "FalconCore4|Constitution": [
+      2
+    ],
+    "FalconCore4|Intelligence": [
+      2
+    ],
+    "FalconCore4|Wisdom": [
+      2
+    ],
+    "FalconCore4|Charisma": [
+      2
+    ],
+    "FalconCore4": [
+      2
+    ],
+    "FalconCore5": [
+      1
+    ],
+    "FalconCore6": [
+      1
+    ],
+    "FalconRugged": [
+      1
+    ],
+    "FalconPracticedAccuracy": [
+      1
+    ],
+    "FalconHuntersKnowledge": [
+      1
+    ],
+    "FalconOutInNature": [
+      1
+    ],
+    "FalconWanderlust": [
+      1
+    ],
+    "FalconKillerInstinctI": [
+      2
+    ],
+    "FalconWatchTheCenter": [
+      1
+    ],
+    "FalconDivingShot|Diving Shot": [
+      2
+    ],
+    "FalconDivingShot|Diving Strike": [
+      2
+    ],
+    "FalconDivingShot": [
+      2
+    ],
+    "FalconMeticulousWeaponry|Meticulous Fletching": [
+      1
+    ],
+    "FalconMeticulousWeaponry|Meticulous Weaponry": [
+      1
+    ],
+    "FalconMeticulousWeaponry": [
+      1
+    ],
+    "FalconActionBoostSprint": [
+      2
+    ],
+    "FalconKillerInstinctII": [
+      2
+    ],
+    "FalconTearFlesh": [
+      2
+    ],
+    "FalconStrikeForTheEyes|Go for the Eyes Shot": [
+      2
+    ],
+    "FalconStrikeForTheEyes|Go for the Eyes Strike": [
+      2
+    ],
+    "FalconStrikeForTheEyes": [
+      2
+    ],
+    "FalconConditioning": [
+      2
+    ],
+    "FalconEyesOfTheEagle": [
+      2
+    ],
+    "FalconDeadlyInstinct": [
+      2
+    ],
+    "FalconNoMercy": [
+      1
+    ],
+    "FalconCoordinatedStrikes|Coordinated Strike": [
+      1
+    ],
+    "FalconCoordinatedStrikes|Coordinated Shot": [
+      1
+    ],
+    "FalconCoordinatedStrikes": [
+      1
+    ],
+    "FalconExposeWeakness": [
+      1
+    ],
+    "FalconSharedVision": [
+      2
+    ],
+    "FalconDangerous|Dangerous": [
+      2
+    ],
+    "FalconDangerous|Swift": [
+      2
+    ],
+    "FalconDangerous": [
+      2
+    ],
+    "FalconDeathFromAbove|Death From Above Strike": [
+      2
+    ],
+    "FalconDeathFromAbove|Death From Above Shot": [
+      2
+    ],
+    "FalconDeathFromAbove": [
+      2
+    ],
+    "FalconThrillOfTheHunt|Thrill of the Hunt Strike": [
+      2
+    ],
+    "FalconThrillOfTheHunt|Thrill of the Hunt Shot": [
+      2
+    ],
+    "FalconThrillOfTheHunt": [
+      2
+    ],
+    "FalconMarkThePrey|Mark the Prey Strike": [
+      1
+    ],
+    "FalconMarkThePrey|Mark the Prey Shot": [
+      1
+    ],
+    "FalconMarkThePrey": [
+      1
+    ],
+    "DireCore1": [
+      1
+    ],
+    "DireCore2": [
+      1
+    ],
+    "DireCore3|+1 Intelligence": [
+      1
+    ],
+    "DireCore3|+1 Wisdom": [
+      1
+    ],
+    "DireCore3|+1 Charisma": [
+      1
+    ],
+    "DireCore3": [
+      1
+    ],
+    "DireCore4": [
+      1
+    ],
+    "DireCore5": [
+      1
+    ],
+    "DireCore6": [
+      1
+    ],
+    "DireArcanaI": [
+      1
+    ],
+    "DireFocusI": [
+      1
+    ],
+    "DirePower": [
+      2
+    ],
+    "DireAbilityI|+1 Intelligence": [
+      1
+    ],
+    "DireAbilityI|+1 Wisdom": [
+      1
+    ],
+    "DireAbilityI|+1 Charisma": [
+      1
+    ],
+    "DireAbilityI": [
+      1
+    ],
+    "DireDeepMagicI": [
+      1
+    ],
+    "DireArcanaII": [
+      1
+    ],
+    "DireFocusII": [
+      1
+    ],
+    "DireAbilityII|+1 Intelligence": [
+      1
+    ],
+    "DireAbilityII|+1 Wisdom": [
+      1
+    ],
+    "DireAbilityII|+1 Charisma": [
+      1
+    ],
+    "DireAbilityII": [
+      1
+    ],
+    "DireDeepMagicII": [
+      1
+    ],
+    "DireArcanaIII": [
+      1
+    ],
+    "DireFocusIII": [
+      1
+    ],
+    "DireAbilityIII|+1 Intelligence": [
+      1
+    ],
+    "DireAbilityIII|+1 Wisdom": [
+      1
+    ],
+    "DireAbilityIII|+1 Charisma": [
+      1
+    ],
+    "DireAbilityIII": [
+      1
+    ],
+    "DireDeepMagicIII": [
+      1
+    ],
+    "DireArcanaIV": [
+      1
+    ],
+    "DirePotency": [
+      2
+    ],
+    "DireEfficiency": [
+      2
+    ],
+    "DireDeepMagicIV": [
+      1
+    ],
+    "DireArcanaV": [
+      1
+    ],
+    "DireFocusV": [
+      1
+    ],
+    "DireCharge": [
+      1
+    ],
+    "DireAbilityV|+1 Intelligence": [
+      1
+    ],
+    "DireAbilityV|+1 Wisdom": [
+      1
+    ],
+    "DireAbilityV|+1 Charisma": [
+      1
+    ],
+    "DireAbilityV": [
+      1
+    ],
+    "DireDeepMagicV": [
+      1
+    ],
+    "DreadAdversaryCore1": [
+      1
+    ],
+    "DreadAdversaryCore2": [
+      1
+    ],
+    "DreadAdversaryCore3|+1 Strength": [
+      1
+    ],
+    "DreadAdversaryCore3|+1 Dexterity": [
+      1
+    ],
+    "DreadAdversaryCore3": [
+      1
+    ],
+    "DreadAdversaryCore4": [
+      1
+    ],
+    "DreadAdversaryCore5": [
+      1
+    ],
+    "DreadAdversaryCore6": [
+      1
+    ],
+    "DAReapersBladeI": [
+      1
+    ],
+    "DAReapersTacticsI": [
+      1
+    ],
+    "DAReapersStrike": [
+      2
+    ],
+    "DAReapersAbilityI|+1 Strength": [
+      1
+    ],
+    "DAReapersAbilityI|+1 Dexterity": [
+      1
+    ],
+    "DAReapersAbilityI": [
+      1
+    ],
+    "DAReapersShotI": [
+      1
+    ],
+    "DAReapersBladeII": [
+      1
+    ],
+    "DAReapersTacticsII": [
+      1
+    ],
+    "DAReapersAbilityII|+1 Strength": [
+      1
+    ],
+    "DAReapersAbilityII|+1 Dexterity": [
+      1
+    ],
+    "DAReapersAbilityII": [
+      1
+    ],
+    "DAReapersShotII": [
+      1
+    ],
+    "DAReapersBladeIII": [
+      1
+    ],
+    "DAReapersTacticsIII": [
+      1
+    ],
+    "DAReapersAbilityIII|+1 Strength": [
+      1
+    ],
+    "DAReapersAbilityIII|+1 Dexterity": [
+      1
+    ],
+    "DAReapersAbilityIII": [
+      1
+    ],
+    "DAReapersShotIII": [
+      1
+    ],
+    "DAReapersBladeIV": [
+      1
+    ],
+    "DAReapersImbuement": [
+      2
+    ],
+    "DAReapersDeadlyStrikes": [
+      2
+    ],
+    "DAReapersShotIV": [
+      1
+    ],
+    "DAReapersBladeV": [
+      1
+    ],
+    "DAReapersTacticsIV": [
+      1
+    ],
+    "DAReapersCharge": [
+      1
+    ],
+    "DAReapersAbilityIV|+1 Strength": [
+      1
+    ],
+    "DAReapersAbilityIV|+1 Dexterity": [
+      1
+    ],
+    "DAReapersAbilityIV": [
+      1
+    ],
+    "DAReapersShotV": [
+      1
+    ],
+    "U51PrimalAvatarCore1|Heart": [
+      1
+    ],
+    "U51PrimalAvatarCore1|Sky": [
+      1
+    ],
+    "U51PrimalAvatarCore1|Thorn": [
+      1
+    ],
+    "U51PrimalAvatarCore1": [
+      1
+    ],
+    "U51PrimalAvatarCore2|Heart": [
+      1
+    ],
+    "U51PrimalAvatarCore2|Sky": [
+      1
+    ],
+    "U51PrimalAvatarCore2|Thorn": [
+      1
+    ],
+    "U51PrimalAvatarCore2": [
+      1
+    ],
+    "U51PrimalAvatarCore3": [
+      1
+    ],
+    "U51PrimalAvatarCore4": [
+      1
+    ],
+    "U51PrimalAvatarSeekingBalance": [
+      1
+    ],
+    "U51PrimalAvatarWellWeathered": [
+      1
+    ],
+    "U51PrimalSpellSelectionI|Carrion Swarm": [
+      2
+    ],
+    "U51PrimalSpellSelectionI|Spring to Summer": [
+      2
+    ],
+    "U51PrimalSpellSelectionI|Storm Catcher": [
+      2
+    ],
+    "U51PrimalSpellSelectionI": [
+      2
+    ],
+    "U51PrimalAvatarNaturesFriend|Bat of Echoes": [
+      2
+    ],
+    "U51PrimalAvatarNaturesFriend|Bird of Wind": [
+      2
+    ],
+    "U51PrimalAvatarNaturesFriend|Fox of Flame": [
+      2
+    ],
+    "U51PrimalAvatarNaturesFriend|Frog of the Lake": [
+      2
+    ],
+    "U51PrimalAvatarNaturesFriend|Spider of the Deeps": [
+      2
+    ],
+    "U51PrimalAvatarNaturesFriend|Squirrel of Luck": [
+      2
+    ],
+    "U51PrimalAvatarNaturesFriend": [
+      2
+    ],
+    "U51PrimalAvatarRejuvenationCocoon": [
+      2
+    ],
+    "U51PrimalAvatarFlowersInTheThorns": [
+      2
+    ],
+    "U51PrimalAvatarMantleOfNature|Heart": [
+      2
+    ],
+    "U51PrimalAvatarMantleOfNature|Sky": [
+      2
+    ],
+    "U51PrimalAvatarMantleOfNature|Thorn": [
+      2
+    ],
+    "U51PrimalAvatarMantleOfNature": [
+      2
+    ],
+    "U51PrimalAvatarThrive": [
+      2
+    ],
+    "U51PrimalAvatarPrimalSpell|Reborn in Fire": [
+      2
+    ],
+    "U51PrimalAvatarPrimalSpell|Shard Storm": [
+      2
+    ],
+    "U51PrimalAvatarPrimalSpell|Thunder Snow": [
+      2
+    ],
+    "U51PrimalAvatarPrimalSpell": [
+      2
+    ],
+    "U51PrimalAvatarSpiritBoon|Body": [
+      1
+    ],
+    "U51PrimalAvatarSpiritBoon|Mind": [
+      1
+    ],
+    "U51PrimalAvatarSpiritBoon": [
+      1
+    ],
+    "U51PrimalAvatarEverGreen": [
+      1
+    ],
+    "U51PrimalAvatarSharedMantle": [
+      2
+    ],
+    "U51PrimalAvatarMagicOfTheOldWorld|Conjuration": [
+      1
+    ],
+    "U51PrimalAvatarMagicOfTheOldWorld|Enchantment": [
+      1
+    ],
+    "U51PrimalAvatarMagicOfTheOldWorld|Evocation": [
+      1
+    ],
+    "U51PrimalAvatarMagicOfTheOldWorld|Transmutation": [
+      1
+    ],
+    "U51PrimalAvatarMagicOfTheOldWorld": [
+      1
+    ],
+    "U51PrimalAvatarAtItsCreUpgradePrimalSpell": [
+      1
+    ],
+    "U51PrimalAvatarNaturalShielding": [
+      2
+    ],
+    "U51PrimalAvatarNaturalEvasion": [
+      2
+    ],
+    "U51PrimalAvatarNaturesReach": [
+      1
+    ],
+    "U51PrimalAvatarNaturesBlessing": [
+      2
+    ],
+    "U51PrimalAvatarEpicImprovedMetamagicsI|Empower": [
+      1
+    ],
+    "U51PrimalAvatarEpicImprovedMetamagicsI|Maximize": [
+      1
+    ],
+    "U51PrimalAvatarEpicImprovedMetamagicsI|Quicken": [
+      1
+    ],
+    "U51PrimalAvatarEpicImprovedMetamagicsI": [
+      1
+    ],
+    "U51PrimalAvatarEpicImprovedMetamagicsII|Empower": [
+      1
+    ],
+    "U51PrimalAvatarEpicImprovedMetamagicsII|Maximize": [
+      1
+    ],
+    "U51PrimalAvatarEpicImprovedMetamagicsII|Quicken": [
+      1
+    ],
+    "U51PrimalAvatarEpicImprovedMetamagicsII": [
+      2
+    ],
+    "U51PrimalAvatarPrimalAlly|Heart Flame Dryad": [
+      2
+    ],
+    "U51PrimalAvatarPrimalAlly|Sky Storm Rager": [
+      2
+    ],
+    "U51PrimalAvatarPrimalAlly|Thorn Walker": [
+      2
+    ],
+    "U51PrimalAvatarPrimalAlly": [
+      2
+    ],
+    "U51PrimalAvatarAncientWisdom": [
+      1
+    ],
+    "U51PrimalAvatarMassFrog": [
+      2
+    ],
+    "U51PrimalAvatarGreaterForm|Heart of Flame": [
+      2
+    ],
+    "U51PrimalAvatarGreaterForm|Sky Rager": [
+      2
+    ],
+    "U51PrimalAvatarGreaterForm|Thorn Cloud": [
+      2
+    ],
+    "U51PrimalAvatarGreaterForm": [
+      2
+    ],
+    "U51PrimalAvatarEpicImprovedIntensifySpell": [
+      1
+    ],
+    "U51DraconicIncarnationCore1|Draconic Bloodline: Black": [
+      1
+    ],
+    "U51DraconicIncarnationCore1|Draconic Bloodline: Blue": [
+      1
+    ],
+    "U51DraconicIncarnationCore1|Draconic Bloodline: Green": [
+      1
+    ],
+    "U51DraconicIncarnationCore1|Draconic Bloodline: Red": [
+      1
+    ],
+    "U51DraconicIncarnationCore1|Draconic Bloodline: Shadow": [
+      1
+    ],
+    "U51DraconicIncarnationCore1|Draconic Bloodline: White": [
+      1
+    ],
+    "U51DraconicIncarnationCore1": [
+      1
+    ],
+    "U51DraconicIncarnationCore2": [
+      1
+    ],
+    "U51DraconicIncarnationCore3": [
+      1
+    ],
+    "U51DraconicIncarnationCore4": [
+      1
+    ],
+    "U51DraconicIncarnationDraconicPerception": [
+      1
+    ],
+    "U51DraconicIncarnationDragonhide": [
+      1
+    ],
+    "U51DraconicIncarnationDragonBreath|Black Dragon Breath": [
+      2
+    ],
+    "U51DraconicIncarnationDragonBreath|Blue Dragon Breath": [
+      2
+    ],
+    "U51DraconicIncarnationDragonBreath|Green Dragon Breath": [
+      2
+    ],
+    "U51DraconicIncarnationDragonBreath|Red Dragon Breath": [
+      2
+    ],
+    "U51DraconicIncarnationDragonBreath|Shadow Dragon Breath": [
+      2
+    ],
+    "U51DraconicIncarnationDragonBreath|White Dragon Breath": [
+      2
+    ],
+    "U51DraconicIncarnationDragonBreath": [
+      2
+    ],
+    "U51DraconicIncarnationDragocScales": [
+      1
+    ],
+    "U51DraconicIncarnationArcaneStudies": [
+      1
+    ],
+    "U51DraconicIncarnationDraconicPresence": [
+      1
+    ],
+    "U51DraconicIncarnationDraconicRage": [
+      2
+    ],
+    "U51DraconicIncarnationAttuneTheArcane": [
+      2
+    ],
+    "U51DraconicIncarnationCoalescence": [
+      1
+    ],
+    "U51DraconicIncarnationConduit": [
+      2
+    ],
+    "U51DraconicIncarnationScalesOfTheDragon": [
+      2
+    ],
+    "U51DraconicIncarnationDauntingRoar": [
+      2
+    ],
+    "U51DraconicIncarnationInevitable": [
+      2
+    ],
+    "U51DraconicIncarnationArcaneSpellsword": [
+      1
+    ],
+    "U51DraconicIncarnationDraconicSpellFocus|Conjuration": [
+      1
+    ],
+    "U51DraconicIncarnationDraconicSpellFocus|Evocation": [
+      1
+    ],
+    "U51DraconicIncarnationDraconicSpellFocus|Necromancy": [
+      1
+    ],
+    "U51DraconicIncarnationDraconicSpellFocus|Transmutation": [
+      1
+    ],
+    "U51DraconicIncarnationDraconicSpellFocus": [
+      1
+    ],
+    "U51DraconicIncarnationPullFromTheWellspring": [
+      2
+    ],
+    "U51DraconicIncarnationImproveDragonBreath|Energy Burst": [
+      2
+    ],
+    "U51DraconicIncarnationImproveDragonBreath|Energy Vortex": [
+      2
+    ],
+    "U51DraconicIncarnationImproveDragonBreath|Gaping Maw": [
+      2
+    ],
+    "U51DraconicIncarnationImproveDragonBreath": [
+      2
+    ],
+    "U51DraconicIncarnationDragonspeed": [
+      2
+    ],
+    "U51DraconicIncarnationEpicImprovedMetamagic|Epic Improved Enlarge": [
+      1
+    ],
+    "U51DraconicIncarnationEpicImprovedMetamagic|Epic Improved Quicken": [
+      1
+    ],
+    "U51DraconicIncarnationEpicImprovedMetamagic": [
+      1
+    ],
+    "U51DraconicIncarnationMetamagicAttunement|Epic Improved Empower": [
+      1
+    ],
+    "U51DraconicIncarnationMetamagicAttunement|Epic Improved Intensify": [
+      1
+    ],
+    "U51DraconicIncarnationMetamagicAttunement|Epic Improved Maximize": [
+      1
+    ],
+    "U51DraconicIncarnationMetamagicAttunement": [
+      1
+    ],
+    "U51DraconicIncarnationHellstorm": [
+      2
+    ],
+    "U51DraconicIncarnationRuinItensified": [
+      1
+    ],
+    "U51DraconicIncarnationDragonform": [
+      2
+    ],
+    "U51DraconicIncarnationSpreadYourWings": [
+      1
+    ],
+    "U51DraconicIncarnationEnhancedDraconicSpellFocus": [
+      1
+    ],
+    "U51FatesingerCore1": [
+      1
+    ],
+    "U51FatesingerCore2": [
+      1
+    ],
+    "U51FatesingerCore3": [
+      1
+    ],
+    "U51FatesingerCore4": [
+      1
+    ],
+    "U51FatesingerMusicOfTheSpiderQueen": [
+      1
+    ],
+    "U51FatesingerJackOfAlltrades": [
+      1
+    ],
+    "U51FatesingerEpicStrike|Strike a Chord": [
+      2
+    ],
+    "U51FatesingerEpicStrike|The Pluck of a String": [
+      2
+    ],
+    "U51FatesingerEpicStrike|The Sword Sings": [
+      2
+    ],
+    "U51FatesingerEpicStrike": [
+      2
+    ],
+    "U51FatesingerHarmonicResonance": [
+      2
+    ],
+    "U51FatesingerTuneOfTheWeave": [
+      1
+    ],
+    "U51FatesingerPianissimo": [
+      1
+    ],
+    "U51FatesingerMantleOfSoundAndFury": [
+      2
+    ],
+    "U51FatesingerDiscord|Arrow of Discord": [
+      2
+    ],
+    "U51FatesingerDiscord|Blade of Discord": [
+      2
+    ],
+    "U51FatesingerDiscord|Echoes of Discord": [
+      2
+    ],
+    "U51FatesingerDiscord": [
+      2
+    ],
+    "U51FatesingerGrandeur": [
+      2
+    ],
+    "U51FatesingerALittleBitOfMusic": [
+      2
+    ],
+    "U51FatesingerMasterTheAcoustics": [
+      1
+    ],
+    "U51FatesingerReign": [
+      1
+    ],
+    "U51FatesingerTheMagicOfMusic|Abjuration": [
+      1
+    ],
+    "U51FatesingerTheMagicOfMusic|Enchantment": [
+      1
+    ],
+    "U51FatesingerTheMagicOfMusic|Evocation": [
+      1
+    ],
+    "U51FatesingerTheMagicOfMusic|Illusion": [
+      1
+    ],
+    "U51FatesingerTheMagicOfMusic": [
+      1
+    ],
+    "U51FatesingerTheSonataToServe": [
+      1
+    ],
+    "U51FatesingerMasquerade": [
+      1
+    ],
+    "U51FatesingerGreatBalladsOfWar": [
+      1
+    ],
+    "U51FatesingerMajesty": [
+      2
+    ],
+    "U51FatesingerResonanceOfFate|Arcane Resonance": [
+      2
+    ],
+    "U51FatesingerResonanceOfFate|Divine Resonance": [
+      2
+    ],
+    "U51FatesingerResonanceOfFate|Martial Resonance": [
+      2
+    ],
+    "U51FatesingerResonanceOfFate|Primal Resonance": [
+      2
+    ],
+    "U51FatesingerResonanceOfFate": [
+      2
+    ],
+    "U51FatesingerShoutItout|Greatest Shout": [
+      2
+    ],
+    "U51FatesingerShoutItout|Very Very Vocal": [
+      2
+    ],
+    "U51FatesingerShoutItout": [
+      2
+    ],
+    "U51FatesingerMetamagicsAttunement|Enlarge": [
+      1
+    ],
+    "U51FatesingerMetamagicsAttunement|Eschew": [
+      1
+    ],
+    "U51FatesingerMetamagicsAttunement|Extend": [
+      1
+    ],
+    "U51FatesingerMetamagicsAttunement": [
+      1
+    ],
+    "U51FatesingerBalladOfTheAges": [
+      1
+    ],
+    "U51FatesingerMasteringTheStrings": [
+      1
+    ],
+    "U51FatesingerBladeSong": [
+      1
+    ],
+    "U51FatesingerTurnTheTide": [
+      1
+    ],
+    "U51FatesingerCutTheStrings": [
+      1
+    ],
+    "U51ShiradiChampionCore1": [
+      1
+    ],
+    "U51ShiradiChampionCore2": [
+      1
+    ],
+    "U51ShiradiChampionCore3": [
+      1
+    ],
+    "U51ShiradiChampionCore4": [
+      1
+    ],
+    "U51ShiradiChampionPrism": [
+      1
+    ],
+    "U51ShiradiChampionWildMagics": [
+      1
+    ],
+    "U51ShiradiChampionGoodLuck": [
+      1
+    ],
+    "U51ShiradiChampionShiradiStrike|Fey Lights": [
+      1
+    ],
+    "U51ShiradiChampionShiradiStrike|Pin": [
+      1
+    ],
+    "U51ShiradiChampionShiradiStrike": [
+      1
+    ],
+    "U51ShiradiChampionFeySight": [
+      1
+    ],
+    "U51ShiradiChampionStay|Stay Good": [
+      1
+    ],
+    "U51ShiradiChampionStay|Stay Loud": [
+      1
+    ],
+    "U51ShiradiChampionStay|Stay Strong": [
+      1
+    ],
+    "U51ShiradiChampionStay|Stay Toxic": [
+      1
+    ],
+    "U51ShiradiChampionStay": [
+      1
+    ],
+    "U51ShiradiChampionFadeOrPresence|Fey Presence": [
+      1
+    ],
+    "U51ShiradiChampionFadeOrPresence|Phase Double": [
+      1
+    ],
+    "U51ShiradiChampionFadeOrPresence": [
+      1
+    ],
+    "U51ShiradiChampionFriendOrFoe|Enemy Of My Own": [
+      1
+    ],
+    "U51ShiradiChampionFriendOrFoe|Fey Form": [
+      1
+    ],
+    "U51ShiradiChampionFriendOrFoe": [
+      1
+    ],
+    "U51ShiradiChampionHealingSpring": [
+      1
+    ],
+    "U51ShiradiChampionEmpatheticLink": [
+      1
+    ],
+    "U51ShiradiChampionDoubleRainbow": [
+      2
+    ],
+    "U51ShiradiChampionPierceDeception": [
+      2
+    ],
+    "U51ShiradiChampionBeguileOrHuntsEnd|Beguiling Charm": [
+      1
+    ],
+    "U51ShiradiChampionBeguileOrHuntsEnd|Hunt's End": [
+      1
+    ],
+    "U51ShiradiChampionBeguileOrHuntsEnd": [
+      1
+    ],
+    "U51ShiradiChampionStrikeUpgradeI|Fey Flash": [
+      1
+    ],
+    "U51ShiradiChampionStrikeUpgradeI|Otto's Whistler": [
+      1
+    ],
+    "U51ShiradiChampionStrikeUpgradeI": [
+      1
+    ],
+    "U51ShiradiChampionSpellFocus|Conjuration": [
+      1
+    ],
+    "U51ShiradiChampionSpellFocus|Enchantment": [
+      1
+    ],
+    "U51ShiradiChampionSpellFocus|Illusion": [
+      1
+    ],
+    "U51ShiradiChampionSpellFocus|Transmutation": [
+      1
+    ],
+    "U51ShiradiChampionSpellFocus": [
+      1
+    ],
+    "U51ShiradiChampionCrueltyOfTheHunt": [
+      1
+    ],
+    "U51ShiradiChampionTrack": [
+      1
+    ],
+    "U51ShiradiChampionQueensDiplomacy": [
+      1
+    ],
+    "U51ShiradiChampionStrikeUpgradeII|Fey Flare": [
+      2
+    ],
+    "U51ShiradiChampionStrikeUpgradeII|Overwhelming Force": [
+      2
+    ],
+    "U51ShiradiChampionStrikeUpgradeII": [
+      2
+    ],
+    "U51ShiradiChampionCrookedTouch|Flickering Fingers": [
+      1
+    ],
+    "U51ShiradiChampionCrookedTouch|Whirling Wrists": [
+      1
+    ],
+    "U51ShiradiChampionCrookedTouch": [
+      2,
+      1,
+      1
+    ],
+    "U51ShiradiChampionNerveVenom": [
+      2
+    ],
+    "U51ShiradiChampionControl": [
+      1
+    ],
+    "U51ShiradiChampionLoreOfTheHunt": [
+      1
+    ],
+    "U51ShiradiChampionFeywildAttunement": [
+      1
+    ],
+    "U51ShiradiChampionEpicMoment|Inexorable Advance": [
+      1
+    ],
+    "U51ShiradiChampionEpicMoment|Mass Chaos": [
+      1
+    ],
+    "U51ShiradiChampionEpicMoment": [
+      1
+    ]
+  }
+}

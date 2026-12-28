@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <AssemblyName>DdoMeterPreview</AssemblyName>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <Version>0.14.2</Version>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../Display/*.cs" Link="Display/%(Filename)%(Extension)" />
+  </ItemGroup>
+  <Import Project="../Display/Assets.props" />
+</Project>

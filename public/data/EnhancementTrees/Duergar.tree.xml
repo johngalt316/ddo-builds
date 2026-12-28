@@ -627,7 +627,7 @@ Rank 3: +5% Quality bonus to Maximum Hitpoints</Description>
       <Icon>DwarfAxeTraining</Icon>
       <XPosition>0</XPosition>
       <YPosition>3</YPosition>
-      <CostPerRank size="1">1</CostPerRank>
+      <CostPerRank size="1">2</CostPerRank>
       <Ranks>1</Ranks>
       <MinSpent>10</MinSpent>
       <ArrowUp />
@@ -791,7 +791,7 @@ Your Enlarge and Reduce now last for five minutes.</Description>
           <Name>Favored Enemy: Monstrous Humanoid</Name>
           <Description>You deal extra damage to monstrous humanoids</Description>
           <Icon>DuergarFavoredEnemyMonstrousHumanoid</Icon>
-          <CostPerRank size="1">2</CostPerRank>
+          <CostPerRank size="1">1</CostPerRank>
           <Requirements>
             <RequiresNoneOf>
               <Requirement>

@@ -1,0 +1,11 @@
+bin/
+obj/
+bundle/
+*.zip
+*.entitlement
+*.entitlement.sig
+*.pfx
+*.p12
+*.key
+*.jsonl
+*.DDOBuild

@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Version>0.14.2</Version>
+    <Product>Unbalanced</Product>
+    <Authors>Kemton</Authors>
+    <Company>Kemton</Company>
+    <DefineConstants Condition="'$(Configuration)'=='Staging'">$(DefineConstants);DDOMETER_STAGING</DefineConstants>
+    <Optimize Condition="'$(Configuration)'=='Staging'">true</Optimize>
+    <DungeonHelperDir Condition="'$(DungeonHelperDir)'==''">$(APPDATA)\Dungeon Helper</DungeonHelperDir>
+  </PropertyGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="../../public/data/items/by-slot/*.json" LogicalName="Gear.%(Filename).json" />
+    <EmbeddedResource Include="../../src/utils/socketCatalog.json;../../src/utils/gearAliases.json;../../src/utils/mythicEffects.json;../../src/utils/reaperBonuses.json" LogicalName="%(Filename).json" />
+    <EmbeddedResource Include="BuildCatalog.json" LogicalName="BuildCatalog.json" />
+    <Compile Remove="tests/**/*.cs;Simulator/**/*.cs" />
+    <Reference Include="VoK.Sdk" HintPath="$(DungeonHelperDir)\VoK.Sdk.dll" Private="false" />
+  </ItemGroup>
+  <Import Project="Display/Assets.props" />
+</Project>

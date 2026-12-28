@@ -1,0 +1,17 @@
+<Project>
+  <ItemGroup>
+    <EmbeddedResource Include="$(MSBuildThisFileDirectory)../../../public/favicon-64.png" LogicalName="Art.brand.png" />
+    <EmbeddedResource Include="$(MSBuildThisFileDirectory)../../../public/assets/images/FeatImages/Attack.png" LogicalName="Art.Attack.png" />
+    <EmbeddedResource Include="$(MSBuildThisFileDirectory)../../../public/assets/images/FeatImages/WhirlwindAttack.png" LogicalName="Art.WhirlwindAttack.png" />
+    <EmbeddedResource Include="$(MSBuildThisFileDirectory)../../../public/assets/images/EnhancementImages/RavHate.png" LogicalName="Art.RavHate.png" />
+    <EmbeddedResource Include="$(MSBuildThisFileDirectory)../../../public/assets/images/FeatImages/Trip.png" LogicalName="Art.Trip.png" />
+    <EmbeddedResource Include="$(MSBuildThisFileDirectory)../../../public/assets/images/FeatImages/Sunder.png" LogicalName="Art.Sunder.png" />
+    <EmbeddedResource Include="$(MSBuildThisFileDirectory)../../../public/assets/images/UIImages/Intimidate.png" LogicalName="Art.Intimidate.png" />
+    <EmbeddedResource Include="$(MSBuildThisFileDirectory)../../../public/assets/images/EnhancementImages/KenseiHasteBoost.png" LogicalName="Art.KenseiHasteBoost.png" />
+    <EmbeddedResource Include="$(MSBuildThisFileDirectory)../../../public/assets/images/FeatImages/ThraxatasInstinct.png" LogicalName="Art.ThraxatasInstinct.png" />
+    <EmbeddedResource Include="$(MSBuildThisFileDirectory)../../../public/assets/images/FeatImages/VelahsFury.png" LogicalName="Art.VelahsFury.png" />
+    <EmbeddedResource Include="$(MSBuildThisFileDirectory)../../../public/assets/images/SpellImages/MoonLance.png" LogicalName="Art.MoonLance.png" />
+    <EmbeddedResource Include="$(MSBuildThisFileDirectory)../../../public/assets/images/SpellImages/IceFlowers.png" LogicalName="Art.IceFlowers.png" />
+    <EmbeddedResource Include="$(MSBuildThisFileDirectory)../../../public/assets/images/SpellImages/Heal.png" LogicalName="Art.Heal.png" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'">
+<title>DdoMeter • Combat review</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#13212d;color:#f2f5f1;font:16px/1.5 "Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1080px;margin:auto;padding:30px 4vw}header,.tools{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header{justify-content:space-between;border-bottom:1px solid #48606a;padding-bottom:18px}
+h1,h2{font:normal 34px Cambria,Georgia,serif;margin:0}h2{font-size:25px;margin:24px 0 10px}
+button,select,textarea{color:inherit;background:#253b47;border:1px solid #577681;border-radius:5px;font:inherit;padding:8px 13px;max-width:100%}
+button{cursor:pointer}button:hover{background:#385360}button:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #e5bb72}
+strong,summary{color:#e5bb72}summary{cursor:pointer}p{margin:12px 0;color:#bfd2d7}
+#stats{font-size:19px;color:#f2f5f1}.scroll{overflow:auto;max-height:400px}table{width:100%;border-collapse:collapse;white-space:nowrap}
+td,th{padding:9px;text-align:left;border-bottom:1px solid #334853}th{background:#253b47;position:sticky;top:0;color:#bfd2d7;font-weight:500}
+td:last-child,th:last-child{text-align:right}td:nth-child(3){min-width:125px;width:40%}
+i{display:block;background:#71d6c7;border-radius:0 3px 3px 0;height:12px;min-width:2px}
+#types i{background:#e5bb72}#types td:nth-child(2){width:60%}#types td:nth-child(3){width:auto}
+textarea{width:100%;margin:8px 0;font-size:14px}details{margin:20px 0}small{color:#a7bfc9}
+#notice{color:#ffbd91}footer{margin-top:30px;color:#9abac1;font-size:14px}
+@media(max-width:620px){h1{font-size:28px}td,th{padding:6px;font-size:14px}td:nth-child(3){min-width:60px}main{padding:18px 4vw}}
+</style>
+<main>
+<header><h1>DdoMeter / Combat review</h1><input type="file" id="files" multiple accept=".json" hidden><button id="open">Open recordings…</button></header>
+<p id="notice" role="status"></p>
+<p id="empty">Choose one or more DdoMeter JSON files from %LOCALAPPDATA%\DdoMeter. Files stay on this device.</p>
+<section id="view" hidden>
+<div class="tools"><select aria-label="Recording" id="pick"></select><button id="save">Save summary</button></div>
+<p id="stats"></p>
+<h2 id="heading">Target HP loss</h2>
+<div class="scroll"><table><thead><tr id="columns"></tr></thead><tbody id="hits"></tbody></table></div>
+<p id="context"></p>
+<h2>Damage types</h2>
+<p id="match"></p>
+<table><tbody id="types"></tbody></table>
+<details id="details"><summary>Compare combat log</summary>
+<p>Paste outgoing English damage lines for the same target and time window, or enter an amount and type per line. Repeated lines count separately.</p>
+<textarea aria-label="Outgoing damage lines" rows="4" id="log" placeholder="You hit Training Dummy for 251 points of slash damage.&#10;27 fire"></textarea>
+<div class="tools"><input type="file" id="textFile" accept=".txt,.log" hidden><button id="loadText">Open text file…</button><button id="clear">Clear lines</button></div>
+</details>
+</section>
+<footer>Local review only. The summary excludes combat text, names, event IDs and raw traces.</footer>
+</main>
+<script>
+"use strict";
+const byId=id=>document.getElementById(id);
+const records=[];
+const number=n=>n.toLocaleString('en-US',{maximumFractionDigits:2});
+const amountOk=n=>Number.isSafeInteger(n)&&n>=0;
+const types=new Set("slash pierce bludgeon slashing piercing bludgeoning acid fire cold electric electricity sonic light force poison evil good chaotic lawful positive negative bane repair untyped bleeding bleed physical alignment rust piercing".split(" "));
+function parseLog(text){
+  const totals=new Map(),targets=new Set();
+  let ignored=0,total=0;
+  for(const line of text.split(/\r?\n/)){
+    if(!line.trim()) continue;
+    const m=line.trim().match(/^(?:(?:\[[^\]]{1,30}\]\s*)?(?:\(Combat\):\s*)?You hit (.{1,160}?) for )?(\d{1,3}(?:,\d{3})+|\d{1,9}) (?:points? of )?([a-z]+)(?: damage)?[.!]?$/i);
+    const n=m?Number(m[2].replaceAll(',','')):0;
+    if(!m||!amountOk(n)||n>999999999||!types.has(m[3].toLowerCase())){ignored++;continue}
+    if(m[1]) targets.add(m[1].toLowerCase());
+    const type=m[3].toLowerCase();
+    totals.set(type,(totals.get(type)||0)+n);total+=n;
+  }
+  return {totals,total,ignored,multiple:targets.size>1};
+}
+function readReport(report,label){
+  if(report?.schema!=='ddobuilds.target.v1')throw Error("Choose a DdoMeter target report.");
+  const result=[];
+  if(Array.isArray(report.events)&&report.events.length){
+    let hp=null,previous=-1,loss=0,pending=[],rows=[],signals=0;
+    if(report.events.length>10000)throw Error("Trace exceeds the event limit.");
+    for(const {ms,kind,data} of report.events){
+      if(!amountOk(ms)||ms<previous) throw Error("Invalid event order.");
+      previous=ms;
+      if(kind==='script'&&data.target==='target'&&data.fx?.startsWith('Combat_OnHit_Agent__')){
+        pending.push({ms,...data});signals++;
+      }
+      if(kind!=='hp'&&kind!=='baseline') continue;
+      if(!Number.isSafeInteger(data.hp)){hp=null;pending=[];continue}
+      const after=Math.max(0,data.hp);
+      if(hp!==null&&after<hp&&kind==='hp'){
+        const recent=pending.filter(e=>ms-e.ms<=450);
+        const event=recent.length===1?recent[0]:null;
+        let action=recent.length>1?'Multiple signals':'Unmatched';
+        if(event){
+          const melee=event.fx==='Combat_OnHit_Agent__Melee';
+          const twoHanded=melee&&[268439419,268439420,268439421,268439422].includes(event.SecondaryFxId);
+          const source=event.source==='self'?'Self':event.source==='unknown'?'Unknown':'Other';
+          action=source+' · '+(twoHanded?'Two-handed melee':event.fx.slice('Combat_OnHit_Agent__'.length,80));
+        }
+        rows.push([number(ms/1000)+' s',action,hp-after,event?ms-event.ms+' ms':'—']);loss+=hp-after;
+      }
+      if(hp!==after) pending=[];
+      hp=after;
+    }
+    result.push({label:label+' / Trace',loss,rows,signals,warning:report.truncated||report.errors>0});
+  }
+  for(const f of (report.fights||[]).slice(0,21)){
+    if(!amountOk(f.hpLoss)||!Number.isFinite(f.seconds)||f.seconds<1)throw Error("Invalid fight summary.");
+    const rows=(f.estimates||[]).filter(e=>amountOk(e.hpLoss)).map(e=>[e.source,e.action,e.hpLoss,number(e.hpLoss/f.seconds)]);
+    result.push({label:label+' / Fight '+(result.length+(result[0]?.signals==null?1:0))+' · '+number(f.hpLoss)+' HP',rows,loss:f.hpLoss,seconds:f.seconds});
+  }
+  if(!result.length)throw Error("No trace or encounter found.");
+  return result;
+}
+function row(parent,values,bar,max){
+  const tr=document.createElement('tr');
+  for(const v of values){
+    const cell=document.createElement(parent.id==='columns'?'th':'td');
+    if(v===null){
+      const i=document.createElement('i');i.style.width=100*bar/Math.max(1,max)+'%';cell.append(i);
+    }else cell.textContent=String(v);
+    tr.append(cell);
+  }
+  if(parent.id==='columns')parent.replaceChildren(...tr.children);
+  else parent.append(tr);
+}
+let selected;
+function compare(){
+  selected.lines=byId('log').value;
+  const {totals,total,ignored,multiple}=parseLog(selected.lines);
+  const good=total>0&&!multiple&&!ignored&&total===selected.loss&&!selected.warning;
+  selected.components=good?Object.fromEntries(totals):undefined;
+  byId('match').textContent=!selected.lines.trim()?'No combat lines attached. HP changes alone cannot identify damage types.':
+    multiple?'Multiple targets found. Filter the log to one target.':
+    (good?'Totals agree. ':'Unverified. ')+number(total)+' damage from supplied lines, '+number(selected.loss)+' HP observed.'+
+      (ignored?' Skipped '+ignored+' unsupported lines.':'');
+  const table=byId('types');table.replaceChildren();
+  if(!multiple)for(const [type,n] of [...totals].sort((a,b)=>b[1]-a[1]))
+    row(table,[type,null,number(n),number(100*n/Math.max(1,total))+'%'],n,total);
+}
+function display(){
+  selected=records[byId('pick').selectedIndex];
+  const {loss,rows,signals,seconds,warning}=selected;
+  byId('stats').textContent=number(loss)+' HP lost  ·  '+(seconds?number(seconds)+' s  ·  '+number(loss/seconds)+' target DPS':
+    rows.length+' decreases  ·  '+signals+' on-hit signals')+(warning?'  ·  Incomplete capture':'');
+  row(byId('columns'),seconds?['Source','Estimated action','Share','DPS','HP']:['Time','Nearby signal','Relative loss','Delay','HP']);
+  const body=byId('hits');body.replaceChildren();
+  const peak=Math.max(0,...rows.map(r=>r[2]));
+  for(const [a,b,n,c] of rows)row(body,[a,b,null,c,number(n)],n,seconds?loss:peak);
+  byId('context').textContent=seconds?(rows.length?'Source estimates use a 450 ms matching window.':'This recording has no source estimates.')+' Session fights can extend beyond a trace.':
+    'Time runs from trace start. Delay measures the gap between a signal and the HP update. A nearby signal does not prove who dealt the damage.';
+  byId('log').value=selected.lines||'';compare();
+}
+function add(items){
+  for(const item of items){
+    records.push(item);
+    const opt=document.createElement('option');opt.textContent=item.label;byId('pick').append(opt);
+  }
+  byId('empty').hidden=true;byId('view').hidden=false;
+  byId('pick').selectedIndex=records.length-items.length;display();
+}
+function summary(){
+  return {schema:'ddobuilds.review.v1',metric:'observed-target-hp-loss',hpLoss:selected.loss,
+    scope:selected.seconds?'encounter':'trace',seconds:selected.seconds,incomplete:!!selected.warning,
+    damageFromSuppliedLines:selected.components};
+}
+byId('open').onclick=()=>byId('files').click();
+byId('loadText').onclick=()=>byId('textFile').click();
+for(const id of ['files','textFile'])byId(id).onchange=async e=>{
+  const files=Array.from(e.target.files);e.target.value='';byId('notice').textContent='';
+  const active=selected;
+  try{
+    for(const f of files){
+      if(f.size>(id==='files'?16000000:1000000))throw Error("Choose a smaller file.");
+      const text=await f.text();
+      if(id==='files')add(readReport(JSON.parse(text),f.name));
+      else if(active===selected){byId('log').value=text;compare()}
+    }
+  }catch(err){byId('notice').textContent=err.message}
+};
+byId('clear').onclick=()=>{byId('log').value='';compare()};
+byId('pick').onchange=display;byId('log').oninput=compare;
+byId('save').onclick=()=>{
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(summary(),null,2)],{type:'application/json'}));
+  a.download='DdoMeter-summary.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+};
+// LOCAL_EXAMPLE
+</script></html>
