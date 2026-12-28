@@ -10,10 +10,10 @@ afterEach(() => {
   useBuildStore.setState({ build: original });
 });
 
-it('keeps the current editor intact until a meter draft is accepted', async () => {
+it.each(['DDOMeter', 'Unbalanced'])('keeps the editor intact until a %s draft is accepted', async (name) => {
   const view = render(<ImportBuildButton />);
   const input = view.getByLabelText('Import .DDOBuild file');
-  const xml = '<DDOBuilderCharacterData><Character><Life><Name>Test draft</Name><Build><Notes>DDOMeter draft. Check gear.</Notes></Build></Life></Character></DDOBuilderCharacterData>';
+  const xml = `<DDOBuilderCharacterData><Character><Life><Name>Test draft</Name><Build><Notes>${name} draft. Check gear.</Notes></Build></Life></Character></DDOBuilderCharacterData>`;
   const select = () => fireEvent.change(input, { target: { files: [new File([xml], 'test.DDOBuild')] } });
   select();
   fireEvent.click(await view.findByText('Cancel'));

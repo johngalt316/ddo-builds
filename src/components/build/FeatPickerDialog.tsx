@@ -13,17 +13,18 @@ const SELECTABLE_ACQUIRE = new Set(['Train']);
 
 interface Props {
   open: boolean;
+  initialGroup?: string;
   onClose: () => void;
   /** Existing slotIndex to replace (edit mode). Undefined → append a new slot. */
   editingSlotIndex?: number;
 }
 
-export function FeatPickerDialog({ open, onClose, editingSlotIndex }: Props) {
+export function FeatPickerDialog({ open, onClose, editingSlotIndex, initialGroup = '' }: Props) {
   const ub = useBuild();
   const gameData = useGameDataStore();
   const featIcons = useGameDataStore(s => s.featIcons);
   const [query, setQuery]     = useState('');
-  const [groupFilter, setGroupFilter] = useState('');
+  const [groupFilter, setGroupFilter] = useState(initialGroup);
   const [showBlocked, setShowBlocked] = useState(false);
 
   // Build a temporary BuildContext for requirement evaluation.

@@ -1,5 +1,5 @@
-import type { DDOClass, Race } from '@/types/gameData';
-import type { DDOClassData, DDORaceData } from '@/types/ddoData';
+import type { DDOClass, Race } from '../types/gameData';
+import type { DDOClassData, DDORaceData } from '../types/ddoData';
 
 // Normalize a display name to the ID format used in the build store
 // "Arcane Trickster" → "arcane_trickster", "Half-Elf" → "half_elf"
@@ -14,7 +14,7 @@ export function nameToId(name: string): string {
 // result up against the known skill IDs (also stripped of underscores), so
 // every spelling variant collapses to the canonical id ("spellcraft",
 // "disable_device", etc.). Falls back to plain `nameToId` for unknown skills.
-import skillsJson from '@/data/skills.json';
+import skillsJson from '../data/skills.json';
 
 const SKILL_BY_STRIPPED = new Map<string, string>();
 for (const s of skillsJson as { id: string; name: string }[]) {

@@ -50,7 +50,7 @@ interface BuildState {
   /** Set the count of Epic + Legendary pseudo-class levels on top of the
    *  heroic class build. Clamped to [0, 20]: DDO's design ceiling is 20
    *  heroic + 10 epic + 10 legendary = 40, with the current live cap
-   *  sitting at 34 (heroic 20 + 14 post-heroic). */
+   *  set separately by LIVE_LEVEL_CAP. */
   setEpicLevels: (value: number) => void;
   // Tomes + level-ups
   setAbilityTome: (stat: Stat, value: number) => void;

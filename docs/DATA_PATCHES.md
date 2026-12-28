@@ -1,5 +1,16 @@
 # Data Patches Ledger
 
+## Progression checks outside the XML mirror
+
+Follow the [sync checklist](../external/README.md#update-workflow) for each
+release. Record changes affecting the planner even if no XML patch is needed.
+
+- **2.0.0.82 through 2.0.0.88** — Upstream changed `BUILD_START_LEVEL` from
+  34 to 36 in 2.0.0.82. The web planner's live cap was still 34. Legendary
+  class level 6 grants one Epic Feat at character level 36, alongside the
+  regular ability increase. Level 35 grants no selectable feat. Keep the
+  planning ceiling at 40 and preserve saved builds at their recorded level.
+
 > **Ownership model (2026-05):** `public/data/` is now our authoritative
 > data source. We pull upstream DDOBuilderV2 changes in selectively via
 > `external/ddobuilderv2/` (see `external/README.md`) instead of
@@ -22,7 +33,66 @@ Each row describes:
 
 ---
 
-## Items (`src/utils/ddoBuildParser.ts::ITEM_BUFF_PATCHES`)
+## Enhancement AP costs
+
+Keep these corrections in `public/data/EnhancementTrees` during upstream
+syncs. The installed game definitions report the following Benefit_Cost
+values. Run `tools/ddo-meter/BuildCatalog.ps1` after changes and check the
+exported totals against Dungeon Helper's ActionPointSpend per tree.
+
+| Tree | Internal name | Game definition | Corrected AP |
+|---|---|---|---|
+| Ravager (Fighter) | DLRavHate | 1879289238 | 2 → 1 |
+| Duergar | DuergarDwarvenWeaponTrainingIII | 1879151640 | 1 → 2 |
+| Duergar | DuergarFavoredEnemies (Favored Enemy: Monstrous Humanoid selection only) | 1879304846 | 2 → 1 |
+| Grim Barricade | GrimReapersLuck | 1879237158 | 1 → 2 |
+
+Selected enhancement IDs map to DDOBuilder training identifiers in
+`tools/ddo-meter/EnhancementIds.json`. Count only purchased IDs. AP budgets
+and unspent, level-gated Reaper points do not constitute purchases.
+
+## Items (`src/utils/ddoBuildModel.ts`)
+
+### Unbalanced equipment names
+
+**Compatibility requirement** — keep exported .DDOBuild files readable by
+Maetrim's original DDOBuilderV2. Do not extend the XML schema. Keep plugin-only
+data such as GameId, GameInsert and SlotId outside the XML, including the
+build inside a trace archive. Verify fields against the upstream serializers.
+
+Manual imports and Worker uploads share the same parser. Add alternative labels in
+`src/utils/gearAliases.json`. Match the original name first and use aliases only when no compatible match exists. Preserve both source XML and catalog labels. Record verified English labels in `src/utils/gearNames.en.json`.
+Use definition IDs for variant-specific corrections. Never infer a bonus from the
+presence of a socket. Regenerate `src/utils/socketCatalog.json` with
+`node scripts/buildSocketCatalog.mjs` after editing augment or filigree XML.
+The site build runs this step automatically. Existing saved share snapshots
+retain the mapping that was used when they were created.
+
+| Observed game data | Website mapping | Evidence |
+|---|---|---|
+| Topaz of Greater Evocation | Topaz of Spell Focus, Evocation +6 | Game definition 1879171762 specifies +6 DC and minimum level 24 |
+| Iceclaw | Iceclaw, Wisdom | Game definition 1879281102 specifies +2 exceptional Wisdom |
+| Scale, Fang and Claw Cold Spell Crit Damage | Corresponding Cold Spell Critical Damage | Equipped definitions and matching accessory sockets |
+| Scale of Wisdom on artifact boots | Artifact Scale +15 Wisdom | Definition 1879281210 and artifact socket catalog |
+| Festive Wisdom, Charisma and Constitution diamonds | Corresponding +2 Festive entries | Game labels include +2 |
+| Topaz of Feather Falling | Topaz of Feather Fall | Definition 1879173155 and matching yellow socket |
+| Ruby of Devotion 153 | Ruby of Positive Spell Power +153 | Definition 1879279131 and matching tier |
+| Crackshot Negotiator Reflex (Rare) | Crackshot Negotiator +2 Reflex Saves, Rare | Definition 1879253696 and unique Reflex entry |
+| Legendary Dread Isle's Curse set bonus | Catalog set name without prefix | Set bonus socket |
+| Filigree names without amounts | Match unique set and stat, preserve Rare and original order | Weapon and artifact definitions, including shared set filigrees |
+
+### Mythic and Reaper item effects
+
+Use the equipped item's examination effect ID. A presence flag alone does
+not establish the effect or value. `src/utils/mythicEffects.json` records
+the power or resistance bonus and magnitude from game definitions
+1879211624 through 1879211649. The shared parser's `reaperEffects` map
+uses the English effect descriptions for 1879235942–1879235945 and
+1879278100. The +3 power bonus includes spell power. The +5 ring bonus
+covers only melee and ranged power. Validate changes against
+`tests/gearSnapshot.test.ts` and the current game definitions.
+
+### Item buff patches (`ITEM_BUFF_PATCHES`)
 
 Applied at `.DDOBuild` parse time when an item with the keyed name is loaded
 into a gear set. Mutates the parsed `GearBuff[]` in place.

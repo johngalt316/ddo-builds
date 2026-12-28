@@ -1,0 +1,110 @@
+{
+  "manifest": {
+    "header": {
+      "schema": "ddobuilds.run.v1",
+      "type": "target",
+      "runId": "23b94900-783e-437e-a44f-38177fe63333",
+      "origin": "live",
+      "meterVersion": "0.16.3",
+      "gameBuild": "8200.0054.7019.4009",
+      "startedAt": "2026-12-28T08:36:07.656Z",
+      "durationMs": 1750,
+      "endReason": "target_lost",
+      "quest": {
+        "did": 123,
+        "areaDid": 10,
+        "tier": "heroic",
+        "difficulty": "reaper",
+        "skulls": 1
+      },
+      "character": {
+        "level": 8,
+        "classes": [
+          {
+            "base": "fighter",
+            "archetype": null,
+            "levels": 8
+          }
+        ],
+        "buildSnapshotId": null
+      },
+      "capture": {
+        "complete": true,
+        "gaps": [],
+        "truncated": false,
+        "errors": 0,
+        "measurement": "damage_fraction_v1",
+        "attribution": "originator_v1"
+      },
+      "target": {
+        "id": 1,
+        "did": 1879296729
+      }
+    },
+    "summary": {
+      "revision": "hp-v1",
+      "total": 79,
+      "self": 79,
+      "other": 0,
+      "unknown": 0,
+      "gains": 0,
+      "hits": 1,
+      "targetMaxHp": 158,
+      "abilities": [
+        {
+          "actor": 1,
+          "action": "melee",
+          "did": 1879070391,
+          "amount": 79,
+          "drops": 1,
+          "casts": 1
+        }
+      ]
+    },
+    "sha256": [
+      "b42e40889ea9eda6c22b1f0d5386ae83c9c28114a72b4f61b99c091b79a3df7e"
+    ],
+    "publication": "public",
+    "build": {
+      "characterName": "Testhero",
+      "source": "first_damage",
+      "capturedAt": "2026-12-28T08:36:10.7483054Z",
+      "ddobuild": "<DDOBuilderCharacterData><Character version=\"1\"><StrTome>0</StrTome><DexTome>0</DexTome><ConTome>0</ConTome><IntTome>0</IntTome><WisTome>0</WisTome><ChaTome>0</ChaTome><SpecialFeats /><SkillTomes><Balance>0</Balance><Bluff>0</Bluff><Concentration>0</Concentration><Diplomacy>0</Diplomacy><DisableDevice>0</DisableDevice><Haggle>0</Haggle><Heal>0</Heal><Hide>0</Hide><Intimidate>0</Intimidate><Jump>0</Jump><Listen>0</Listen><MoveSilently>0</MoveSilently><OpenLock>0</OpenLock><Perform>0</Perform><Repair>0</Repair><Search>0</Search><SpellCraft>0</SpellCraft><Spot>0</Spot><Swim>0</Swim><Tumble>0</Tumble><UMD>0</UMD></SkillTomes><Life version=\"1\"><Name>Unbalanced - Fighter 8</Name><Race>Human</Race><Alignment>True Neutral</Alignment><SpecialFeats /><Build version=\"1\"><Level>8</Level><Class1>Fighter</Class1><Class2>Unknown</Class2><Class3>Unknown</Class3><AbilitySpend><AvailableSpend>28</AvailableSpend><StrSpend>0</StrSpend><DexSpend>0</DexSpend><ConSpend>0</ConSpend><IntSpend>0</IntSpend><WisSpend>0</WisSpend><ChaSpend>0</ChaSpend></AbilitySpend><LevelTraining><Class>Fighter</Class><SkillPointsAvailable>0</SkillPointsAvailable><SkillPointsSpent>0</SkillPointsSpent></LevelTraining><LevelTraining><Class>Fighter</Class><SkillPointsAvailable>0</SkillPointsAvailable><SkillPointsSpent>0</SkillPointsSpent></LevelTraining><LevelTraining><Class>Fighter</Class><SkillPointsAvailable>0</SkillPointsAvailable><SkillPointsSpent>0</SkillPointsSpent></LevelTraining><LevelTraining><Class>Fighter</Class><SkillPointsAvailable>0</SkillPointsAvailable><SkillPointsSpent>0</SkillPointsSpent></LevelTraining><LevelTraining><Class>Fighter</Class><SkillPointsAvailable>0</SkillPointsAvailable><SkillPointsSpent>0</SkillPointsSpent></LevelTraining><LevelTraining><Class>Fighter</Class><SkillPointsAvailable>0</SkillPointsAvailable><SkillPointsSpent>0</SkillPointsSpent></LevelTraining><LevelTraining><Class>Fighter</Class><SkillPointsAvailable>0</SkillPointsAvailable><SkillPointsSpent>0</SkillPointsSpent></LevelTraining><LevelTraining><Class>Fighter</Class><SkillPointsAvailable>0</SkillPointsAvailable><SkillPointsSpent>0</SkillPointsSpent></LevelTraining><Enhancement_SelectedTrees /><ActiveGear>Standard</ActiveGear><EquippedGear><Name>Standard</Name></EquippedGear><Notes>DDOMeter draft. Review before using.\r\nRace unavailable. Human is a placeholder.\r\nAlignment unavailable. True Neutral is a placeholder.\r\nStarting scores were ambiguous. Allocate ability points and level increases manually.\r\nSkill ranks are totals. Per-level training is approximate.\r\nNo level-by-level feat choices available.\r\nNo equipped item names were available.\r\nPartial enhancements. Check trained feats, gear effects, augments, spells, destinies and Reaper allocations.</Notes></Build></Life><ActiveLifeIndex>0</ActiveLifeIndex><ActiveBuildIndex>0</ActiveBuildIndex></Character></DDOBuilderCharacterData>"
+    }
+  },
+  "events": [
+    {
+      "seq": 1,
+      "ms": 300,
+      "kind": "cast",
+      "cast": 1,
+      "actor": 1,
+      "action": "melee",
+      "abilityDid": null
+    },
+    {
+      "seq": 2,
+      "ms": 300,
+      "kind": "hit_signal",
+      "cast": 1,
+      "actor": 1,
+      "target": 1,
+      "fx": 1,
+      "secondaryFx": 0
+    },
+    {
+      "seq": 3,
+      "ms": 300,
+      "kind": "component",
+      "target": 1,
+      "targetDid": 1879296729,
+      "raw": 79,
+      "effective": 79,
+      "flags": 2,
+      "cast": 1,
+      "actor": 1,
+      "action": "melee",
+      "abilityDid": 1879070391
+    }
+  ]
+}

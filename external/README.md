@@ -26,7 +26,12 @@ fixes, but as a curated merge — never a blind overwrite.
 # 0. Pull the sibling DDOBuilderV2 clone first so it's at HEAD.
 git -C ../DDOBuilderV2 pull
 
-# 1. Dry-run shows what they changed since the pinned commit.
+# 1. Read the previous commit from external/ddobuilderv2/SYNC.md before applying.
+#    Substitute that hash for OLD in both commands.
+git -C ../DDOBuilderV2 diff OLD HEAD -- ChangeHistory.txt DDOBuilder/stdafx.h
+git -C ../DDOBuilderV2 diff --stat OLD HEAD -- DDOBuilder/
+
+# Dry-run shows what they changed since the pinned commit.
 npm run sync-upstream
 
 # 2. Refresh external/ddobuilderv2/ + bump SYNC.md.
@@ -43,6 +48,18 @@ git diff external/ddobuilderv2/
 # 5. Snapshot tests catch silent regressions:
 #    npm test
 ```
+
+Review every intervening release in `ChangeHistory.txt`, including changes
+outside the XML mirror. Follow any rule changes into the upstream C++ code.
+Record the versions checked, relevant changes, local fixes, and any pending
+differences in the sync notes, even when the XML diff is empty.
+
+For a level change, compare `BUILD_START_LEVEL` in `DDOBuilder/stdafx.h` with
+the actual progression in `Classes/Epic.class.xml` and
+`Classes/Legendary.class.xml`. A starting level and a maximum can differ.
+Check the planner controls, feat choices, ability increases, imports and
+exports. Test immediately below and at the new cap. Preserve older saved
+levels and the engine's separate planning ceiling.
 
 By default the source path is `../DDOBuilderV2/Output/DataFiles`. Pass
 `--source=<path>` to override (`npm run sync-upstream -- --source=…`).

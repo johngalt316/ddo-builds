@@ -38,7 +38,10 @@ export function ImportBuildButton() {
     // Reset so the same file can be re-imported
     e.target.value = '';
 
-    const text = await file.text();
+    await readBuild(await file.text());
+  }
+
+  async function readBuild(text:string){
     const result = parseDDOBuildFile(text, { classSkillsByClassId });
 
     if (!result) {
@@ -48,7 +51,7 @@ export function ImportBuildButton() {
       return;
     }
 
-    if (result.notes.startsWith('DDOMeter draft.')) {
+    if (/^(?:Unbalanced|DDOMeter) draft\./.test(result.notes)) {
       // The meter knows equipped names. Only use unique catalog matches
       // from the correct slot, and never send player data to a service.
       for (const set of result.build.gearSets) {
@@ -113,11 +116,11 @@ export function ImportBuildButton() {
             dialog.current = el;
             if (el && !el.open) el.showModal();
           }}
-          aria-label="Review DDOMeter build"
+          aria-label="Review Unbalanced build"
           className={styles.review}
           onClose={() => setDraft(null)}
         >
-          <h2>Review DDOMeter build</h2>
+          <h2>Review Unbalanced build</h2>
           <p>{draft.build.name} · {draft.build.levelClasses?.length} heroic levels</p>
           <p>{draft.build.feats.length} trained feats · {draft.build.specialFeats?.reduce((sum, f) => sum + f.rank, 0)} past-life ranks · {draft.build.gearSets[0]?.items.length ?? 0} equipped items</p>
           <div className={styles.notes}>{[draft.notes, ...draft.warnings].join('\n')}</div>

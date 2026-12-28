@@ -479,7 +479,7 @@ function GearDetails({
                   : `Empty ${aug.slotType} slot`;
               } else {
                 const augData = augmentByName.get(aug.selectedAugment!);
-                const lines = [`${aug.slotType} — ${aug.selectedAugment}`];
+                const lines = [`${aug.slotType} — ${aug.selectedAugment}` + (aug.selectedValue ? ' +'+aug.selectedValue : '')];
                 if (augData?.description) lines.push('', augData.description);
                 if (augData?.setBonus) {
                   const sb = setBonusByName.get(augData.setBonus);
@@ -505,7 +505,7 @@ function GearDetails({
                 >
                   <span className={styles.augmentSlotType}>{aug.slotType}</span>
                   <span className={styles.augmentSlotValue}>
-                    {aug.selectedAugment ?? (editable ? '+' : '—')}
+                    {aug.selectedAugment ?? (editable ? '+' : '—')}{aug.selectedValue ? ` +${aug.selectedValue}` : ''}
                   </span>
                 </button>
               );

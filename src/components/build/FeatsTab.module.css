@@ -2,6 +2,13 @@
   padding: 1rem 0;
 }
 
+.grants {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
 .toolbar {
   display: flex;
   align-items: center;

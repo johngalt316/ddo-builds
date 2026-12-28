@@ -13,6 +13,15 @@ const router = createBrowserRouter([
     children: [
       { index: true, element: <Home /> },
       { path: 'builder', element: <BuildEditor /> },
+      { path: 'account', lazy: async () => ({ Component: (await import('@/pages/Account')).Account }) },
+
+      { path: 'leaderboards/:runId/replay', lazy: async () => ({ Component: (await import('@/pages/TraceReplay')).TraceReplay }) },
+      { path: 'leaderboards', lazy: async () => ({ Component: (await import('@/pages/Leaderboards')).Leaderboards }) },
+      { path: 'admin/upload-links', lazy: async () => {
+        const { LimitLinks } = await import('@/pages/LimitLinks');
+        return { element: <LimitLinks admin /> };
+      } },
+      { path: 'upload-limit', lazy: async () => ({ Component: (await import('@/pages/LimitLinks')).LimitLinks }) },
       { path: 'b/:id', element: <BuildEditor /> },
       { path: '*', element: <NotFound /> },
     ],

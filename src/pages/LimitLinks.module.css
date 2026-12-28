@@ -1,0 +1,10 @@
+.page {max-width: 740px; margin: 3rem auto; padding: 0 1rem;}
+.page h1,.page h2 {color:var(--color-gold-light);font-family:var(--font-display)}
+.page form {background:var(--color-surface);border:1px solid var(--color-border);padding:1.25rem;border-radius:8px}
+.page label {display:grid;gap:.4rem;flex:1;font-size:.9rem;min-width:130px}
+.page input,.page select {box-sizing:border-box;width:100%;font:inherit;padding:.6rem;border:1px solid #48485d;background:var(--color-bg);border-radius:4px}
+.page form>label {margin-bottom:1rem}
+.row {display:flex;align-items:end;gap:1rem;flex-wrap:wrap}
+.page> .row {align-items:center; padding:1rem 0; border-bottom:1px solid var(--color-border);font-size:.9rem}
+.page> .row button {margin-left:auto}
+.page p {color:#c7c7d7;font-size:.95rem}

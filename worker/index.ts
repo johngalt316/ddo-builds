@@ -11,7 +11,11 @@
 // POSTs are rate-limited per client IP (10/minute) using the Workers
 // Rate Limiting binding. Static assets are served via the ASSETS binding.
 
-export interface Env {
+import { publicRuns } from './public-runs';
+import { cleanExpired, handleRuns } from './runs';
+import { handleAuth, type AuthBindings } from './auth';
+
+export interface Env extends AuthBindings {
   SHARE_KV: KVNamespace;
   SHARE_LIMITER: RateLimit;
   ASSETS: Fetcher;
@@ -71,11 +75,30 @@ async function handleGet(id: string, env: Env): Promise<Response> {
 }
 
 export default {
+  async scheduled(_event,env) {
+    await cleanExpired(env);
+    if (env.DISCORD_CLIENT_ID && env.RUN_DB) await env.RUN_DB.batch([
+      env.RUN_DB.prepare('DELETE FROM trace_sessions WHERE expires<=unixepoch()'),
+      env.RUN_DB.prepare('DELETE FROM trace_meter_keys WHERE expires<=unixepoch()'),
+      env.RUN_DB.prepare('DELETE FROM trace_pairings WHERE expires<=unixepoch()')
+    ]);
+  },
   async fetch(req: Request, env: Env): Promise<Response> {
     const url = new URL(req.url);
+    if (url.pathname==='/api/leaderboard' || url.pathname.startsWith('/api/leaderboard/')) return publicRuns(req,env,url);
+    if (url.pathname.startsWith('/api/auth/')) return handleAuth(req,env,url);
+    if (url.pathname === '/api/runs' || url.pathname.startsWith('/api/runs/')) {
+      return handleRuns(req, env, url);
+    }
 
     if (url.pathname === '/api/share' && req.method === 'POST') {
       return handlePost(req, env);
+    }
+    const traceShare=url.pathname.match(/^\/api\/share\/(r[0-9a-f]{32})$/);
+    if(traceShare && req.method==='GET'){
+      const value=await env.RUN_DB?.prepare('SELECT build_encoded FROM trace_runs WHERE build_url=? AND deleting=0')
+        .bind('/b/'+traceShare[1]).first<string>('build_encoded');
+      return new Response(value??'not found',{status:value?200:404,headers:{'cache-control':'no-store','content-type':'text/plain'}});
     }
     const m = url.pathname.match(/^\/api\/share\/([A-Za-z0-9_-]{6,12})$/);
     if (m && req.method === 'GET') {

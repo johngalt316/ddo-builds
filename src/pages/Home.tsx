@@ -1,7 +1,17 @@
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import styles from './Home.module.css';
 
 export function Home() {
+  const [release,setRelease]=useState<{version:string;url:string;bytes:number}>();
+  useEffect(()=>{
+    const controller=new AbortController();
+    fetch('/downloads/unbalanced/latest.json',{signal:controller.signal,cache:'no-store'})
+      .then(r=>r.json()).then(d=>{
+        if(/^\/downloads\/unbalanced\/Unbalanced_[\d.]+\.zip$/.test(d.url))setRelease(d);
+      }).catch(()=>{});
+    return ()=>controller.abort();
+  },[]);
   return (
     <div className={styles.page}>
       <div className={styles.alphaBanner} role="alert">
@@ -22,32 +32,21 @@ export function Home() {
       </div>
 
       <section className={styles.hero}>
-        <h1 className={styles.title}>DDO DPS Calculator</h1>
+        <h1 className={styles.title}>DDO DPS Tracker</h1>
         <p className={styles.subtitle}>
-          A build planner with a real DPS engine for{' '}
-          <em>Dungeons &amp; Dragons Online</em>. Plan a character, lay out a
-          rotation, and see — second by second — where every point of damage
-          comes from.
+          Track your damage in <em>Dungeons &amp; Dragons Online</em> with Unbalanced.
+          Replay a fight, inspect the build behind a leaderboard run, or plan your next character.
         </p>
-        <Link to="/builder" className={styles.cta}>
-          Open the builder <span className={styles.ctaArrow} aria-hidden="true">→</span>
-        </Link>
+        <div className={styles.actions}>
+          {release&&<a className={styles.cta} href={release.url+'?download=1'} download>Download Unbalanced ↓</a>}
+          <Link to="/leaderboards">View leaderboards</Link>
+          <Link to="/builder">Open the builder</Link>
+        </div>
+        {release&&<p className={styles.release}>Dungeon Helper 5 · v{release.version} · {(release.bytes/1048576).toFixed(2)} MiB · <a href={release.url+'.sha256'}>SHA-256</a></p>}
+        <p className={styles.release}>Record and replay locally without an account. <Link to="/account">Log in via Discord</Link> to publish your character, build and replay.</p>
       </section>
 
       <section className={styles.features}>
-        <article className={styles.feature}>
-          <header className={styles.featureHeader}>
-            <h2>DPS Calculator</h2>
-            <span className={styles.featureStatus}>Magic ✓ · Melee ✓ · Ranged ✗</span>
-          </header>
-          <p>
-            Per-spell damage-per-cast, full rotation cycle simulation, on-hit
-            procs, buff and debuff stacking, damage broken out by source, and
-            difficulty scaling from Elite through R10. Compare two enhancement
-            sets side-by-side at the same rotation and weapon.
-          </p>
-        </article>
-
         <article className={styles.feature}>
           <header className={styles.featureHeader}>
             <h2>Build Planner</h2>
@@ -65,26 +64,15 @@ export function Home() {
         <article className={styles.feature}>
           <header className={styles.featureHeader}>
             <h2>Import &amp; Share</h2>
-            <span className={styles.featureStatus}>No accounts · No telemetry</span>
+            <span className={styles.featureStatus}>Build links · .DDOBuild files</span>
           </header>
           <p>
             Import existing builds from Maetrim&apos;s DDOBuilderV2{' '}
             <code>.DDOBuild</code> XML, or build from scratch. The entire build
             is encoded in the URL — copy the link to share a complete character
-            with party members or the forums. No server, no database, no cookies.
+            with party members or the forums.
           </p>
         </article>
-      </section>
-
-      {/* Pending — short, factual list of what's not yet built. */}
-      <section className={styles.pending}>
-        <h2 className={styles.pendingTitle}>Not yet built</h2>
-        <ul className={styles.pendingList}>
-          <li>Ranged rotations</li>
-          <li>Rotation optimizer (auto-fill is on you for now)</li>
-          <li>Enemy AC and Fortification modeling</li>
-          <li>Some on-hit melee procs (Magical Ambush analogs)</li>
-        </ul>
       </section>
 
       <footer className={styles.attribution}>

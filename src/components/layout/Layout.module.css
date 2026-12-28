@@ -60,6 +60,19 @@
   background: var(--color-surface-hover);
 }
 
+@media (max-width: 820px) {
+  .header { padding: 0 .6rem; }
+  .brandName { display: none; }
+  .nav { gap: .15rem; }
+  .navLink, .navLinkActive { padding: .35rem .45rem; font-size: .83rem; }
+}
+
+@media (max-width: 410px) {
+  .brand { display:none; }
+  .nav { width:100%; justify-content:space-between; }
+  .navLink, .navLinkActive { padding:.35rem .2rem; font-size:.78rem; }
+}
+
 .main {
   flex: 1;
 }

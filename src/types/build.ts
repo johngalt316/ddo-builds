@@ -81,6 +81,8 @@ export interface ItemAugmentSlot {
   slotType: string;
   selectedAugment?: string;
   selectedLevelIndex?: number;
+  /** Fixed magnitude from a verified Mythic item effect. */
+  selectedValue?: number;
 }
 
 export interface GearItem {

@@ -1,0 +1,28 @@
+.page{max-width:900px;margin:2.2rem auto;padding:0 1rem 4rem;font-variant-numeric:tabular-nums}
+.page h1{font:600 clamp(1.65rem,4vw,2.4rem) var(--font-display);color:var(--color-gold-light);margin:1.4rem 0 .35rem}
+.page small,.page a,.page strong{color:var(--color-gold)}
+.page small{font-size:.62em}
+.page p,.page details{color:#c5c5d9;margin:.65rem 0;line-height:1.55}
+.panel{padding:1rem clamp(.8rem,3vw,1.55rem);margin:1.4rem 0;background:var(--color-surface);border:1px solid var(--color-border);border-top:2px solid var(--color-gold);border-radius:6px}
+.line,.tabs{display:flex;flex-wrap:wrap;gap:.85rem;align-items:center}
+.line strong{font-size:1.3rem}
+.line label,.line select{margin-left:auto}
+.line select,.tabs button{background:var(--color-surface);color:inherit;border:1px solid var(--color-border);padding:.45rem .8rem;border-radius:4px;font:inherit}
+.graph{height:clamp(95px,21vh,190px);display:flex;background:repeating-linear-gradient(to top,#ffffff14 0 1px,transparent 1px 25%)}
+.graph button{flex:1;min-width:0;background:none;display:flex;align-items:end;padding:0;border:0;cursor:pointer}
+.graph i{display:block;width:100%;max-width:100%;border-right:1px solid var(--color-surface);background:linear-gradient(#69dcbb,#368d92)}
+.graph button:hover{background:#ffffff19}
+.peak{font-size:.82rem;color:#abaac3;margin:1.4rem 0 .3rem}
+.page input{accent-color:var(--color-gold)}
+.seek{display:block;width:100%;margin:0 0 .85rem;cursor:pointer}
+.tabs button,.page summary{cursor:pointer}
+.tabs button[aria-pressed=true]{border-color:var(--color-gold);color:var(--color-gold)}
+.table{overflow:auto;margin:.7rem 0 1.5rem}
+.table table{width:100%;border-spacing:0 .25rem;white-space:nowrap}
+.table td,.table th{padding:.55rem .75rem;text-align:right}
+.table th{color:#c8c4d9;font-size:.88rem}
+.table td{background:#ffffff05}
+.table :is(th,td):first-child{position:relative;text-align:left;width:48%}
+.table span{position:relative}
+.table i{position:absolute;inset:0 auto 0 0;opacity:.28}
+@media(max-width:520px){.page{font-size:.86rem}.line label{margin:0}.table td,.table th{padding:.4rem}.tabs{gap:.35rem}}

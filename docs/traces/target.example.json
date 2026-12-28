@@ -1,0 +1,31 @@
+{
+  "schema": "ddobuilds.run.v1",
+  "type": "target",
+  "runId": "6bbadf6a-20ac-4ae5-8ee7-c89a269bc361",
+  "origin": "simulation",
+  "meterVersion": "0.11.0",
+  "gameBuild": null,
+  "startedAt": "2026-12-01T12:00:00Z",
+  "durationMs": 10000,
+  "endReason": "focus_off",
+  "target": {"id": 1, "did": null},
+  "quest": {"did": null, "areaDid": null, "tier": null, "difficulty": null, "skulls": null},
+  "character": {
+    "level": 8,
+    "classes": [{"base": "fighter", "archetype": "dragon_lord", "levels": 8}],
+    "buildSnapshotId": null
+  },
+  "capture": {
+    "complete": true,
+    "gaps": [],
+    "truncated": false,
+    "errors": 0,
+    "measurement": "target_hp_delta",
+    "attribution": "single_cast_450ms_v1"
+  },
+  "events": [
+    {"seq": 1, "ms": 900, "kind": "cast", "cast": 1, "actor": 1, "action": "melee_hate", "abilityDid": 1879289238},
+    {"seq": 2, "ms": 950, "kind": "hit_signal", "cast": 1, "actor": 1, "target": 1, "fx": 268438957, "secondaryFx": 268439419},
+    {"seq": 3, "ms": 1000, "kind": "hp_loss", "target": 1, "before": 5000, "after": 4650, "cast": 1, "match": "estimated"}
+  ]
+}

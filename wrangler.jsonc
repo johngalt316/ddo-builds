@@ -3,6 +3,22 @@
   "name": "ddo-builds",
   "compatibility_date": "2024-12-01",
   "main": "worker/index.ts",
+  "vars": {
+    "DISCORD_CLIENT_ID": "1586952037763915958",
+    "AUTH_ORIGIN": "https://ddo-builds.com"
+  },
+  "triggers": { "crons": ["37 * * * *"] },
+  "d1_databases": [
+    {
+      "binding": "RUN_DB",
+      "database_name": "ddo-runs-production",
+      "database_id": "ea794fe1-9c68-4eee-8499-b45fdd1bd682",
+      "migrations_dir": "worker/migrations"
+    }
+  ],
+  "r2_buckets": [
+    { "binding": "RUN_FILES", "bucket_name": "ddo-traces-production" }
+  ],
   "assets": {
     "directory": "./dist",
     "not_found_handling": "single-page-application",
@@ -15,6 +31,7 @@
   ],
   // Per-IP rate limit on POST /api/share. period must be 10 or 60.
   "ratelimits": [
+    { "name": "RUN_LIMITER", "namespace_id": "1002", "simple": { "limit": 120, "period": 60 } },
     {
       "name": "SHARE_LIMITER",
       "namespace_id": "1001",

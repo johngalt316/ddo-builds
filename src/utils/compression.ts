@@ -16,7 +16,7 @@
 // shared URLs keep working. New encodes always use gzip.
 
 import LZString from 'lz-string';
-import type { Build } from '@/types/build';
+import type { Build } from '../types/build';
 
 const VERSION_GZIP = 'g';
 

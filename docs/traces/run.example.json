@@ -1,0 +1,34 @@
+{
+  "schema": "ddobuilds.run.v1",
+  "type": "instance",
+  "runId": "c2728a74-ddc4-4417-82cb-ab2c75532ee0",
+  "origin": "simulation",
+  "meterVersion": "0.11.0",
+  "gameBuild": null,
+  "startedAt": "2026-12-01T12:00:00Z",
+  "durationMs": 10000,
+  "endReason": "manual",
+  "quest": {"did": 1879305547, "areaDid": 1879305547, "tier": null, "difficulty": null, "skulls": null},
+  "character": {
+    "level": 8,
+    "classes": [{"base": "fighter", "archetype": "dragon_lord", "levels": 8}],
+    "buildSnapshotId": null
+  },
+  "capture": {
+    "complete": false,
+    "gaps": [],
+    "truncated": false,
+    "errors": 0,
+    "measurement": "target_hp_delta",
+    "attribution": "single_cast_450ms_v1"
+  },
+  "events": [
+    {"seq": 1, "ms": 900, "kind": "cast", "cast": 1, "actor": 1, "action": "whirlwind_attack", "abilityDid": 1879048376},
+    {"seq": 2, "ms": 1300, "kind": "hit_signal", "cast": 1, "actor": 1, "target": 1, "fx": 268438957, "secondaryFx": 268447503},
+    {"seq": 3, "ms": 1300, "kind": "hit_signal", "cast": 1, "actor": 1, "target": 2, "fx": 268438957, "secondaryFx": 268447503},
+    {"seq": 4, "ms": 1340, "kind": "hp_loss", "target": 1, "before": 800, "after": 650, "cast": 1, "match": "estimated"},
+    {"seq": 5, "ms": 1340, "kind": "hp_loss", "target": 2, "before": 200, "after": -10, "cast": 1, "match": "estimated"},
+    {"seq": 6, "ms": 2400, "kind": "hp_loss", "target": 1, "before": 650, "after": 600, "cast": null, "match": "ambiguous"},
+    {"seq": 7, "ms": 5000, "kind": "hp_gain", "recipient": "self", "before": 300, "after": 380}
+  ]
+}

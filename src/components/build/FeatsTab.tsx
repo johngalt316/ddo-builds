@@ -1,3 +1,4 @@
+import { postHeroicChoices } from '@/utils/featSlots';
 import { useState } from 'react';
 import { useBuild } from '@/hooks/useBuild';
 import { useGameDataStore } from '@/store/gameDataStore';
@@ -17,9 +18,10 @@ function deriveIconName(featName: string): string {
 }
 
 export function FeatsTab() {
-  const { build, removeFeat } = useBuild();
+  const { build, totalCharLevel, removeFeat } = useBuild();
+  const choices = postHeroicChoices(totalCharLevel, useGameDataStore(s => s.classes));
   const featIcons = useGameDataStore(s => s.featIcons);
-  const [picker, setPicker] = useState<{ open: boolean; editingSlotIndex?: number }>({ open: false });
+  const [picker, setPicker] = useState<{ open: boolean; group?: string; editingSlotIndex?: number }>({ open: false });
 
   return (
     <div className={styles.panel}>
@@ -32,6 +34,16 @@ export function FeatsTab() {
           + Add Feat
         </button>
       </div>
+
+      {choices.size > 0 && (
+        <div className={styles.grants} aria-label="Feat grants by level">
+          {[...choices].map(([group, levels]) => (
+            <button key={group} className={styles.addBtn} onClick={() => setPicker({ open: true, group })}>
+              {group} · Lv {levels.join(', ')}
+            </button>
+          ))}
+        </div>
+      )}
 
       {build.feats.length === 0 ? (
         <div className={styles.empty}>
@@ -67,11 +79,12 @@ export function FeatsTab() {
         </div>
       )}
 
-      <FeatPickerDialog
-        open={picker.open}
+      {picker.open && <FeatPickerDialog
+        open
+        initialGroup={picker.group}
         onClose={() => setPicker({ open: false })}
         editingSlotIndex={picker.editingSlotIndex}
-      />
+      />}
     </div>
   );
 }

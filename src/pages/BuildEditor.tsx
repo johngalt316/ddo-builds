@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useParams } from 'react-router-dom';
 import { RaceSelector } from '@/components/build/RaceSelector';
 import { ClassSelector } from '@/components/build/ClassSelector';
 import { LevelGrid } from '@/components/build/LevelGrid';
@@ -34,19 +35,28 @@ const TABS = [
 ];
 
 export function BuildEditor() {
+  const {id}=useParams();
   const { build, updateName, resetBuild, setBuild } = useBuild();
   const { copyShareUrl, loadBuildFromHash } = useShareUrl();
+  const [resolved,setResolved]=useState<{id:string;ok:boolean}>();
   const [copied, setCopied]       = useState(false);
   const [activeTab, setActiveTab] = useState('main');
 
   useEffect(() => {
     let cancelled = false;
     loadBuildFromHash().then(loaded => {
-      if (!cancelled && loaded) setBuild(loaded);
+      if(cancelled)return;
+      if(loaded)setBuild(loaded);
+      if(id)setResolved({id,ok:!!loaded});
+    }).catch(()=>{
+      if(!cancelled && id)setResolved({id,ok:false});
     });
     return () => { cancelled = true; };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [id]);
+
+  if(id && resolved?.id!==id)return <p role="status">Loading shared build…</p>;
+  if(id && !resolved?.ok)return <p role="alert">This shared build is unavailable.</p>;
 
   async function handleShare() {
     const ok = await copyShareUrl(build);

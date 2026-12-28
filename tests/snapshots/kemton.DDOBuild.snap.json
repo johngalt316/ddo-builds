@@ -1340,6 +1340,7 @@
               },
               {
                 "slotType": "Mythic",
+                "selectedValue": 1,
                 "selectedAugment": "Mythic Power Boost"
               },
               {
@@ -1597,6 +1598,7 @@
               },
               {
                 "slotType": "Mythic",
+                "selectedValue": 1,
                 "selectedAugment": "Mythic Shield Boost"
               },
               {

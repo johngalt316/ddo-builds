@@ -10,14 +10,29 @@
 //   3. Race feat slots — typically all at character level 1.
 //
 // Out of scope for now:
-//   - Epic feat slots (levels 21+) from Epic.class.xml — same logic should
-//     apply but pseudo-class handling is a separate cleanup.
+//   - Post-heroic grants are listed separately by postHeroicChoices.
 //   - Slot assignment (which feat fills which slot). This module computes
 //     availability only; FeatsTab still owns the actual feat list.
 
 import type { ClassLevel } from '@/types/build';
 import type { DDOClassData, DDORaceData } from '@/types/ddoData';
 import { resolveLevelClasses } from './levelClasses';
+
+/** Group the regular post-heroic choices by picker group. Conditional
+ * upgrades such as Dark Gift aren't unconditional feat selections. */
+export function postHeroicChoices(level: number, classes: DDOClassData[]) {
+  const groups = new Map<string, number[]>();
+  for (const [name, base] of [['Epic', 20], ['Legendary', 30]] as const) {
+    for (const slot of classes.find(c => c.name === name)?.featSlots ?? []) {
+      const at = base + slot.level;
+      if (at > level || !['Epic Feat', 'Epic Destiny Feat', 'Legendary Feat'].includes(slot.featType)) continue;
+      const levels = groups.get(slot.featType) ?? [];
+      levels.push(at);
+      groups.set(slot.featType, levels);
+    }
+  }
+  return groups;
+}
 
 export interface FeatSlotInstance {
   /** 1-indexed character level where this slot is granted. */

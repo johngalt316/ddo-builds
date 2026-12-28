@@ -101,11 +101,11 @@ describe('setTotalLevels', () => {
     expect(b1.levelClasses).toHaveLength(20);
     expect(b1.epicLevels).toBe(20);
 
-    // Total level 34 (current live cap) → 20 heroic + 14 epic.
-    useBuildStore.getState().setTotalLevels(34);
+    // Total level 36 → 20 heroic + 10 epic + 6 legendary.
+    useBuildStore.getState().setTotalLevels(36);
     const b2 = useBuildStore.getState().build;
     expect(b2.levelClasses).toHaveLength(20);
-    expect(b2.epicLevels).toBe(14);
+    expect(b2.epicLevels).toBe(16);
 
     // Total level 18 (heroic-only) → 18 heroic, 0 epic.
     useBuildStore.getState().setTotalLevels(18);

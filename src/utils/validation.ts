@@ -1,7 +1,8 @@
 import type { Build, ClassLevel } from '@/types/build';
 import type { Feat, FeatPrerequisite } from '@/types/gameData';
 
-export const MAX_CHARACTER_LEVEL = 20;
+export const MAX_CHARACTER_LEVEL = 20; // Heroic class levels only
+export const LIVE_LEVEL_CAP = 36;
 export const MAX_CLASS_SPLITS = 3;
 export const POINT_BUY_BUDGET = 32;
 

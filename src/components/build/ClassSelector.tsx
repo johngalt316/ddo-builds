@@ -1,3 +1,4 @@
+import { LIVE_LEVEL_CAP, MAX_CHARACTER_LEVEL as MAX_LEVEL } from '@/utils/validation';
 import { useBuild } from '@/hooks/useBuild';
 import { useBuildStore } from '@/store/buildStore';
 import { useGameDataStore } from '@/store/gameDataStore';
@@ -10,11 +11,7 @@ import styles from './ClassSelector.module.css';
 
 const STUB_CLASSES = classesJson as unknown as DDOClass[];
 const MAX_CLASSES = 3;
-const MAX_LEVEL = 20;
-/** Live game cap on epic + legendary pseudo-class levels (U72 = 14). Future
- *  cap bumps will only require updating this number; the engine + store
- *  clamp at 20 (full design ceiling) so we can also model planned content. */
-const MAX_EPIC_LEVELS = 14;
+const MAX_EPIC_LEVELS = LIVE_LEVEL_CAP - MAX_LEVEL;
 
 export function ClassSelector() {
   const { build, charLevel, updateClasses } = useBuild();
@@ -72,7 +69,7 @@ export function ClassSelector() {
         <span className={remaining < 0 ? styles.levelOver : styles.levelInfo}>
           Heroic {charLevel} / {MAX_LEVEL}
           {epicLevels > 0 && (
-            <> · Epic {epicLevels} · Total {totalCharLevel}</>
+            <> · Epic {Math.min(10, epicLevels)}{epicLevels > 10 && ` · Legendary ${epicLevels - 10}`} · Total {totalCharLevel}</>
           )}
         </span>
       </div>
@@ -166,7 +163,7 @@ export function ClassSelector() {
           >+</button>
         </div>
         <span className={styles.epicHint}>
-          adds onto heroic 1-{MAX_LEVEL}; live cap is {MAX_LEVEL + MAX_EPIC_LEVELS}
+          Live level cap {LIVE_LEVEL_CAP}
         </span>
       </div>
     </section>

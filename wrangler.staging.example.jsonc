@@ -1,0 +1,35 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "ddo-builds-staging",
+  "compatibility_date": "2024-12-01",
+  "main": "worker/index.ts",
+  "workers_dev": true,
+  "vars": {
+    "DISCORD_CLIENT_ID": "1586952037763915958",
+    "AUTH_ORIGIN": "https://ddo-builds-staging.johngalt316.workers.dev"
+  },
+  "triggers": { "crons": ["17 * * * *"] },
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "single-page-application",
+    "binding": "ASSETS"
+  },
+  "kv_namespaces": [
+    { "binding": "SHARE_KV", "id": "REPLACE_STAGING_KV_ID" }
+  ],
+  "d1_databases": [
+    {
+      "binding": "RUN_DB",
+      "database_name": "ddo-runs-staging",
+      "database_id": "REPLACE_STAGING_D1_UUID",
+      "migrations_dir": "worker/migrations"
+    }
+  ],
+  "r2_buckets": [
+    { "binding": "RUN_FILES", "bucket_name": "ddo-traces-staging" }
+  ],
+  "ratelimits": [
+    { "name": "SHARE_LIMITER", "namespace_id": "2001", "simple": { "limit": 10, "period": 60 } },
+    { "name": "RUN_LIMITER", "namespace_id": "2002", "simple": { "limit": 120, "period": 60 } }
+  ]
+}

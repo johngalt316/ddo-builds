@@ -60,7 +60,7 @@ export function applyAbilityTomes(
  * 24, 28, 32, 36, 40 (epic/legendary).
  *
  * `maxCharacterLevel`, when provided, filters out tier entries the build
- * hasn't actually reached — e.g. with the live cap at 34, a build that
+ * hasn't actually reached — e.g. a level 34 build that
  * pre-assigned level 36/40 picks shouldn't already get those +1s. Without
  * the cap, every entry applies (legacy behavior, used by callers that
  * trust their `levelUps` is already trimmed).

@@ -1,0 +1,246 @@
+{
+  "Acolyte of the Skin": [
+    "Bluff",
+    "Concentration",
+    "Intimidate",
+    "Jump",
+    "Spellcraft",
+    "Use Magic Device"
+  ],
+  "Alchemist": [
+    "Balance",
+    "Bluff",
+    "Concentration",
+    "Diplomacy",
+    "Haggle",
+    "Heal",
+    "Search",
+    "Spellcraft",
+    "Spot",
+    "Use Magic Device"
+  ],
+  "Arcane Trickster": [
+    "Balance",
+    "Bluff",
+    "Concentration",
+    "Diplomacy",
+    "Disable Device",
+    "Haggle",
+    "Hide",
+    "Jump",
+    "Listen",
+    "Move Silently",
+    "Open Lock",
+    "Repair",
+    "Search",
+    "Spell Craft",
+    "Spot",
+    "Tumble",
+    "Use Magic Device"
+  ],
+  "Artificer": [
+    "Concentration",
+    "Disable Device",
+    "Haggle",
+    "Open Lock",
+    "Repair",
+    "Search",
+    "Spellcraft",
+    "Spot",
+    "Use Magic Device"
+  ],
+  "Barbarian": [
+    "Intimidate",
+    "Jump",
+    "Listen",
+    "Swim"
+  ],
+  "Bard": [
+    "Balance",
+    "Bluff",
+    "Concentration",
+    "Diplomacy",
+    "Haggle",
+    "Hide",
+    "Jump",
+    "Listen",
+    "Move Silently",
+    "Perform",
+    "Spellcraft",
+    "Swim",
+    "Tumble",
+    "Use Magic Device"
+  ],
+  "Blight Caster": [
+    "Concentration",
+    "Diplomacy",
+    "Heal",
+    "Intimidate",
+    "Listen",
+    "Spellcraft",
+    "Spot",
+    "Swim"
+  ],
+  "Cleric": [
+    "Concentration",
+    "Diplomacy",
+    "Heal",
+    "Spellcraft"
+  ],
+  "Dark Apostate": [
+    "Concentration",
+    "Diplomacy",
+    "Heal",
+    "Spellcraft"
+  ],
+  "Dark Hunter": [
+    "Concentration",
+    "Disable Device",
+    "Heal",
+    "Hide",
+    "Jump",
+    "Listen",
+    "Move Silently",
+    "Open Lock",
+    "Search",
+    "Spot",
+    "Swim"
+  ],
+  "Dragon Disciple": [
+    "Balance",
+    "Concentration",
+    "Diplomacy",
+    "Hide",
+    "Jump",
+    "Listen",
+    "Move Silently",
+    "Spellcraft",
+    "Swim",
+    "Tumble"
+  ],
+  "Dragon Lord": [
+    "Intimidate",
+    "Jump",
+    "Repair",
+    "Swim"
+  ],
+  "Druid": [
+    "Concentration",
+    "Diplomacy",
+    "Heal",
+    "Intimidate",
+    "Listen",
+    "Spellcraft",
+    "Spot",
+    "Swim"
+  ],
+  "Epic": [],
+  "Favored Soul": [
+    "Concentration",
+    "Diplomacy",
+    "Heal",
+    "Jump",
+    "Spellcraft"
+  ],
+  "Fighter": [
+    "Intimidate",
+    "Jump",
+    "Repair",
+    "Swim"
+  ],
+  "Legendary": [],
+  "Monk": [
+    "Balance",
+    "Concentration",
+    "Diplomacy",
+    "Hide",
+    "Jump",
+    "Listen",
+    "Move Silently",
+    "Spot",
+    "Swim",
+    "Tumble"
+  ],
+  "Paladin": [
+    "Concentration",
+    "Diplomacy",
+    "Heal",
+    "Intimidate"
+  ],
+  "Ranger": [
+    "Concentration",
+    "Heal",
+    "Hide",
+    "Jump",
+    "Listen",
+    "Move Silently",
+    "Search",
+    "Spot",
+    "Swim"
+  ],
+  "Rogue": [
+    "Balance",
+    "Bluff",
+    "Diplomacy",
+    "Disable Device",
+    "Haggle",
+    "Hide",
+    "Intimidate",
+    "Jump",
+    "Listen",
+    "Move Silently",
+    "Open Lock",
+    "Repair",
+    "Search",
+    "Spot",
+    "Swim",
+    "Tumble",
+    "Use Magic Device"
+  ],
+  "Sacred Fist": [
+    "Concentration",
+    "Diplomacy",
+    "Heal",
+    "Intimidate"
+  ],
+  "Sorcerer": [
+    "Bluff",
+    "Concentration",
+    "Spellcraft"
+  ],
+  "Stormsinger": [
+    "Balance",
+    "Bluff",
+    "Concentration",
+    "Diplomacy",
+    "Haggle",
+    "Hide",
+    "Jump",
+    "Listen",
+    "Move Silently",
+    "Perform",
+    "Spellcraft",
+    "Swim",
+    "Tumble",
+    "Use Magic Device"
+  ],
+  "Unknown": [],
+  "Warlock": [
+    "Bluff",
+    "Concentration",
+    "Intimidate",
+    "Jump",
+    "Spellcraft",
+    "Use Magic Device"
+  ],
+  "Wild Mage": [
+    "Bluff",
+    "Concentration",
+    "Spellcraft"
+  ],
+  "Wizard": [
+    "Concentration",
+    "Repair",
+    "Spellcraft"
+  ]
+}

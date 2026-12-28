@@ -36,20 +36,8 @@ XML schema files we track in `public/data/`:
 
 ## Refresh procedure
 
-When upstream releases new data:
-
-```bash
-# 1. Pull the latest DDOBuilderV2 clone
-git -C ../DDOBuilderV2 pull
-
-# 2. Run the sync tool (Phase 2 — TODO):
-#    npm run sync-upstream
-#    Will overwrite this folder + print a per-file diff vs public/data/.
-```
-
-For now the refresh is manual: copy the listed files/dirs from
-`../DDOBuilderV2/Output/DataFiles/` over `external/ddobuilderv2/`,
-update the commit hash + sync date above (and `public/data/version.json`,
-which the site footer reads), then run `git diff
-external/` to review what changed upstream and decide what (if
-anything) to merge into `public/data/`.
+Follow the [upstream sync checklist](../README.md#update-workflow).
+Before running `npm run sync-upstream -- --apply`, compare the pinned
+commit above with the incoming release in `ChangeHistory.txt` and the
+C++ sources. The mirror only covers game data. Review progression and
+other rule changes separately and document the result.

@@ -205,7 +205,7 @@ function walkAugments(
         continue;
       }
       // Resolve the scaling tier value if the augment is variable-power.
-      let tierValue: number | undefined;
+      let tierValue: number | undefined = slot.slotType==='Mythic' ? slot.selectedValue : undefined;
       if (aug.scalesWithLevel && slot.selectedLevelIndex !== undefined) {
         tierValue = aug.levelValues[slot.selectedLevelIndex];
       }

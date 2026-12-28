@@ -247,7 +247,7 @@ export function runEngine(input: RunEngineInput): EngineResult {
 
   // Score pipeline mirrors useBuild: base → race → tomes → level-ups. The
   // level-up filter is gated on total character level (heroic + epic) so
-  // build entries pre-assigned past the current cap (36/40 today) don't fire.
+  // build entries pre-assigned past the current cap (40 today) don't fire.
   const seedTotalLevel = build.classes.reduce((s, c) => s + c.levels, 0)
                        + (build.epicLevels ?? 0);
   const effectiveScores = applyLevelUps(

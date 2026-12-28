@@ -7,7 +7,7 @@ export function Layout() {
       <header className={styles.header}>
         <div className={styles.brand}>
           <span className={styles.brandIcon}>⚔️</span>
-          <span className={styles.brandName}>DDO DPS Calculator</span>
+          <span className={styles.brandName}>DDO DPS Tracker</span>
         </div>
         <nav className={styles.nav}>
           <NavLink to="/" end className={({ isActive }) => isActive ? styles.navLinkActive : styles.navLink}>
@@ -16,13 +16,19 @@ export function Layout() {
           <NavLink to="/builder" className={({ isActive }) => isActive ? styles.navLinkActive : styles.navLink}>
             Builder
           </NavLink>
+          <NavLink to="/leaderboards" className={({ isActive }) => isActive ? styles.navLinkActive : styles.navLink}>
+            Leaderboards
+          </NavLink>
+          <NavLink to="/account" className={({ isActive }) => isActive ? styles.navLinkActive : styles.navLink}>
+            Account
+          </NavLink>
         </nav>
       </header>
       <main className={styles.main}>
         <Outlet />
       </main>
       <footer className={styles.footer}>
-        <p>DDO DPS Calculator — a fan-made hobby project. Not affiliated with Standing Stone Games.</p>
+        <p>DDO DPS Tracker — a fan-made hobby project. Not affiliated with Standing Stone Games.</p>
         <p className={styles.version} title="Auto-bumped on every push">
           v{__APP_VERSION__} · <code>{__APP_SHA__}</code> · {__APP_COMMIT_DATE__}
         </p>

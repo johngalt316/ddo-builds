@@ -1,0 +1,15 @@
+.page { max-width:580px; margin:clamp(2rem,9vh,6rem) auto; padding:0 1rem; }
+.page h1,.page h2 { font-family:var(--font-display); color:var(--color-gold-light); }
+.page h1 { font-size:clamp(1.4rem,5vw,2rem); }
+.page h2 { font-size:1.15rem; margin:0; }
+.page p { color:#ccccdc; line-height:1.6; margin:1rem 0; }
+.page strong { color:var(--color-gold); }
+.panel { background:var(--color-surface); padding:clamp(1rem,4vw,1.75rem); border:1px solid var(--color-border); border-top:2px solid var(--color-gold); border-radius:8px; }
+.discord { border:0; border-radius:5px; background:#4752c4; color:white; font:inherit; font-weight:650; width:100%; padding:.8rem; cursor:pointer; margin-top:.4rem; }
+.discord:hover { background:#5460db; }
+.row { display:flex; align-items:center; justify-content:space-between; gap:.75rem; flex-wrap:wrap; margin:.75rem 0; }
+.code { font:700 1.7rem var(--font-mono); letter-spacing:.12em; text-align:center; }
+.page details { border-top:1px solid var(--color-border); margin-top:1rem; padding-top:1rem; }
+.page summary { cursor:pointer; color:var(--color-text-muted); font-size:.9rem; }
+.page label {display:grid;gap:.4rem;font-size:.9rem;margin:1rem 0;}
+.page input {width:100%;min-width:0;box-sizing:border-box;padding:.65rem;border:1px solid #48485d;background:var(--color-bg);color:inherit;border-radius:4px;}
