@@ -43,7 +43,18 @@ export function Home() {
             <Link to="/leaderboards">View leaderboards</Link>
             <Link to="/builder">Open the builder</Link>
           </div>
-          {release&&<p className={styles.release}>Dungeon Helper 5 · v{release.version} · {(release.bytes/1048576).toFixed(2)} MiB · <a href={release.url+'.sha256'}>SHA-256</a></p>}
+          {release && (
+            <>
+              <p className={styles.release}>
+                Dungeon Helper 5 · v{release.version} · {(release.bytes/1048576).toFixed(2)} MiB
+              </p>
+              <p className={styles.release}>
+                Chrome may flag this ZIP because it isn’t commonly downloaded.{' '}
+                You can check the <a href={release.url + '.sha256'}>SHA-256 checksum</a>{' '}
+                and review the <a href="https://github.com/johngalt316/ddo-builds/tree/master/tools/unbalanced-probe">plugin source</a>.
+              </p>
+            </>
+          )}
           <p className={styles.release}>Record and replay locally without an account. <Link to="/account">Log in via Discord</Link> to publish your character, build and replay.</p>
         </div>
         <a className={styles.preview} href="/unbalanced-replay.png"
