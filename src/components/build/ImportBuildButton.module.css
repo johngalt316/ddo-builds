@@ -8,6 +8,30 @@
   display: none;
 }
 
+.review {
+  max-width: min(36rem, 90vw);
+  padding: 1.2rem;
+  background: var(--color-surface);
+  color: var(--color-text);
+  border: 1px solid var(--color-gold);
+  border-radius: 6px;
+  font-size: .9rem;
+  white-space: normal;
+}
+.review::backdrop { background: #050507bf; }
+.review h2 { font: 600 1.15rem var(--font-display); color: var(--color-gold-light); }
+.review p { margin: .7rem 0; }
+.notes {
+  white-space: pre-line;
+  overflow: auto;
+  max-height: 42vh;
+  padding: .75rem;
+  background: var(--color-bg);
+  font-size: .84rem;
+  line-height: 1.55;
+}
+.actions { display: flex; justify-content: flex-end; gap: .6rem; }
+
 .success {
   font-size: 0.8rem;
   color: #5cb85c;

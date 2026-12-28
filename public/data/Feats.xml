@@ -2875,7 +2875,7 @@ appropriate ability score to your damage (similar to Two-Handed Fighting).</Desc
       </Requirement>
     </Requirements>
     <Acquire>Train</Acquire>
-    <Icon>GreaterSingleWeaponFighting</Icon>
+    <Icon>OffhandVersatility</Icon>
     <Effect>
       <Type>MeleePower</Type>
       <Bonus>Combat Style</Bonus>
@@ -8705,7 +8705,7 @@ Cooldown: 1 minute.</Description>
     <Description>Your soul is balanced. No corrupt influences can possess your body after
 death - you are immune to the spawn effect of most undead.</Description>
     <Acquire>Automatic</Acquire>
-    <Icon>TimelessBody</Icon>
+    <Icon>KiStrikeAdamantine</Icon>
     <Effect>
       <Type>Immunity</Type>
       <Bonus>Feat</Bonus>
@@ -9028,10 +9028,7 @@ until you return to your Warforged form.</Description>
   </Feat>
   <Feat>
     <Name>Weapon Finesse</Name>
-    <Description>Provides a +2 bonus on attack rolls and +10% Fortification bypass.
-This feat applies to the following weapons: Dagger, Handaxe, Handwraps, Kama,
-Kukri, Light Hammer, Light Mace, Light Pick, Rapier, Scimitar, Short Sword,
-Sickle, or while unarmed or in a Druid animal form.</Description>
+    <Description>Provides a +2 bonus on attack rolls and +10% Fortification bypass.</Description>
     <Group>Standard</Group>
     <Group>Epic Feat</Group>
     <Requirements>
@@ -9052,19 +9049,7 @@ Sickle, or while unarmed or in a Druid animal form.</Description>
       <Bonus>Feat</Bonus>
       <AType>Simple</AType>
       <Amount size="1">2</Amount>
-      <Item>Dagger</Item>
-      <Item>Handaxe</Item>
-      <Item>Handwraps</Item>
-      <Item>Kama</Item>
-      <Item>Kukri</Item>
-      <Item>Light Hammer</Item>
-      <Item>Light Mace</Item>
-      <Item>Light Pick</Item>
-      <Item>Rapier</Item>
-      <Item>Scimitar</Item>
-      <Item>Shortsword</Item>
-      <Item>Sickle</Item>
-      <Item>Unarmed</Item>
+      <Item>All</Item>
     </Effect>
     <Effect>
       <Type>FortificationBypass</Type>
@@ -12591,7 +12576,7 @@ Exotic Favored Weapons gain +1 to Attack and Damage.</Description>
       </RequiresOneOf>
     </Requirements>
     <Acquire>Train</Acquire>
-    <Icon>BelovedOfTheDivine</Icon>
+    <Icon>ChildOfFaith</Icon>
     <Effect>
       <Type>WeaponAttackBonusClass</Type>
       <Type>WeaponAttackBonusCriticalClass</Type>

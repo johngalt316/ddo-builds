@@ -8,10 +8,10 @@ sync upstream changes — `public/data/` is our authoritative copy.
 
 | | |
 |---|---|
-| Upstream commit | `dfd96c44a44167655e46c278db1b7d3ed76b281b` |
-| Upstream build | 2.0.0.87 |
-| Upstream date   | 2026-10-25 |
-| Pulled into ddo-builds | 2026-12-04 |
+| Upstream commit | `61ae590068a4df2a311235ca1ec811751f99b3e6` |
+| Upstream build | 2.0.0.88 |
+| Upstream date   | 2026-12-10 |
+| Pulled into ddo-builds | 2026-12-28 |
 
 ## What's included
 

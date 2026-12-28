@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 import { describe, it, expect } from 'vitest';
-import { readFileSync, readdirSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { parseDDOBuildFile } from '@/utils/ddoBuildParser';
 import { parseClassXml } from '@/utils/ddoXmlParser';
@@ -77,4 +77,19 @@ describe('parseDDOBuildFile — metamagic promotion', () => {
     expect(metamagics).not.toContain('Favored Weapon');
     expect(metamagics).not.toContain('Eladrin');
   });
+});
+
+const meterPath = resolve('tools/ddo-meter/dist/DragonLord.DDOBuild');
+it.runIf(existsSync(meterPath))('reads the local meter replay export', () => {
+  const result = parseDDOBuildFile(readFileSync(meterPath, 'utf8'), { classSkillsByClassId })!;
+  expect(result.notes).toMatch(/^DDOMeter draft/);
+  const build = result.build;
+  expect(build.levelClasses).toEqual(Array(8).fill('dragon_lord'));
+  expect(build.abilityScores).toEqual({ STR:18, DEX:13, CON:13, INT:8, WIS:8, CHA:16 });
+  expect(build.skillRanks).toMatchObject({ intimidate:11, tumble:2.5, use_magic_device:2 });
+  expect(build.feats).toHaveLength(1);
+  expect(build.enhancementSets[0]?.enhancements.length).toBeGreaterThan(0);
+  for (const [type, count] of Object.entries({ Heroic:54, Racial:48, Iconic:33, Epic:54 })) {
+    expect(build.specialFeats?.filter(f => f.type === type + 'PastLife').reduce((n,f) => n + f.rank,0)).toBe(count);
+  }
 });

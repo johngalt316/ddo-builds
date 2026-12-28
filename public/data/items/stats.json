@@ -1,13 +1,13 @@
 {
-  "totalItems": 8607,
+  "totalItems": 8634,
   "bySlot": {
-    "Weapon1": 3780,
-    "Weapon2": 2724,
+    "Weapon1": 3809,
+    "Weapon2": 2739,
     "Armor": 1102,
     "Ring": 436,
     "Gloves": 257,
     "Trinket": 374,
-    "Cloak": 378,
+    "Cloak": 376,
     "Goggles": 222,
     "Bracers": 266,
     "Necklace": 345,
@@ -16,7 +16,7 @@
     "Helmet": 387,
     "Quiver": 13
   },
-  "itemBuffTypes": 1796,
+  "itemBuffTypes": 1797,
   "parseErrors": 0,
   "skippedCosmetic": 292
 }

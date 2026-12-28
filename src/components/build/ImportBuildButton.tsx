@@ -1,5 +1,6 @@
 import { useRef, useState, useMemo } from 'react';
-import { parseDDOBuildFile } from '@/utils/ddoBuildParser';
+import { parseDDOBuildFile, type DDOBuildImport } from '@/utils/ddoBuildParser';
+import { itemRecordToGearItem, loadItemsForSlot } from '@/utils/itemCatalog';
 import { useBuildStore } from '@/store/buildStore';
 import { useGameDataStore } from '@/store/gameDataStore';
 import { nameToId, skillNameToId } from '@/utils/classAdapter';
@@ -14,6 +15,8 @@ export function ImportBuildButton() {
   const classes  = useGameDataStore(s => s.classes);
   const [status, setStatus] = useState<Status>('idle');
   const [message, setMessage] = useState('');
+  const [draft, setDraft] = useState<DDOBuildImport | null>(null);
+  const dialog = useRef<HTMLDialogElement>(null);
 
   // Class-skills lookup — parser uses this to halve cross-class SP into ranks.
   const classSkillsByClassId = useMemo(() => {
@@ -45,6 +48,25 @@ export function ImportBuildButton() {
       return;
     }
 
+    if (result.notes.startsWith('DDOMeter draft.')) {
+      // The meter knows equipped names. Only use unique catalog matches
+      // from the correct slot, and never send player data to a service.
+      for (const set of result.build.gearSets) {
+        set.items = await Promise.all(set.items.map(async item => {
+          if (item.buffs.length || item.icon) return item;
+          const matches = (await loadItemsForSlot(item.slot)).filter(i => i.name === item.name);
+          if (matches.length === 1) return itemRecordToGearItem(matches[0]!, item.slot);
+          result.warnings.push(`Check ${item.name} in ${item.slot}. Only the item name was imported.`);
+          return item;
+        }));
+      }
+      setDraft(result);
+      return;
+    }
+    apply(result);
+  }
+
+  function apply(result: DDOBuildImport) {
     // Ensure selectedEnhancementTrees on the active set is populated from
     // the import's tree data (fallback to deriving from enhancements when
     // the .DDOBuild file lacked an explicit list).
@@ -85,6 +107,27 @@ export function ImportBuildButton() {
       <Button variant="secondary" size="sm" onClick={handleClick}>
         Import .DDOBuild
       </Button>
+      {draft && (
+        <dialog
+          ref={el => {
+            dialog.current = el;
+            if (el && !el.open) el.showModal();
+          }}
+          aria-label="Review DDOMeter build"
+          className={styles.review}
+          onClose={() => setDraft(null)}
+        >
+          <h2>Review DDOMeter build</h2>
+          <p>{draft.build.name} · {draft.build.levelClasses?.length} heroic levels</p>
+          <p>{draft.build.feats.length} trained feats · {draft.build.specialFeats?.reduce((sum, f) => sum + f.rank, 0)} past-life ranks · {draft.build.gearSets[0]?.items.length ?? 0} equipped items</p>
+          <div className={styles.notes}>{[draft.notes, ...draft.warnings].join('\n')}</div>
+          <p>Importing replaces the current editor build.</p>
+          <div className={styles.actions}>
+            <Button onClick={() => dialog.current?.close()}>Cancel</Button>
+            <Button variant="primary" onClick={() => { dialog.current?.close(); apply(draft); }}>Import draft</Button>
+          </div>
+        </dialog>
+      )}
       {status !== 'idle' && (
         <span className={status === 'error' ? styles.error : styles.success}>
           {message}
