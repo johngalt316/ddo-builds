@@ -383,14 +383,13 @@ Reproducing the project on a fresh Cloudflare account:
 | Environment variable | `NODE_VERSION=22` |
 | Production branch | `master` |
 
-### Manual deploy from your laptop
+### Production deployment policy
 
-If Cloudflare's auto-deploy is ever down or you want to test a deploy outside CI:
-
-```bash
-npm run build
-npx wrangler deploy        # uses wrangler.jsonc + your local Cloudflare login
-```
+Push reviewed changes to GitHub on `master`. Check the Cloudflare Workers Builds
+result for that commit and verify the live site. If the build fails, fix it
+through GitHub. Only deploy from a local checkout when the project owner
+explicitly requests a local production deployment for that release.
+For staging, follow the [staging instructions](docs/traces/STAGING.md).
 
 ### Self-hosting alternative
 
