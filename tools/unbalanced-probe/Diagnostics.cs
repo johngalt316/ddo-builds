@@ -13,7 +13,10 @@ public sealed partial class Plugin
     readonly Dictionary<ulong,int> aliases=new();
     volatile ProbeJournal? journal;
     ulong player,soloTarget;
-    internal bool SoloHp;
+    internal bool SoloHp,AllScripts,CombatResults;
+    int unattributed,combatResults,unreadResults;
+    CombatFeed? feed;
+    readonly Dictionary<string,int> ownership=new();
     int damage,source,collection,amount,melee,errors,trial;
     string status="Ready";
     internal void Start(string folder)
@@ -26,6 +29,7 @@ public sealed partial class Plugin
             if(self is not >0) {status="Log in to a character first.";return;}
             player=self.Value;
             aliases.Clear();
+            ownership.Clear();unattributed=combatResults=unreadResults=0;feed=null;
             damage=source=collection=amount=melee=errors=trial=0;
             ResetActors();
             ResetClock();
@@ -34,12 +38,56 @@ public sealed partial class Plugin
             if(SoloHp && (selected==0 || selected==player)){status="Select another target first.";return;}
             soloTarget=SoloHp?selected:0;
             journal=active=new ProbeJournal(folder,Version,game.ClientVersion,false,256L*1024*1024);
-            active.Write("mode",new {soloHp=SoloHp,target=soloTarget==0?null:Who(soloTarget)});
+            active.Write("mode",new {soloHp=SoloHp,allScripts=AllScripts,combatResults=CombatResults,target=soloTarget==0?null:Who(soloTarget)});
             status="Recording";
         }
+        if(CombatResults)_=Task.Run(()=>FollowCombat(active));
         _=InventoryChannels(active,player);
         _=Observe(active,player,"start");
         _=Observe(active,selected,"start");
+    }
+    async Task FollowCombat(ProbeJournal active)
+    {
+        CombatFeed? opened=null;
+        try{
+            opened=CombatFeed.Open(FeedTypes?.Invoke()??CombatFeed.Types(game!.GetType().Assembly));
+            opened?.Read();
+        }catch{opened=null;}
+        lock(gate){
+            if(journal!=active || active.Done)return;
+            feed=opened;
+            active.Write("combatFeed",new {available=opened!=null});
+            if(opened==null){status="Combat results are not available in this Dungeon Helper version.";return;}
+        }
+        while(journal==active && !active.Done){
+            await Task.Delay(200);
+            if(!ReadCombat(active,opened))return;
+        }
+    }
+    // Never hold the plugin lock while calling into the host.
+    bool ReadCombat(ProbeJournal active,CombatFeed source)
+    {
+        lock(source){
+            List<CombatFeed.Hit> hits;
+            try{hits=source.Read();}
+            catch{
+                lock(gate)if(journal==active){errors++;feed=null;active.Write("combatFeed",new {available=false});}
+                return false;
+            }
+            lock(gate){
+                if(journal!=active || active.Done)return false;
+                foreach(var hit in hits){
+                    var at=active.ElapsedMs-(long)(DateTime.UtcNow-hit.Time).TotalMilliseconds;
+                    if(hit.Results==null){unreadResults++;active.Write("combatUnread",new {at,hit.Length,hit.Offsets});}
+                    else {
+                        combatResults+=hit.Results.Length;
+                        active.Write("combatResult",new {at,list=hit.List,to=Who(hit.Id),
+                            results=hit.Results.Select(r=>new {values=r.Values,type=r.Ids[0]<=uint.MaxValue?(object)r.Ids[0]:Who(r.Ids[0]),defender=Who(r.Ids[1])}).ToArray()});
+                    }
+                }
+            }
+            return true;
+        }
     }
     async Task InventoryChannels(ProbeJournal active,ulong owner){
         try{
@@ -222,22 +270,34 @@ public sealed partial class Plugin
         var fx=(FX)e.FxId;
         bool hit=!ended && fx is (FX.OnDamage or FX.OnPhysicalDamage or FX.OnDamageCritical);
         var name=fx.ToString();
+        bool extra=false;
         lock(gate){
             var local=self!=0?self:active!=null?player:0;
             if(local==0 || game==null)return Task.CompletedTask;
             var mine=Mine(local,e);
             if(!ended)Combat(e,name,mine);
-            // Never retain another actor's damage, even in the optional diagnostic journal.
+            // Another actor's scripts are retained only when unattributed capture was requested.
             if(active==null || active!=journal || local!=player)return Task.CompletedTask;
+            if(hit){
+                var reason=mine?"accepted":Id(e.Properties,P.Damage_Originator)!=0 || e.ScriptSourceIid!=0?"other":"unknown";
+                var key=name+"."+reason;
+                ownership[key]=ownership.GetValueOrDefault(key)+1;
+                if(!mine && e.ScriptTargetIid!=local && entities.ContainsKey(e.ScriptTargetIid))
+                    active.Write("damageFilter",new {target=Who(e.ScriptTargetIid),name,reason,
+                        scriptSelf=e.ScriptSourceIid==local,attackerSelf=Id(e.Properties,P.Combat_AttackerIID)==local});
+            }
             if(!mine && !(name=="SL_OnDeath" && entities.ContainsKey(e.ScriptTargetIid)) &&
-               !(e.ScriptTargetIid==local && (name.StartsWith("Quest_Player__") || name=="Combat_OnHit_Agent__Enter_World")))
-                return Task.CompletedTask;
+               !(e.ScriptTargetIid==local && (name.StartsWith("Quest_Player__") || name=="Combat_OnHit_Agent__Enter_World"))){
+                if(!AllScripts)return Task.CompletedTask;
+                extra=true;
+            }
         }
-        ulong watch=hit || name.StartsWith("Combat_OnHit_Agent__",StringComparison.Ordinal)?e.ScriptTargetIid:0;
+        // Extra records use their own kind and never affect timing, counters or target tracking.
+        ulong watch=extra?0:hit || name.StartsWith("Combat_OnHit_Agent__",StringComparison.Ordinal)?e.ScriptTargetIid:0;
         lock(gate){
             if(journal!=active || active.Done)return Task.CompletedTask;
             try {
-                if(!ended)ScriptClock(e,name);
+                if(!ended && !extra)ScriptClock(e,name);
                 var properties=e.Properties;
                 Dictionary<uint,IProperty>? map=null;
                 List<object>? fields=null;
@@ -255,7 +315,7 @@ public sealed partial class Plugin
                                 (fields??=new()).Add(Field(item,0,ref remaining));
                                 if((P)item.PropertyId==P.Damage_Originator && DamageProbe.Number(item) is long origin && origin!=0)
                                     attacker=Who(unchecked((ulong)origin));
-                                if(watch==0 && e.ScriptSourceIid==player && (P)item.PropertyId==P.Action_ScriptParams_m_iidTarget &&
+                                if(!extra && watch==0 && e.ScriptSourceIid==player && (P)item.PropertyId==P.Action_ScriptParams_m_iidTarget &&
                                    DamageProbe.Number(item) is long selectedId)watch=unchecked((ulong)selectedId);
                             } catch {errors++;}
                         }
@@ -267,14 +327,15 @@ public sealed partial class Plugin
                             attacker=Who(unchecked((ulong)id));
                     } catch {errors++;}
                 }
-                if(hit){
+                if(extra)unattributed++;
+                else if(hit){
                     damage++;
                     if(attacker!=null || e.ScriptSourceIid!=0)source++;
                     if(properties!=null)collection++;
                     if(map?.ContainsKey((uint)P.Damage_Percentage)==true)amount++;
                 }
-                if(!ended && fx==FX.Combat_OnHit_Agent__Melee)melee++;
-                active.Write(ended?"scriptEnd":"script",new {
+                if(!extra && !ended && fx==FX.Combat_OnHit_Agent__Melee)melee++;
+                active.Write(extra?(ended?"otherScriptEnd":"otherScript"):ended?"scriptEnd":"script",new {
                     source=Who(e.ScriptSourceIid),target=Who(e.ScriptTargetIid),
                     sourcePresent=e.ScriptSourceIid!=0,propertiesPresent=properties!=null,
                     fx=name,e.FxId,e.SecondaryFxId,secondaryFx=((FX)e.SecondaryFxId).ToString(),
@@ -286,10 +347,11 @@ public sealed partial class Plugin
     }
     internal void Stop(string reason)
     {
+        if(journal is {} ending && feed is {} last)ReadCombat(ending,last);
         lock(gate){
             if(journal is not {} active)return;
             journal=null;
-            active.Write("delivery",new {errors,entityErrors,clipped,damage,source,collection,fractions=amount,melee});
+            active.Write("delivery",new {errors,entityErrors,clipped,damage,source,collection,fractions=amount,melee,unattributed,combatResults,unreadResults,combatMissed=feed?.Missed,ownership=new Dictionary<string,int>(ownership)});
             active.Stop(reason);
             ResetActors();
             status=active.Failed?"Write failed":active.Full?"Saved at size limit":"Saved locally";
@@ -313,6 +375,7 @@ public sealed partial class Plugin
             Pair($"Damage FX {damage}",$"With source {source}");
             Pair($"With fraction {amount}",$"Melee FX {melee}");
             Pair($"Read errors {errors}",$"Clipped {clipped}");
+            if(CombatResults)Pair($"Combat results {combatResults}",unreadResults>0?$"Unreadable {unreadResults}":journal==null?"":feed==null?"Not available":"Reading");
             if(journal is {} active){
                 string? timing=null;
                 lock(gate)if(clock.Quest!=0){
@@ -323,7 +386,9 @@ public sealed partial class Plugin
                 if(timing!=null)ImGui.TextUnformatted(timing);
             }
             if(journal==null){
-                ImGui.Checkbox("Solo target HP updates",ref SoloHp);
+                ImGui.Checkbox("Lock HP sampling to selection",ref SoloHp);
+                ImGui.Checkbox("Include unattributed scripts",ref AllScripts);
+                ImGui.Checkbox("Include combat results (experimental)",ref CombatResults);
                 if(ImGui.Button("Start full dump (5 min)")){
                     try {Start(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"DdoMeter","Probes"));}
                     catch {status="Could not start local probe.";}

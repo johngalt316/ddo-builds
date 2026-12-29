@@ -63,7 +63,7 @@ public sealed partial class Plugin : IPlugin
 #if DEV
         if(journal is not {} active)return;
         if(active.Done)Stop("timeout");
-        else CheckClock(active);
+        else {CheckClock(active);PollTarget(active);}
 #endif
     }
     public bool ResetUi(){WindowVisible=false;return true;}

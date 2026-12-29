@@ -253,6 +253,57 @@ if(!restored.Select(e=>e.Action).SequenceEqual(new[]{"Ice Flowers","Tsunami","Ts
    restored.Select(e=>e.Cast).Distinct().Count()!=3 || !spells.Json.Contains("ability_1879164176") || !spells.Json.Contains("ability_1879221311"))
     throw new Exception("Caster replay failed");
 Console.WriteLine("PASS delayed Ice Flowers, multi-target spell casts, distinct summary and replay");
+foreach(var type in Enum.GetValues<DamageType>().Where(t=>t!=0))
+    if(DamageKinds.Describe(1UL<<((int)type-1))!=type.ToString())throw new Exception("Damage type "+type);
+if(DamageKinds.Element(1UL<<39)!="Rust" || DamageKinds.Element(1u|1u<<18)!="Slash" ||
+   Plugin.AttackStyle("Weapon",CombatStyle.DualCrossbow)!="Ranged" || Plugin.AttackStyle("Ranged",CombatStyle.Thrown)!="Thrown" ||
+   Plugin.AttackStyle("Melee",CombatStyle.Unarmed)!="Unarmed" || Plugin.AttackStyle("Melee",CombatStyle.Axe)!="Melee")throw new Exception("Damage type or attack style");
+var swing=new PersonalRun{Strict=true};swing.Targets[1]=new(1,"Enemy",100000);
+swing.Action(1000,"Dire Charge",9,true,false,1,DamageKinds.Physical,0,"Melee");
+swing.Damage(new(2290,1,1,1|1u<<18,0,0,500));swing.Damage(new(2290,1,1,32,0,0,90));swing.Damage(new(2292,1,1,2,0,0,400));
+swing.Flush(9000,true);
+var claims=new PersonalRun{Strict=true};claims.Targets[1]=new(1,"Enemy",100000);
+void Weapon(long at,long group){claims.Damage(new(at,1,0,1|1u<<18,0,0,100,0,group){Weapon=true});claims.Damage(new(at,1,0,32,0,0,10,0,group));}
+void Melee(long at,uint variant=71)=>claims.Action(at,"Melee",70,false,false,1,DamageKinds.Physical,variant,"Melee");
+Melee(1000);claims.Confirm(1405,1,71,"Melee",70,"Melee");Weapon(1400,1);        // confirmed, both elements
+Melee(2000);Weapon(2400,2);                                                   // queue claim
+claims.NextHit(3000,"Adrenaline",80);
+claims.Action(3100,"Trip",90,true,false,1,DamageKinds.Physical,91,"Melee");claims.Confirm(3400,1,91,"Trip",90,"Melee");Weapon(3401,3);
+Melee(4000);claims.Confirm(4400,1,71,"Melee",70,"Melee");Weapon(4400,4);        // Adrenaline takes the swing
+Melee(5000);claims.Confirm(5400,1,71,"Melee",70,"Melee");Weapon(5400,5);        // and only one
+claims.Action(6000,"Trip",90,true,false,1,DamageKinds.Physical,91,"Melee");claims.Confirm(6300,1,91,"Trip",90,"Melee");claims.NoDamage(6301,1,Outcome.Miss);
+Melee(6400);Weapon(6800,6);                                                   // a miss does not take this hit
+claims.NextHit(10000,"Adrenaline",80);Weapon(20000,7);                        // expired
+claims.Flush(30000,true);
+var got=string.Join(";",claims.Events.Select(e=>Breakdown.Key(e,0)));
+if(Breakdown.MissRates(claims.Rolls)!="Melee miss 12.5% of 8" || claims.Rolls.Single(r=>r.Outcome==Outcome.Miss).Ability!="Trip" || got!="Melee;Melee;Melee (inferred);Melee (inferred);Trip;Trip;Adrenaline (inferred);Adrenaline (inferred);Melee;Melee;Melee (inferred);Melee (inferred);DoT / Additional Hits (Slash);DoT / Additional Hits (Fire)")throw new Exception("Claims: "+got);
+Component Landed(long cast,ulong id,int amount)=>new(0,id,new(1,"Enemy",1000),1,amount,amount,"Whirlwind Attack",1,cast,0);
+// First activation hits two targets twice, the second hits one. Unclaimed damage is left out.
+var lives=new CombatRun{Strict=true};
+foreach(var (id,name) in new[]{(1ul,"Kobold"),(2ul,"Kobold"),(3ul,"Kobold"),(4ul,"Ogre"),(5ul,"Rat")})lives.Target(id,new(1,name,1000));
+lives.Death(5,19995);                                            // arrives before its first damage
+foreach(var (at,id) in new[]{(10000L,1ul),(12000L,2ul),(12500L,1ul),(18000L,3ul),(15000L,4ul),(20000L,5ul)})lives.Damage(new(at,id,16,4,0,0,100));
+lives.Death(1,14000);lives.Death(2,15000);lives.Death(3,20000);  // 4 + 3 + 2 seconds
+lives.Flush(30000);
+var full=lives.Alive(long.MinValue,30000);var recentLives=lives.Alive(19000,30000);
+if(full["Kobold"]!=9 || full["Ogre"]!=15 || full["Rat"]!=1 || recentLives["Kobold"]!=1 || recentLives["Ogre"]!=11 || recentLives["Rat"]!=1 || lives.Alive(25000,30000).ContainsKey("Kobold") || lives.Events.Count!=6)
+    throw new Exception("Time alive after first damage");
+Console.WriteLine("PASS target DPS time: summed per monster, live window, survivors, early death and one second minimum");
+if(Breakdown.Spread([Landed(1,1,100),Landed(1,2,100),Landed(1,1,100),Landed(1,2,100),Landed(2,1,200),Landed(0,3,999)],false) is not (1.5,200d) ||
+   Breakdown.Spread([Landed(0,1,50)],false)!=null)throw new Exception("Target spread");
+var graze=new PersonalRun{Strict=true};graze.Targets[1]=new(1,"Enemy",100000);graze.Targets[2]=new(2,"Second",100000);
+graze.Action(1000,"Melee",70,false,false,1,DamageKinds.Physical,71,"Melee");
+graze.Confirm(1400,1,71,"Melee",70,"Melee");graze.Confirm(1410,0,71,"Melee",70,"Melee");  // one swing, two scripts
+graze.Damage(new(1401,1,0,1,0,0,5,1,1){Weapon=true,Outcome=Outcome.Graze});
+graze.Damage(new(1402,2,0,1,0,0,50,1,2){Weapon=true});graze.Damage(new(1403,1,0,1,0,0,60,1,3){Weapon=true});
+graze.Confirm(3000,0,71,"Melee",70,"Melee");graze.NoDamage(3010,1,Outcome.Dodge);graze.NoDamage(3010,99,Outcome.Dodge);  // unknown or player target
+graze.Flush(9000,true);
+if(string.Join(";",graze.Events.Select(e=>e.Label))!="Melee;Melee;DoT / Additional Hits (Slash)" || Breakdown.MissRates(graze.Rolls)!="Melee miss 0.0%, graze 25.0%, dodge 25.0% of 4" ||
+   Plugin.Result(0x110080,1)!=Outcome.Graze || Plugin.Result(0x20000000,0)!=Outcome.Dodge || Plugin.Result(0x20,0)!=Outcome.Miss || Plugin.Result(0x18200,300)!=Outcome.Hit)
+    throw new Exception("Outcomes: "+string.Join(";",graze.Events.Select(e=>e.Label))+" "+Breakdown.MissRates(graze.Rolls));
+Console.WriteLine("PASS confirmed hits, whole-message claims, Adrenaline, misses and expiry");
+if(!swing.Events.Select(e=>Breakdown.Key(e,0)).SequenceEqual(new[]{"Dire Charge (inferred)","DoT / Additional Hits (Fire)","DoT / Additional Hits (Pierce)"}))throw new Exception("Multi-element attack");
+Console.WriteLine("PASS all SDK damage types, weapon styles and a multi-element attack");
 var plugin=new Plugin();
 var healingTest=new PersonalRun();
 healingTest.Targets[1]=new(123,"Enemy",10000);
@@ -265,6 +316,49 @@ healingTest.Flush(3000,true);
 if(!healingTest.Events.Select(e=>e.Action).SequenceEqual(new[]{"Unassigned","Unassigned","Heal"}))
     throw new Exception("Healing attribution");
 Console.WriteLine("PASS self-heal during delayed Ice Flowers, unrelated damage and targeted positive damage");
+var strict=new PersonalRun{Strict=true};
+strict.Targets[1]=new(123,"Enemy",100000);
+strict.Targets[2]=new(124,"Second",100000);
+strict.Action(900,"Haste Boost",1879063848);
+strict.Action(1000,"Moonlance",1,true,false,1,128);
+strict.Action(1100,"Resurrection",2,true,false,0,0);
+strict.Damage(new(1500,1,1,8,0,0,400));      // wrong element
+strict.Damage(new(1700,1,1,128,0,0,38475));  // next Cold hit
+strict.Damage(new(1703,1,1,128,0,0,16151));  // additional
+strict.Damage(new(1702,1,1,65536,0,0,339));  // arrives late
+strict.Damage(new(3700,1,1,128,0,0,5000));   // DoT
+strict.Action(5000,"Ice Flowers",3,true,false,1,130);
+strict.Damage(new(5300,1,1,128,0,0,900));
+strict.Damage(new(5300,1,1,2,0,0,800));
+strict.Damage(new(5301,2,1,128,0,0,700));
+strict.Damage(new(5302,2,1,128,0,0,600));
+strict.Action(8000,"Melee",4,false,false,1,7,0,"Melee");
+strict.Damage(new(8100,1,1,1,0,0,50));
+strict.Damage(new(8101,1,1,32,0,0,60));
+strict.Flush(20000,true);
+if(!strict.Events.Select(e=>Breakdown.Key(e,0)).SequenceEqual(new[]{"DoT / Additional Hits (Acid)","Moonlance (inferred)","DoT / Additional Hits (Poison)",
+    "DoT / Additional Hits (Cold)","DoT / Additional Hits (Cold)","Ice Flowers (inferred)","Ice Flowers (inferred)","Ice Flowers (inferred)",
+    "DoT / Additional Hits (Cold)","Melee (inferred)","DoT / Additional Hits (Fire)"}) || strict.Events.Sum(e=>e.Raw)!=63475)
+    throw new Exception("Strict attribution: "+string.Join(", ",strict.Events.Select(e=>Breakdown.Key(e,0))));
+Console.WriteLine("PASS next matching hit is inferred, other hits stay by element, buffs never claim");
+var merged=new DamageMerge();
+int Scale(ulong id)=>1000;
+merged.Script(new(1000,1,16,4,.1f,.2f));
+merged.Script(new(1002,1,18,4,.1f,.2f));     // same hit, second callback
+merged.Exact(998,1,4,100);
+merged.Exact(1001,1,4,250);                  // skipped by the scripts
+merged.Engage(8);merged.Exact(1001,8,1,40,5);merged.Exact(1001,8,32,9,5);  // no scripts, one attack
+merged.Exact(1001,7,4,999);                  // never confirmed as the player's target
+merged.Exact(1001,1,1UL<<36,80);               // Ki is not hit points
+merged.Exact(1001,1,1u<<22,70);              // healing form
+merged.Script(new(1200,1,16,32,.101f,.9f));merged.Exact(1212,1,32,22,6);       // reduced: 101 before, 22 lost
+merged.Script(new(1200,1,16,64,.004f,.9f));merged.Exact(1212,1,64,0,6);        // fully absorbed
+merged.Script(new(1500,1,18,8,.05f,0));      // no combat result
+var early=merged.Take(1010,Scale);
+var rest=merged.Take(5000,Scale);
+if(early.Count!=1 || early[0].Amount!=100 || !rest.Select(h=>(h.Amount,h.Flags)).OrderBy(h=>h.Item2).SequenceEqual(new[]{(40,1u),(250,4u),(0,8u),(9,32u),(22,32u)}) || merged.Take(9000,Scale).Count!=0)
+    throw new Exception("Damage merge mismatch");
+Console.WriteLine("PASS paired damage counts once, skipped hits are added, unconfirmed targets and healing are ignored");
 IEntity EquippedTestItem(int slot,bool equipped,ulong owner=77){
     IProperty Prop(P field,int n)=>Proxy.Mock<IProperty>(("get_PropertyId",(uint)field),("get_Value",n));
     var props=new[]{Prop(slot%2==0?P.Inventory_Slot:P.Container_Slot,slot),Prop(P.Inventory_IsEquipped,equipped?1:0)};
@@ -397,6 +491,27 @@ if(master!=null){
         var skill=plugin.Spell(variant);
         if(skill?.Name!=name || skill.ImageId==0 || plugin.IsHealing(skill.Definitions[0])!=(name=="Heal"))throw new Exception("Variant lookup failed: "+variant+" = "+skill);
     }
+    foreach(var (did,expected) in new[]{(1879274457u,128u),(1879274448u,128u),(1879149827u,130u),(1879274875u,132u),(1879269742u,65544u),(1879142568u,8u),
+        (1879144121u,64u),(1879102455u,0u),(1879289635u,0u),(1879267670u,0u),(1879063848u,0u),(1879099437u,0u)})
+        if(plugin.Elements(did)!=expected)throw new Exception($"Elements {did}: {plugin.Elements(did)}");
+    foreach(var (did,name,style) in new[]{
+        (1879274720u,"The Sword Sings","Melee"),(1879274721u,"The Pluck of a String","Ranged"),(1879274718u,"Blade of Discord","Melee"),(1879274719u,"Arrow of Discord","Ranged"),
+        (1879269236u,"Quick Cutter","Melee"),(1879255185u,"Boulder's Might","Melee"),(1879263926u,"Fast and Furious","Melee"),(1879263918u,"","Melee"),
+        (1879268323u,"Drifting Lotus","Melee"),(1879268208u,"Dire Charge","Melee"),(1879268148u,"Dire Shot","Ranged"),(1879268168u,"Legendary Rally","Melee"),
+        (1879263738u,"","Melee"),(1879263767u,"","Ranged"),(1879269077u,"Pin","Ranged"),(1879269081u,"Hunt's End","Ranged"),(1879273089u,"Celestial Mandate","Melee"),
+        (1879109803u,"Trip","Melee"),(1879061772u,"Sunder","Melee"),(1879109772u,"","Melee"),(1879089062u,"Whirlwind Attack","Melee"),(1879252102u,"Take 'em Down","Ranged"),
+        (1879158058u,"Boulder Toss","Thrown"),(1879206508u,"Shield Rush","Weapon"),(1879310388u,"Engine Strike","Weapon"),(1879093981u,"Falling Star Strike","Weapon")})
+        if(plugin.Attack(did) is not {Basic:false} a || a.Style!=style || name!="" && a.Name!=name)throw new Exception($"Attack {did}: {plugin.Attack(did)}");
+    foreach(var did in new[]{1879283682u,1879048426u,1879146613u,1879263646u,1879268157u,1879274457u,1879260646u,1879212035u,1879159497u,1879093985u,1879268311u,1879063848u,1879156471u})
+        if(plugin.Attack(did)!=null)throw new Exception($"Not an attack {did}: {plugin.Attack(did)}");
+    if(plugin.Attack(1879070401u) is not {Basic:true} || plugin.Attack(1879070421u) is not {Basic:true,Style:"Ranged"})throw new Exception("Basic attacks");
+    if(plugin.NamedOr(1879070421,1879274721)?.Name!="The Pluck of a String" || plugin.NamedOr(1879070393,1879274720)?.Name!="The Sword Sings" ||
+        plugin.NamedOr(1879070421,1879070391) is not {Basic:true} || plugin.NamedOr(1879070393,1879070391) is not {Basic:true} ||
+        plugin.NamedOr(1879070393,1879289238) is {Basic:false} || plugin.NamedOr(1879252102,1879070391)?.Name!="Take 'em Down")
+        throw new Exception("Ordinary shots and swings must take a named parent");
+    //SCAN
+    Console.WriteLine("PASS destiny, class and basic attacks classified; boosts, shouts, spells and breath weapons are not");
+    Console.WriteLine("PASS spell elements come from damage effects, with none for buffs, control or healing");
     var lake=Plugin.QuestInfo(Proxy.Mock<IDdoGameDataProvider>(("get_PropertyMaster",master)),1879305547);
     if(lake!=(37,11,true,true))throw new Exception("Darklake DAT mismatch "+lake);
     foreach(var (id,expected) in new[]{(1879070405u,"Bow Attack"),(1879070431u,"Thrown Attack"),(1879072134u,"Repeating Crossbow Attack"),(1879070421u,"Crossbow Attack"),(1879252102u,"Take 'em Down"),(1879263767u,"Shadowstrike (Ranged)"),(1879252125u,"Shoot First")})
@@ -407,10 +522,15 @@ var emit=(Func<ScriptEventArgs,Task>)((Proxy)script).handler!;
 await emit(new((uint)FX.OnDamage,0,0,9,null!));
 if(Directory.Exists(path))throw new Exception("Probe started without request");
 plugin.Start(path);
+((Proxy)actor).Set("get_HitPoints_Current",87);
+plugin.ClientFrameStep();
+((Proxy)actor).Set("get_HitPoints_Current",-23);
 await emit(new((uint)FX.OnDamage,0,0,9,null!));
 await emit(new((uint)FX.OnDamage,0,123456789,9,null!));
 IProperty Value(int n)=>Proxy.Mock<IProperty>(("get_PropertyId",(uint)P.DamageValue),("get_Value",n));
 var attacker=Proxy.Mock<IInt64Property>(("get_PropertyId",(uint)P.Combat_AttackerIID),("get_Int64Value",123456789L));
+var foreign=Proxy.Mock<IInt64Property>(("get_PropertyId",(uint)P.Damage_Originator),("get_Int64Value",987654321L));
+await emit(new((uint)FX.OnDamage,0,123456789,9,Proxy.Mock<IPropertyCollection>(("get_Properties",new IProperty[]{foreign,attacker}))));
 var other=Proxy.Mock<IProperty>(("get_PropertyId",(uint)P.Combat_DamageBonus),("get_Value",17));
 var text=Proxy.Mock<IStringProperty>(("get_PropertyId",(uint)P.DamageValue),("get_StringValue","private text"));
 var nested=Proxy.Mock<IArrayProperty>(("get_PropertyId",123u),("get_Properties",new IProperty[]{attacker,other,text}));
@@ -445,6 +565,58 @@ var soloEvents=File.ReadAllLines(Directory.GetFiles(solo).Single()).Select(x=>Js
 if(soloEvents.Single(x=>x.GetProperty("kind").GetString()=="questStart").GetProperty("data").GetProperty("reason").GetString()!="Skill_Anim_Player___LockPick_Start" ||
     soloEvents.Single(x=>x.GetProperty("kind").GetString()=="questEnd").GetProperty("data").GetProperty("durationMs").GetInt64()<350)
     throw new Exception("Quest callback timing mismatch");
+if(soloEvents.Any(x=>x.GetProperty("kind").GetString()!.StartsWith("otherScript")))throw new Exception("Unattributed scripts must be opt-in");
+var everything=Path.Combine(path,"everything");
+plugin.SoloHp=false;
+plugin.AllScripts=true;
+plugin.Start(everything);
+await emit(new(123456,0,0,9,null!));
+await emit(new((uint)FX.OnDamage,0,123456789,9,Proxy.Mock<IPropertyCollection>(("get_Properties",new IProperty[]{foreign,attacker,text}))));
+await ((Func<ScriptEventArgs,Task>)((Proxy)stop).handler!)(new(123456,0,0,9,null!));
+await emit(new((uint)FX.OnDamage,0,0,9,damageFields));
+plugin.Stop("manual");
+plugin.AllScripts=false;
+var everythingText=File.ReadAllText(Directory.GetFiles(everything).Single());
+var allRows=everythingText.Split('\n',StringSplitOptions.RemoveEmptyEntries).Select(x=>JsonDocument.Parse(x).RootElement).ToArray();
+JsonElement[] Rows(string kind)=>allRows.Where(x=>x.GetProperty("kind").GetString()==kind).Select(x=>x.GetProperty("data")).ToArray();
+var extras=Rows("otherScript");
+if(extras.Length!=2 || extras[0].GetProperty("FxId").GetInt32()!=123456 || extras[0].GetProperty("source").GetString()!="unknown" ||
+    !extras[1].GetProperty("attacker").GetString()!.StartsWith("other-") || Rows("otherScriptEnd").Length!=1 ||
+    Rows("script").Single().GetProperty("attacker").GetString()!="self" ||
+    Rows("delivery").Single().GetProperty("unattributed").GetInt32()!=3 || Rows("delivery").Single().GetProperty("damage").GetInt32()!=1 ||
+    everythingText.Contains("987654321") || everythingText.Contains("123456789") || everythingText.Contains("private text"))
+    throw new Exception("Unattributed capture mismatch");
+Console.WriteLine("PASS opt-in unattributed scripts stay separate and anonymous");
+if(Rows("combatFeed").Length!=0)throw new Exception("Combat results must be opt-in");
+FakeFeed.Add(1304,16,FakeFeed.Result(111,123456789,9,9));
+var results=Path.Combine(path,"results");
+plugin.CombatResults=true;
+plugin.FeedTypes=()=>[typeof(FakeFeed),typeof(FakeRow),typeof(Proxy)];
+plugin.Start(results);
+await Task.Delay(300);
+FakeFeed.Add(1304,16,FakeFeed.Result(4242,123456789,9,9));
+FakeFeed.Add(1455,103,System.Text.Encoding.ASCII.GetBytes("private chat"));
+FakeFeed.Add(1304,16,[1,2,3]);
+await Task.Delay(300);
+FakeFeed.Add(1304,16,FakeFeed.Result(777,123456789,9,9,2));
+plugin.Stop("manual");
+var resultText=File.ReadAllText(Directory.GetFiles(results).Single());
+allRows=resultText.Split('\n',StringSplitOptions.RemoveEmptyEntries).Select(x=>JsonDocument.Parse(x).RootElement).ToArray();
+var combat=Rows("combatResult");
+JsonElement Part(int row,int part)=>combat[row].GetProperty("results")[part];
+if(combat.Length!=2 || Part(0,0).GetProperty("values")[1].GetInt32()!=4242 || Part(0,0).GetProperty("defender").GetString()!="self" || Part(0,0).GetProperty("type").GetInt32()!=128 ||
+    Rows("combatUnread").Length!=1 || Part(1,0).GetProperty("values")[1].GetInt32()!=777 || Part(1,1).GetProperty("values")[1].GetInt32()!=778 ||
+    !Rows("combatFeed").Single().GetProperty("available").GetBoolean() || Rows("delivery").Single().GetProperty("combatResults").GetInt32()!=3 ||
+    Rows("delivery").Single().GetProperty("errors").GetInt32()!=0 || resultText.Contains("private") || resultText.Contains("123456789"))
+    throw new Exception("Combat result capture mismatch");
+var absent=Path.Combine(path,"absent");
+plugin.FeedTypes=()=>[typeof(Proxy)];
+plugin.Start(absent);
+await Task.Delay(100);
+plugin.Stop("manual");
+plugin.CombatResults=false;
+if(!File.ReadAllText(Directory.GetFiles(absent).Single()).Contains("\"available\":false"))throw new Exception("Missing feed must be reported");
+Console.WriteLine("PASS combat results are opt-in, filtered, anonymous and optional");
 var vitals=File.ReadAllLines(Directory.GetFiles(solo).Single()).Select(x=>JsonDocument.Parse(x).RootElement)
     .Single(x=>x.GetProperty("kind").GetString()=="vitals").GetProperty("data");
 if(vitals.GetProperty("hp").GetInt32()!=-23 || vitals.GetProperty("actor").GetString()=="self")throw new Exception("Solo HP mismatch");
@@ -453,6 +625,12 @@ var file=Directory.GetFiles(path).Single();
 var rows=File.ReadAllLines(file).Select(x=>JsonDocument.Parse(x).RootElement).ToArray();
 JsonElement[] Kind(string kind)=>rows.Where(x=>x.GetProperty("kind").GetString()==kind).Select(x=>x.GetProperty("data")).ToArray();
 var scripts=Kind("script");
+var audit=Kind("delivery").Single().GetProperty("ownership");
+if(audit.GetProperty("OnDamage.unknown").GetInt32()!=1 || audit.GetProperty("OnDamage.other").GetInt32()!=1 ||
+    audit.GetProperty("OnDamage.accepted").GetInt32()!=2 || File.ReadAllText(file).Contains("987654321") ||
+    !Kind("damageFilter").Any(x=>x.GetProperty("attackerSelf").GetBoolean() && x.GetProperty("scriptSelf").GetBoolean()) ||
+    !Kind("targetHp").Any(x=>x.GetProperty("hp").GetInt32()==87 && x.GetProperty("reason").GetString()=="poll"))
+    throw new Exception("Independent health or anonymous ownership audit mismatch");
 if(scripts.Any(x=>x.GetProperty("source").GetString()=="unknown" && x.GetProperty("attacker").ValueKind==JsonValueKind.Null))
     throw new Exception("Unattributed script retained");
 if(Kind("vitals").Length!=0 || !Kind("maxHp").Any(x=>x.GetProperty("max").GetInt32()==132) || Kind("entityFields").Length!=0 ||
@@ -474,10 +652,27 @@ if(scripts.Length!=5 || rows[^1].GetProperty("data").GetProperty("reason").GetSt
 Console.WriteLine("PASS consent, missing properties, duplicate damage components, aliases and logout");
 Console.WriteLine(file);
 
+// Same shape as the host's recent-message list.
+public sealed class FakeRow{public long Sequence;public DateTime Time;public ushort System,Message;public bool Handled;public string? Reason;public byte[]? Data;}
+public static class FakeFeed
+{
+    static readonly List<FakeRow> rows=new();
+    public static void Add(ushort system,ushort message,byte[] data){lock(rows)rows.Add(new(){Sequence=rows.Count,Time=DateTime.UtcNow,System=system,Message=message,Data=data});}
+    public static void Copy(List<FakeRow> output){output.Clear();lock(rows)output.AddRange(rows);}
+    public static byte[] Result(uint damage,ulong first,ulong second,ulong third,int count=1){
+        using var stream=new MemoryStream();using var w=new BinaryWriter(stream);
+        w.Write((byte)(count+1));for(int i=0;i<=count;i++)w.Write(100u+(uint)i);
+        w.Write(0x10000000u);w.Write((ushort)114);w.Write((uint)count);for(int i=1;i<=count;i++)w.Write(100u+(uint)i);
+        for(int i=0;i<count;i++){w.Write(0x10000000u);w.Write((ushort)1743);foreach(var v in new uint[]{1,damage+(uint)i,2,3,4})w.Write(v);w.Write(128UL);w.Write(first);}
+        w.Write(third);return stream.ToArray();
+    }
+}
+
 public class Proxy:DispatchProxy
 {
     internal object? handler;
     Dictionary<string,object> fields=new();
+    internal void Set(string name,object value)=>fields[name]=value;
     public static T Mock<T>(params (string name,object value)[] items) where T:class{
         var v=Create<T,Proxy>();
         ((Proxy)(object)v).fields=items.ToDictionary(x=>x.name,x=>x.value);

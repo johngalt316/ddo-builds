@@ -1,13 +1,13 @@
 # Unbalanced for Dungeon Helper 5
 
-Unbalanced 0.17.17 uses SDK 5.4.1. Local Reload activates the signed replacement.
+Unbalanced 0.18.0 uses SDK 5.4.1. Local Reload activates the signed replacement.
 Build `Unbalanced.csproj` from this directory in a full checkout. It also
 compiles shared code from [ddo-meter](../ddo-meter/) and embeds the repository's
 gear catalogs and icons. The website and Worker do not need to be running.
 Live and Instance count damage attributed to the active character. An explicit
-damage origin takes precedence over the script source. The meter estimates
-component amounts from fractions and target maximum HP. Ability assignments
-use nearby actions. The website score excludes estimated overkill.
+damage origin takes precedence over the script source. Amounts come from combat
+results when available, otherwise from fractions and target maximum HP. See
+[Combat results meter](#combat-results-meter) for how hits are assigned. The website score excludes estimated overkill.
 Utilities provides build export and local retention controls. Saved runs expire
 after 30 days by default. The menu also offers 7, 14, 60 and 90 days or
 Permanent. Changing the interval applies to existing archives at the next
@@ -76,14 +76,93 @@ This is a combat SDK dump. It excludes private channels, free text, keystrokes
 and raw memory. Treat the files as personal data.
 
 By default, entity max HP is recorded independently of current HP. Only
-Solo target HP updates adds a vitals stream for the target selected at start.
-That stream is for validation and does not determine the damage amounts.
+DEV full dumps record changed targetHp values on observed non-player entities
+and poll the selected one about every 100 ms. Lock HP sampling to selection
+keeps polling the initial target and adds its vitals stream. Select it before
+starting the dump. HP changes alone cannot establish ownership or ability.
+The delivery record counts accepted, other and unknown callbacks by event.
+For known non-player targets, damageFilter marks the rejected callback time
+and whether the script source or combat attacker pointed to the local player.
+By default, other scripts without a personal source or originator are not
+recorded or counted. Include unattributed scripts writes them as otherScript
+and otherScriptEnd, with the same fields and anonymous references. It is off
+by default and can include activity by nearby players, so prefer a solo fight.
+The delivery record counts them separately as unattributed. If the
+end record shows no drops and delivery shows no errors, a script missing
+from this dump was not delivered to the plugin.
+Include combat results (experimental, DEV only, off by default) records the
+server's combat feedback, message 0x0518:0x0010, as combatResult. The SDK has no
+event for it. The reader copies Dungeon Helper's own recent-message list through
+reflection, without hooks or patches, and keeps only that message. This is not a
+supported interface. A host update can remove it, in which case combatFeed
+reports available false and the dump continues. See Combat results meter for the
+known fields.
+A message with an unexpected layout is written as combatUnread. combatMissed counts any
+messages, of every type, that left the list before they were read.
+These recordings stay local and do not affect DPS.
+
 Ordinary SDK property snapshots can also contain health fields.
 `node Damage.mjs path-to-probe.jsonl` reports the originator, flags and fraction
 on each damage callback. Estimates use the fraction times max HP and retain
 overkill. A late max HP lookup is flagged. Missing max HP remains unknown.
 Do not add these rows as hit counts or confirmed totals until overlapping
 callbacks, multipliers and rounding have been checked against the game.
+
+## Combat results meter
+
+The meter reads combat results whenever capture is on. It copies Dungeon Helper's own
+recent-message list through reflection, without hooks or patches. This is not a
+supported interface. If a host update removes it, the meter uses damage scripts alone.
+
+**Source.** Damage scripts skip some hits, can be missing altogether, and report
+damage before reduction. Combat results report the hit points lost. When both
+describe a hit, the result's amount is used. Results do not name an attacker. The
+game appears to send them only for the player and their summons, so they are also used
+in parties, but this has not been checked with a party dump. Only targets the player
+has attacked count. A summon's hits on those targets can be included, usually as
+additional hits. In the DEV build, Show live diagnostics displays the active source.
+
+**Claims.** Attacks and spells queue claims on incoming results.
+
+1. A melee hit script or swing callback names the exact attack. No extra label.
+2. Otherwise the oldest action with a matching element takes the next hit on each
+   target, labelled (inferred).
+3. Everything else is DoT / Additional Hits, by element.
+
+Elements in one message are one attack and are claimed together. Spell elements
+come from the harmful damage effects in the game definition, so buffs, boosts and
+control never claim a hit. Weapon attacks are recognised by a foe target plus an
+attack script, attack selector or weapon damage multiplier. Some Epic Strikes, such as
+The Pluck of a String, fire an ordinary attack and are named by its parent action. Adrenaline takes the
+next physical hit from a basic swing within 9 seconds, but not from a named attack.
+An attack without damage uses up its claim.
+
+**Rates.** Each weapon attack counts once per target, by melee (including unarmed),
+ranged or thrown. Hover over an ability for its rates, average targets per activation
+and DPT, the damage per target per activation.
+
+Known fields of each result:
+
+| Field | Meaning |
+|---|---|
+| `type` | Damage type bits, as in `DamageFlags` |
+| `values[2]` | Hit points lost |
+| `values[3]` | Weapon strikes. 0 for spells and extra elements. 2 looks like a doublestrike |
+| `values[4]` | Flags: 0x20 miss, 0x100000 grazing hit, 0x20000000 dodge |
+
+Misses were recorded on training dummies. Grazing hits and dodges were recorded only
+against players. Ranged and thrown results have not been recorded. Saved replays and
+uploads keep the ability but not the (inferred) label, and show additional hits as
+Unassigned.
+
+## Target DPS
+
+With Live or Instance grouped by Target, each row's DPS is its damage divided by the
+time the target was alive after first taking damage. Targets that share a name share a
+row, and their times are added together. Each target counts for at least one second.
+Live only counts the part inside its window. A target that survives or is left behind
+counts as alive until the run ends. The total above the list, other groupings and
+Replay divide by the full interval.
 
 ## Quest timing
 

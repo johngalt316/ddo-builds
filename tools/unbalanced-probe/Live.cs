@@ -7,7 +7,9 @@ using P=VoK.Sdk.Enums.DdoProperty;
 namespace Unbalanced;
 public sealed partial class Plugin
 {
-    PersonalRun run=new();
+    PersonalRun run=new()
+        {Strict=true}
+        ;
     QuestTimer timer=new();
     Zone zone=Zone.Empty;
     ZoneReader? reader;
@@ -27,13 +29,18 @@ public sealed partial class Plugin
     void ResetRun(){
         if(single?.End!=null && self!=0)FinishTarget(true);
         single=null;
-        run=new(){Partial=timer.Start!=null};
+        run=new(){Partial=timer.Start!=null
+            ,Strict=true
+        };
+        merge.Clear();
         lookingUp.Clear();partyCheck=0;
         previousHp=previousMax=null;
     }
     void CreateTarget(){
         if(!capturing || timer.Loading || single!=null || selected==0 || selected==self)return;
-        single=new(){Focus=selected};
+        single=new(){Focus=selected
+            ,Strict=true
+        };
         note="";
         _=FindTarget(run,selected);
         SyncTarget();
@@ -110,7 +117,8 @@ public sealed partial class Plugin
             return;
         }
         if(fx=="SL_OnDeath"){
-            if(!run.Saved && (run.Targets.ContainsKey(id) || lookingUp.Contains(id)))run.Death(id,now);
+            // On a quick kill this can arrive just before the first damage.
+            if(!run.Saved && id!=self)run.Death(id,now);
             if(single?.Focus==id){
                 single.Start??=now;
                 single.Death(id,now);
@@ -129,15 +137,8 @@ public sealed partial class Plugin
             BeginAction("damage");
             var hit=new Pending(now,id,e.FxId,(uint)Id(props,P.DamageFlags),fraction,Fraction(props,P.Damage_Percentage_Current));
             if(!float.IsFinite(fraction))return;
-            if(single?.Focus==id)single.FirstDamageZone??=zone.ForTarget();
-            if((!zone.IsExplorer && run.Build==null) || single is {Build:null}){
-                Task<RunBuild?>? shared=null;
-                Task<RunBuild?> FirstHit()=>shared??=CaptureBuild(self,"first_damage");
-                if(!zone.IsExplorer)run.StartBuild(id,FirstHit);
-                single?.StartBuild(id,FirstHit);
-            }
-            run.Damage(hit);
-            single?.Damage(hit);
+            FirstHit(id);
+            merge.Script(hit);
             _=FindTarget(run,id);
             return;
         }
@@ -155,6 +156,9 @@ public sealed partial class Plugin
         bool anim=fx.StartsWith("Combat_Anim_Player___attk_",StringComparison.Ordinal);
         bool cast=fx.StartsWith("Combat_Anim_Agent___Cast_",StringComparison.OrdinalIgnoreCase) ||
             fx.StartsWith("Combat_Anim_Player___Cast_",StringComparison.OrdinalIgnoreCase);
+        if(HitScript(now,fx,id,props))return;
+        if(!cast && NamedAttack(now,fx,(uint)Id(props,P.Action_ScriptParams_m_didAction),
+            (uint)Id(props,P.Action_ScriptParams_m_didParentAction),Id(props,P.Action_ScriptParams_m_iidTarget)))return;
         if(!ranged && !anim && !cast && !fx.StartsWith("Action_Monitor_Agent__Feat_") && !fx.StartsWith("Combat_Callbacks_Player__"))return;
         var did=(uint)Id(props,P.Action_ScriptParams_m_didParentAction);
         var intended=Id(props,P.Action_ScriptParams_m_iidTarget);
@@ -169,6 +173,7 @@ public sealed partial class Plugin
         if(fx.EndsWith("_trip"))did=1879063010;
         if(fx.EndsWith("aoedoubleswing") && did==1879048376)return;
         Skill? spell=null;
+        uint kinds=0;
         if(cast || ranged){
             // Ranged monitors carry the specific action. The parent of an
             // ordinary crossbow shot is shared with melee. Ignore duplicate animations.
@@ -177,6 +182,8 @@ public sealed partial class Plugin
             spell=Spell(variant)??(ranged && did==1879070391?null:Spell(did))??Spell(fallback);
             if(ranged && spell==null)did=variant;
             did=spell?.Definitions[0]??(did!=0?did:variant!=0?variant:fallback);
+            kinds=ranged?DamageKinds.Physical:Elements(variant!=0?variant:did);
+            if(IsHealing(did))kinds|=1u<<22;
         }
         if(!ranged && fx.StartsWith("Action_Monitor_Agent__Feat_") && did!=MeleeModifier.Hate && Skills.Find(did,"")==null)return;
         var name=spell?.Name??(ranged?"Ranged":Skills.Find(did,"")?.Name)??(cast?"Unassigned":fx.Contains("ranged")?"Ranged":"Two-handed melee");
@@ -184,10 +191,30 @@ public sealed partial class Plugin
             var state=me?.InstanceProperties;
             name=BasicMelee((VoK.Sdk.Ddo.Enums.CombatStyle)Id(state,P.CL_CombatStyle),Id(state,P.Feat_IsTwoHandedFighting)>0);
         }
+        if(ranged && name=="Ranged" && Attack(did)?.Style=="Thrown")name="Thrown";
+        // Boosts, shouts and other activations are not attacks.
+        if(!cast && !ranged && name is ("Two-handed melee" or "Melee" or "Unarmed" or "Melee + Hate" or "Whirlwind Attack" or "Trip" or "Sunder"))
+            kinds=DamageKinds.Physical;
+        uint definition=0;
+        string? attackStyle=null;
+        definition=(uint)Id(props,P.Action_ScriptParams_m_didAction);
+        if(kinds!=0)Engage(intended);
+        // Ranged and thrown basic attacks share scripts. The weapon in hand decides.
+        if(kinds==DamageKinds.Physical)attackStyle=AttackStyle(ranged?"Ranged":"Melee",(VoK.Sdk.Ddo.Enums.CombatStyle)Id(me?.InstanceProperties,P.CL_CombatStyle));
         BeginAction(name);
         bool healing=cast && IsHealing(did);
-        if(!run.Saved)run.Action(now,name,did,cast || ranged,healing,intended);
-        if(intended==0 || intended==self || intended==single?.Focus)single?.Action(now,name,did,cast || ranged,healing,intended);
+        if(!run.Saved)run.Action(now,name,did,cast || ranged,healing,intended,kinds,definition,attackStyle);
+        if(intended==0 || intended==self || intended==single?.Focus)single?.Action(now,name,did,cast || ranged,healing,intended,kinds,definition,attackStyle);
+    }
+    void FirstHit(ulong id)
+    {
+        if(single?.Focus==id)single.FirstDamageZone??=zone.ForTarget();
+        if((!zone.IsExplorer && run.Build==null) || single is {Build:null}){
+            Task<RunBuild?>? shared=null;
+            Task<RunBuild?> Capture()=>shared??=CaptureBuild(self,"first_damage");
+            if(!zone.IsExplorer)run.StartBuild(id,Capture);
+            single?.StartBuild(id,Capture);
+        }
     }
     async Task FindTarget(PersonalRun current,ulong id)
     {
@@ -266,6 +293,7 @@ public sealed partial class Plugin
     {
         if(game==null || Now<frameAt)return;
         frameAt=Now+50;
+        StartFeed();
         try {
             var owner=game.GetCurrentCharacterId()??0;
             if(owner==0)return;
@@ -291,6 +319,7 @@ public sealed partial class Plugin
                     previousHp=hp;previousMax=max;
                 }
                 SyncTarget();
+                MergeDamage();
                 FinishTarget();
                 bool finish=run.End is long end && Now-end>850 && lookingUp.Count==0;
                 run.Flush(Now,finish);

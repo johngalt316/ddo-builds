@@ -5,7 +5,27 @@ namespace Unbalanced;
 internal sealed record Breakdown(string Name,long Amount,int Casts,int Hits,Vector4 Tint)
 {
     public double? PerCast=>Casts>0?Amount/(double)Casts:null;
-    public static string Key(Component hit,int group)=>group switch {0=>hit.Action,1=>hit.Kind,_=>hit.Enemy.Name};
+    // Different targets damaged per activation, and damage to each of them. Repeat
+    // hits on one target count once. Null when no hit belongs to an activation.
+    public static (double Targets,double PerTarget)? Spread(IEnumerable<Component> hits,bool raw){
+        var own=hits.Where(x=>x.Cast>0).ToArray();
+        if(own.Length==0)return null;
+        int reached=own.Select(x=>(x.Cast,x.Id)).Distinct().Count();
+        return (reached/(double)own.Select(x=>x.Cast).Distinct().Count(),own.Sum(x=>(long)(raw?x.Raw:x.Loss))/(double)reached);
+    }
+    // Unarmed attacks count as melee.
+    public static string MissRates(IEnumerable<AttackRoll> rolls)=>string.Join("   ",rolls
+        .GroupBy(r=>r.Style=="Unarmed"?"Melee":r.Style).OrderBy(g=>g.Key)
+        .Select(g=>$"{g.Key} {Misses(g)}"));
+    public static string Misses(IEnumerable<AttackRoll> rolls){
+        var all=rolls.ToArray();
+        string Part(Outcome kind,string name){
+            int n=all.Count(r=>r.Outcome==kind);
+            return n==0 && kind!=Outcome.Miss?"":FormattableString.Invariant($", {name} {100d*n/Math.Max(1,all.Length):0.0}%");
+        }
+        return (Part(Outcome.Miss,"miss")+Part(Outcome.Graze,"graze")+Part(Outcome.Dodge,"dodge")+Part(Outcome.NoDamage,"no damage"))[2..]+$" of {all.Length}";
+    }
+    public static string Key(Component hit,int group)=>group switch {0=>hit.Label??hit.Action,1=>hit.Kind,_=>hit.Enemy.Name};
     public static Breakdown[] Rows(Component[] events,int group,bool raw,BarColors colors)=>
         events.GroupBy(x=>Key(x,group)).Select(g=>new Breakdown(g.Key,
             g.Sum(x=>(long)(raw?x.Raw:x.Loss)),g.Where(x=>x.Cast>0).Select(x=>x.Cast).Distinct().Count(),

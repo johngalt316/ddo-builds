@@ -15,12 +15,28 @@ public sealed partial class Plugin
     readonly Dictionary<ulong,long> refreshed=new();
     readonly Dictionary<(ulong,string),Dictionary<string,string>> snapshots=new();
     readonly Dictionary<ulong,object> vitals=new();
+    readonly Dictionary<ulong,object> health=new();
+    long nextPoll;
+    bool TrackHp(ulong id)=>id!=player && (soloTarget==0 || id==soloTarget);
+    void PollTarget(ProbeJournal active)
+    {
+        ulong id;
+        lock(gate){
+            var now=Environment.TickCount64;
+            if(active!=journal || now<nextPoll)return;
+            nextPoll=now+100;
+            id=soloTarget!=0?soloTarget:selected;
+            if(id==0 || id==player || !entities.ContainsKey(id))return;
+        }
+        _=Observe(active,id,"poll");
+    }
     readonly Dictionary<ulong,int> maxima=new();
     readonly HashSet<uint> definitions=new();
     int clipped,entityErrors;
     static readonly JsonSerializerOptions json=new(){NumberHandling=JsonNumberHandling.AllowNamedFloatingPointLiterals};
     void ResetActors()
     {
+        health.Clear();nextPoll=0;
         entities.Clear(); pending.Clear(); refreshed.Clear(); snapshots.Clear(); vitals.Clear(); maxima.Clear(); definitions.Clear();
     }
     Task Write(string kind,Func<object> data)
@@ -68,7 +84,7 @@ public sealed partial class Plugin
 
         events.OnObjectDestroy.AddHandler(id=>{lock(gate)if(!entities.ContainsKey(id))return Task.CompletedTask;return Write("destroy",()=>{
             var actor=Who(id);
-            entities.Remove(id);refreshed.Remove(id);vitals.Remove(id);maxima.Remove(id);
+            entities.Remove(id);refreshed.Remove(id);vitals.Remove(id);maxima.Remove(id);health.Remove(id);
             snapshots.Remove((id,"instance"));snapshots.Remove((id,"detailed"));
             return new {actor};
         });});
@@ -90,6 +106,13 @@ public sealed partial class Plugin
         if(entity.HitPoints_Max is >0 and int max && maxima.GetValueOrDefault(id)!=max){
             maxima[id]=max;
             active.Write("maxHp",new {actor=Who(id),max,did=entity.WeenieId});
+        }
+        if(TrackHp(id) && entity.HitPoints_Max is >0 && entity.HitPoints_Current is int hp){
+            var snapshot=new {hp,max=entity.HitPoints_Max,temp=entity.HitPoints_Temp};
+            if(!snapshot.Equals(health.GetValueOrDefault(id))){
+                health[id]=snapshot;
+                active.Write("targetHp",new {actor=Who(id),hp,snapshot.max,snapshot.temp,reason});
+            }
         }
         if(id!=soloTarget)return;
         var state=new {hp=entity.HitPoints_Current,max=entity.HitPoints_Max,temp=entity.HitPoints_Temp,
@@ -131,9 +154,9 @@ public sealed partial class Plugin
             if(journal!=active || active.Done || game==null)return;
             provider=game;
             if(entities.TryGetValue(id,out entity)){
-                if(id==soloTarget || !maxima.ContainsKey(id))try {Sample(active,id,entity,reason);}catch{entityErrors++;}
-                if(id!=soloTarget && id!=player && maxima.ContainsKey(id))return;
-                if(Environment.TickCount64-refreshed.GetValueOrDefault(id)<250)return;
+                if(TrackHp(id) || !maxima.ContainsKey(id))try {Sample(active,id,entity,reason);}catch{entityErrors++;}
+                if(!TrackHp(id) && id!=player && maxima.ContainsKey(id))return;
+                if(Environment.TickCount64-refreshed.GetValueOrDefault(id)<(id==player?250:100))return;
             }
             if(!pending.Add(id))return;
             refreshed[id]=Environment.TickCount64;
@@ -146,7 +169,7 @@ public sealed partial class Plugin
                 if(entity==null || entity.InstanceId!=id){entityErrors++;return;}
                 if(id!=player && (Id(entity.InstanceProperties,P.Entity_IsPlayer)>0 || Id(entity.WeeniePropertyCollection,P.Entity_IsPlayer)>0))return;
                 entities[id]=entity;
-                if(id==soloTarget || !maxima.ContainsKey(id))Sample(active,id,entity,reason);
+                if(TrackHp(id) || !maxima.ContainsKey(id))Sample(active,id,entity,reason);
                 if(id!=player)return;
                 Snapshot(active,id,"instance",entity.InstanceProperties);
                 Snapshot(active,id,"detailed",entity.DetailedProperties);

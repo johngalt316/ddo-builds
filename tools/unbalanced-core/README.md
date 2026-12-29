@@ -28,9 +28,16 @@ attribution and cannot recover missing source information.
 - `CombatRun` consumes those inputs, deduplicates callbacks, estimates effective
   damage, tracks deaths and assigns nearby actions. Call `Flush` regularly and
   once with `finish: true` after pending target lookups settle.
+- With `Strict` set, `CombatRun` uses the claim queue instead of the nearest action.
+  `Confirm` names the attack behind a hit, `NextHit` queues a buff such as Adrenaline,
+  and `NoDamage` records misses, dodges and absorbed hits in `Rolls`.
+- `DamageMerge` pairs damage scripts with exact combat results before they reach
+  `CombatRun`. The host supplies both and marks the targets the player attacked.
 - `PersonalRun` adds zone, character, party and publication state for the plugin.
   The SDK remains the live source. The timeline and breakdown use the same
   component amounts in each host.
 
-The ability label is an estimate. A delayed hit may be unassigned or credited
-to a more recent cast. Never infer a mantle from its toggle state alone.
+Without `Strict`, the ability label is an estimate. A delayed hit may be unassigned
+or credited to a more recent cast. With it, only confirmed names are certain and
+guesses are labelled (inferred). The [plugin README](../unbalanced-probe/README.md)
+describes the rules. Never infer a mantle from its toggle state alone.

@@ -86,7 +86,9 @@ public sealed partial class Plugin
                 lock(gate){
                     capturing=on;
                     if(on){timer=new();ResetRun();refreshAt=0;}
-                    else {FinishTarget(true);single=null;run.Flush(Now,true);run.End??=Now;run.Partial=true;}
+                    else {
+                        MergeDamage(true);
+                        FinishTarget(true);single=null;run.Flush(Now,true);run.End??=Now;run.Partial=true;}
                 }
             }
             if(Width>Font*(focus?40:29))Next();
@@ -111,6 +113,8 @@ public sealed partial class Plugin
         PersonalRun current;
         Zone location;
         Component[] events;
+        AttackRoll[] rolls;
+        Dictionary<string,double> alive;
         long elapsed,healed;
         string label;
         lock(gate){
@@ -125,6 +129,8 @@ public sealed partial class Plugin
             elapsed=(current.End??now)-(current.Start??now);
             long cutoff=live?(capturing?now:current.End??now)-window*1000L:long.MinValue;
             events=current.Events.Where(x=>x.Time>cutoff).ToArray();
+            rolls=current.Rolls.Where(x=>x.Time>cutoff).ToArray();
+            alive=current.Alive(cutoff,current.End??now);
             healed=current.Gains.Where(x=>x.Time>cutoff).Sum(x=>(long)x.After-x.Before);
             label=current.Focus==0?location.Place:current.Targets.GetValueOrDefault(current.Focus)?.Name??"Single target";
         }
@@ -146,6 +152,7 @@ public sealed partial class Plugin
         }
         double seconds=live?window:Math.Max(.001,elapsed/1000d);
         var total=Stats(events,healed,seconds,overkill);
+        if(rolls.Length>0)Text(Breakdown.MissRates(rolls));
         if(!capturing)Color(Gold,"Capture paused");
         else if(current.End!=null)Color(Mint,current.Focus==0?"Quest complete":"Target defeated");
         else if(current.Start==null)Color(Muted,"Waiting for first action");
@@ -156,11 +163,11 @@ public sealed partial class Plugin
         }
         if(live || !timeline){
             if(!live && Width>Font*21)Next();
-            Grouped(events,total,seconds,overkill);
+            Grouped(events,total,seconds,overkill,rolls,alive);
         }else DrawTimeline(events,current.Start??now,seconds);
 #if DEV
         if(live && diagnostics){
-            ImGui.Separator();Color(Gold,"Recent activity");
+            ImGui.Separator();Text("Damage source: "+FeedStatus);Color(Gold,"Recent activity");
             foreach(var hit in events.TakeLast(5).Reverse())Text($"{hit.Enemy.Name}  ·  {hit.Kind}  {hit.Raw:N0}");
         }
 #endif
@@ -173,7 +180,7 @@ public sealed partial class Plugin
         Color(Muted,$"{events.Length} components   +{Qty(healed)} HP");
         return total;
     }
-    void Grouped(Component[] events,long total,double seconds,bool raw){
+    void Grouped(Component[] events,long total,double seconds,bool raw,AttackRoll[]? rolls=null,Dictionary<string,double>? alive=null){
             ImGui.SetNextItemWidth(Font*8);
             string[] modes=["Ability","Damage type","Target"];
             if(ImGui.BeginCombo("##group",modes[group])){
@@ -181,9 +188,9 @@ public sealed partial class Plugin
                 ImGui.EndCombo();
             }
             ImGui.Separator();
-            DrawRows(events,total,seconds,modes[group],raw);
+            DrawRows(events,total,seconds,modes[group],raw,rolls,group==2?alive:null);
     }
-    void DrawRows(Component[] events,long total,double seconds,string heading,bool overkill){
+    void DrawRows(Component[] events,long total,double seconds,string heading,bool overkill,AttackRoll[]? rolls=null,Dictionary<string,double>? alive=null){
         bool ability=group==0;
         var rows=Breakdown.Rows(events,group,overkill,barColors);
         var draw=ImGui.GetWindowDrawList();
@@ -192,7 +199,7 @@ public sealed partial class Plugin
         var ink=ImGui.GetColorU32(ImGuiCol.Text);
         static float Measure(string text)=>ImGui.CalcTextSize(text).X;
         string Number(double n)=>Qty((long)Math.Round(n));
-        var values=rows.Select(r=>(Damage:Qty(r.Amount),Dps:Number(r.Amount/seconds),
+        var values=rows.Select(r=>(Damage:Qty(r.Amount),Dps:Number(r.Amount/(alive?.GetValueOrDefault(r.Name,1)??seconds)),
             Dpc:r.PerCast is double avg?Number(avg):"—")).ToArray();
         float Column(string title,IEnumerable<string> cells)=>Math.Max(Measure(title),cells.Select(Measure).DefaultIfEmpty().Max())+gap;
         float dps=right-(ability?Column("DPC",values.Select(v=>v.Dpc)):0);
@@ -215,6 +222,9 @@ public sealed partial class Plugin
         if(ImGui.IsItemHovered() && ability){
             ImGui.BeginTooltip();Text("DPS   Damage per second");Text("DPC   Damage per cast");ImGui.EndTooltip();
         }
+        if(alive!=null && ImGui.IsItemHovered()){
+            ImGui.BeginTooltip();Text("DPS   Damage per second alive, from its first damage");ImGui.EndTooltip();
+        }
         if(rows.Length==0)Color(Muted,"No personal damage in this interval.");
         for(int i=0;i<rows.Length;i++){
             var row=rows[i];
@@ -228,7 +238,7 @@ public sealed partial class Plugin
             draw.AddRectFilled(pos,pos+new Vector2(Math.Max(2,f*.19f),height),ImGui.GetColorU32(row.Tint),2);
             float x=f*.47f;
             if(ability){
-                Icon(row.Name,pos+new Vector2(x,.16f*f));
+                Icon(row.Name.Replace(" (inferred)",""),pos+new Vector2(x,.16f*f));
                 x+=f*1.4f;
             }
             float room=(stacked?right:left)-x;
@@ -245,7 +255,14 @@ public sealed partial class Plugin
             if(hovered){
                 ImGui.BeginTooltip();
                 Color(row.Tint,row.Name);
+                if(ability && attackStyles.TryGetValue(row.Name.Replace(" (inferred)",""),out var style))Text(style+" attack");
                 Text($"{row.Amount:N0} damage  /  {row.Hits} components  /  {row.Casts} casts");
+                if(alive?.TryGetValue(row.Name,out var lived)==true)Text($"Alive: {lived:0.0}s");
+                if(ability && Breakdown.Spread(events.Where(x=>row.Name==Breakdown.Key(x,0)),overkill) is {} spread){
+                    Text($"Targets: {spread.Targets:0.0} average");
+                    Text("DPT: "+Number(spread.PerTarget));
+                }
+                if(ability && rolls?.Where(x=>x.Ability==row.Name).ToArray() is {Length:>0} own)Text("Attacks: "+Breakdown.Misses(own));
                 foreach(var g in events.Where(x=>row.Name==Breakdown.Key(x,group)).GroupBy(x=>x.Kind))
                     Text($"{g.Key}   {g.Sum(x=>(long)(overkill?x.Raw:x.Loss)):N0}");
                 ImGui.EndTooltip();
@@ -255,7 +272,7 @@ public sealed partial class Plugin
     void DrawTimeline(Component[] events,long start,double seconds){
         if(events.Length==0){Color(Muted,"Waiting for damage.");return;}
         var history=new DamageHistory();
-        foreach(var hit in events)history.Add(hit.Time-start,"Self",hit.Action,overkill?hit.Raw:hit.Loss);
+        foreach(var hit in events)history.Add(hit.Time-start,"Self",Breakdown.Key(hit,0),overkill?hit.Raw:hit.Loss);
         var chart=history.Snapshot(seconds,true);
         var palette=chart.Series.Select(s=>barColors.For(0,s.Name)).ToArray();
         double peak=Enumerable.Range(0,chart.Count).Max(i=>chart.Series.Sum(s=>chart.Rate(s,i)));
