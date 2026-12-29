@@ -18,7 +18,7 @@ export function Terms() {
             </section>
           );
         })}
-        <Link to="/">Back to the Unbalanced download</Link>
+        <Link to="/">Back to the home page</Link>
       </div>
     </article>
   );

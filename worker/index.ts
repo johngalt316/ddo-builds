@@ -85,30 +85,11 @@ export default {
   },
   async fetch(req: Request, env: Env): Promise<Response> {
     const url = new URL(req.url);
+    // The plugin download is withdrawn for now. Without this, old links would get the SPA page.
     if (url.pathname.startsWith('/downloads/unbalanced/')) {
-      const file = url.pathname.split('/').pop()!;
-      if (file === 'latest.json' || /^Unbalanced_[\d.]+\.zip\.sha256$/.test(file)) {
-        return env.ASSETS.fetch(req);
-      }
-      const version = /^Unbalanced_(\d+\.\d+\.\d+\.\d+)\.zip$/.exec(file)?.[1];
-      if (!version || req.method !== 'POST') {
-        return Response.redirect(new URL('/#download', url).href, 303);
-      }
-      if (req.headers.get('Origin') !== url.origin ||
-          req.headers.get('Content-Type')?.split(';')[0] !== 'application/x-www-form-urlencoded' ||
-          Number(req.headers.get('Content-Length') ?? Infinity) > 128 ||
-          (await req.text()) !== 'agree=' + version) {
-        return new Response('Please review and accept the terms on the download page.', { status: 400 });
-      }
-      const archive = await env.ASSETS.fetch(new URL(url.pathname, url.origin).href);
-      if (!archive.ok || archive.headers.get('Content-Type')?.includes('text/html')) {
-        return Response.redirect(new URL('/#download', url).href, 303);
-      }
-      return new Response(archive.body, { headers: {
-        'Content-Type': 'application/zip',
-        'Content-Disposition': `attachment; filename="${file}"`,
-        'Cache-Control': 'no-store',
-      } });
+      return new Response('The Unbalanced download is not currently available.', {
+        status: 410, headers: { 'Cache-Control': 'no-store' },
+      });
     }
     if (url.pathname==='/api/leaderboard' || url.pathname.startsWith('/api/leaderboard/')) return publicRuns(req,env,url);
     if (url.pathname.startsWith('/api/auth/')) return handleAuth(req,env,url);
