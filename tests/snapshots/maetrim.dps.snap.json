@@ -334,14 +334,14 @@
       "maxCasterLevel": 30,
       "maxTargetCap": 100,
       "casterLevelUsed": 30,
-      "dpc": 935.45,
-      "standaloneDPS": 62.36
+      "dpc": 940.55,
+      "standaloneDPS": 62.7
     }
   ],
   "melee": {
-    "avgPerHit": 1187.78,
+    "avgPerHit": 1193.55,
     "avgBaseDamage": 174.73,
-    "avgScaledDamage": 719.87,
+    "avgScaledDamage": 723.36,
     "critThreatFaces": 4,
     "critChance": 0.2,
     "critMultOnAll": 3,
@@ -349,15 +349,15 @@
     "totalW": 13.35,
     "damageStat": "WIS",
     "damageStatMod": 43,
-    "meleePower": 312,
+    "meleePower": 314,
     "doublestrike": 101,
     "mhAttacksPerMin": 126.5,
     "ohAttacksPerMin": 126.5,
     "effectiveMHPerMin": 254.26,
     "effectiveOHPerMin": 254.26,
     "totalEffectivePerMin": 508.53,
-    "mhDPS": 5033.52,
-    "ohDPS": 5033.52,
-    "totalAutoDPS": 10067.03
+    "mhDPS": 5057.95,
+    "ohDPS": 5057.95,
+    "totalAutoDPS": 10115.9
   }
 }

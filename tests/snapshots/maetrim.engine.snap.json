@@ -1274,7 +1274,7 @@
     }
   },
   "meleePower": {
-    "total": 312,
+    "total": 314,
     "appliedCount": 59,
     "dominatedCount": 0,
     "sources": [
@@ -1306,7 +1306,7 @@
       {
         "source": "[A] Cloak: Dinosaur Bone Cloak → Mythic Power Boost",
         "bonusType": "Mythic",
-        "value": 1
+        "value": 3
       },
       {
         "source": "[A] Goggles: Legendary Karissa's Goggles → Mythic Power Boost",
@@ -1576,7 +1576,7 @@
     ]
   },
   "rangedPower": {
-    "total": 198,
+    "total": 200,
     "appliedCount": 38,
     "dominatedCount": 0,
     "sources": [
@@ -1593,7 +1593,7 @@
       {
         "source": "[A] Cloak: Dinosaur Bone Cloak → Mythic Power Boost",
         "bonusType": "Mythic",
-        "value": 1
+        "value": 3
       },
       {
         "source": "[A] Goggles: Legendary Karissa's Goggles → Mythic Power Boost",
@@ -2858,7 +2858,7 @@
     }
   },
   "universalSpellPower": {
-    "total": 130,
+    "total": 132,
     "appliedCount": 25,
     "dominatedCount": 0,
     "sources": [
@@ -2875,7 +2875,7 @@
       {
         "source": "[A] Cloak: Dinosaur Bone Cloak → Mythic Power Boost",
         "bonusType": "Mythic",
-        "value": 1
+        "value": 3
       },
       {
         "source": "[A] Goggles: Legendary Karissa's Goggles → Mythic Power Boost",
@@ -3003,7 +3003,7 @@
   },
   "spellPowers": {
     "Acid": {
-      "total": 165,
+      "total": 167,
       "appliedCount": 4,
       "dominatedCount": 0,
       "sources": [
@@ -3028,26 +3028,26 @@
         {
           "source": "Universal Spell Power",
           "bonusType": "(untyped)",
-          "value": 130,
+          "value": 132,
           "target": "Acid"
         }
       ]
     },
     "Chaos": {
-      "total": 130,
+      "total": 132,
       "appliedCount": 1,
       "dominatedCount": 0,
       "sources": [
         {
           "source": "Universal Spell Power",
           "bonusType": "(untyped)",
-          "value": 130,
+          "value": 132,
           "target": "Chaos"
         }
       ]
     },
     "Cold": {
-      "total": 145,
+      "total": 147,
       "appliedCount": 2,
       "dominatedCount": 0,
       "sources": [
@@ -3060,13 +3060,13 @@
         {
           "source": "Universal Spell Power",
           "bonusType": "(untyped)",
-          "value": 130,
+          "value": 132,
           "target": "Cold"
         }
       ]
     },
     "Electric": {
-      "total": 160,
+      "total": 162,
       "appliedCount": 3,
       "dominatedCount": 0,
       "sources": [
@@ -3085,26 +3085,26 @@
         {
           "source": "Universal Spell Power",
           "bonusType": "(untyped)",
-          "value": 130,
+          "value": 132,
           "target": "Electric"
         }
       ]
     },
     "Evil": {
-      "total": 130,
+      "total": 132,
       "appliedCount": 1,
       "dominatedCount": 0,
       "sources": [
         {
           "source": "Universal Spell Power",
           "bonusType": "(untyped)",
-          "value": 130,
+          "value": 132,
           "target": "Evil"
         }
       ]
     },
     "Fire": {
-      "total": 160,
+      "total": 162,
       "appliedCount": 3,
       "dominatedCount": 0,
       "sources": [
@@ -3123,13 +3123,13 @@
         {
           "source": "Universal Spell Power",
           "bonusType": "(untyped)",
-          "value": 130,
+          "value": 132,
           "target": "Fire"
         }
       ]
     },
     "Force": {
-      "total": 159,
+      "total": 161,
       "appliedCount": 6,
       "dominatedCount": 0,
       "sources": [
@@ -3166,13 +3166,13 @@
         {
           "source": "Universal Spell Power",
           "bonusType": "(untyped)",
-          "value": 130,
+          "value": 132,
           "target": "Force"
         }
       ]
     },
     "Light/Alignment": {
-      "total": 145,
+      "total": 147,
       "appliedCount": 2,
       "dominatedCount": 0,
       "sources": [
@@ -3185,13 +3185,13 @@
         {
           "source": "Universal Spell Power",
           "bonusType": "(untyped)",
-          "value": 130,
+          "value": 132,
           "target": "Light/Alignment"
         }
       ]
     },
     "Negative": {
-      "total": 255,
+      "total": 257,
       "appliedCount": 4,
       "dominatedCount": 0,
       "sources": [
@@ -3216,13 +3216,13 @@
         {
           "source": "Universal Spell Power",
           "bonusType": "(untyped)",
-          "value": 130,
+          "value": 132,
           "target": "Negative"
         }
       ]
     },
     "Poison": {
-      "total": 145,
+      "total": 147,
       "appliedCount": 2,
       "dominatedCount": 0,
       "sources": [
@@ -3235,13 +3235,13 @@
         {
           "source": "Universal Spell Power",
           "bonusType": "(untyped)",
-          "value": 130,
+          "value": 132,
           "target": "Poison"
         }
       ]
     },
     "Positive": {
-      "total": 344,
+      "total": 346,
       "appliedCount": 12,
       "dominatedCount": 0,
       "sources": [
@@ -3314,13 +3314,13 @@
         {
           "source": "Universal Spell Power",
           "bonusType": "(untyped)",
-          "value": 130,
+          "value": 132,
           "target": "Positive"
         }
       ]
     },
     "Repair": {
-      "total": 194,
+      "total": 196,
       "appliedCount": 2,
       "dominatedCount": 0,
       "sources": [
@@ -3333,13 +3333,13 @@
         {
           "source": "Universal Spell Power",
           "bonusType": "(untyped)",
-          "value": 130,
+          "value": 132,
           "target": "Repair"
         }
       ]
     },
     "Sonic": {
-      "total": 227,
+      "total": 229,
       "appliedCount": 4,
       "dominatedCount": 0,
       "sources": [
@@ -3364,7 +3364,7 @@
         {
           "source": "Universal Spell Power",
           "bonusType": "(untyped)",
-          "value": 130,
+          "value": 132,
           "target": "Sonic"
         }
       ]
