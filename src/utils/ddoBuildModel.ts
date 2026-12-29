@@ -205,7 +205,10 @@ function applyItemBuffPatches(itemName: string, buffs: GearBuff[]): void {
 export interface DDOBuildImport {
   build: Build;
   notes: string;
+  /** Things that were missing, guessed or could not be matched. */
   warnings: string[];
+  /** What was read from the file. Nothing here needs attention. */
+  info: string[];
 }
 
 /**
@@ -236,7 +239,15 @@ export function parseCharacter(character: BuildElement, options?: ParseOptions):
   if (!build) return null;
 
   const warnings: string[] = [];
-  const buildName = textOf(life, 'Name') || 'Imported Build';
+  const info: string[] = [];
+  const lifeName = textOf(life, 'Name');
+  info.push(`Loaded life ${lives.indexOf(life) + 1} of ${lives.length}${lifeName ? ` ("${lifeName}")` : ''}, build ${builds.indexOf(build) + 1} of ${builds.length}.`);
+  if (!lives[activeLifeIdx]) {
+    warnings.push('The life selected in this file no longer exists, so the first life was loaded. In DDOBuilder, select the build you want, save, then import again.');
+  } else if (!builds[activeBuildIdx]) {
+    warnings.push('The build selected in this file no longer exists, so the first build of that life was loaded. In DDOBuilder, select the build you want, save, then import again.');
+  }
+  const buildName = lifeName || 'Imported Build';
 
   // ── Race & Alignment ────────────────────────────────────────────────────────
   const raceName      = textOf(life, 'Race') || 'Human';
@@ -326,7 +337,7 @@ export function parseCharacter(character: BuildElement, options?: ParseOptions):
     }
   }
   if (epicLevels > 0) {
-    warnings.push(`${epicLevels} Epic/Legendary levels detected — heroic classes shown explicitly; epic levels stored as build.epicLevels for HP/CON purposes.`);
+    info.push(`Includes ${epicLevels} epic and legendary levels.`);
   }
 
   let classes: ClassLevel[];
@@ -658,6 +669,7 @@ export function parseCharacter(character: BuildElement, options?: ParseOptions):
   return {
     notes:    textOf(build, 'Notes'),
     warnings,
+    info,
     build: {
       version: 1,
       name:    buildName,

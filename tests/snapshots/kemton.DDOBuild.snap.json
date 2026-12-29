@@ -1,7 +1,9 @@
 {
   "notes": "",
-  "warnings": [
-    "14 Epic/Legendary levels detected — heroic classes shown explicitly; epic levels stored as build.epicLevels for HP/CON purposes."
+  "warnings": [],
+  "info": [
+    "Loaded life 10 of 10 (\"Kemton\"), build 1 of 1.",
+    "Includes 14 epic and legendary levels."
   ],
   "build": {
     "version": 1,

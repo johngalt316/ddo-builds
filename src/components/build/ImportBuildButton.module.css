@@ -1,5 +1,6 @@
 .wrapper {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 0.75rem;
 }
@@ -32,20 +33,17 @@
 }
 .actions { display: flex; justify-content: flex-end; gap: .6rem; }
 
-.success {
-  font-size: 0.8rem;
-  color: #5cb85c;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  max-width: 280px;
-}
-
-.error {
-  font-size: 0.8rem;
-  color: #e05555;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  max-width: 280px;
+.report { display: flex; align-items: center; gap: .4rem; font-size: .8rem; }
+.success { color: #5cb85c; }
+.warning { color: var(--color-gold-light); }
+.error { color: #e05555; }
+.file { color: var(--color-text-muted); overflow-wrap: anywhere; }
+.list {
+  max-height: 42vh;
+  overflow: auto;
+  margin: .7rem 0;
+  padding: .75rem .75rem .75rem 1.75rem;
+  background: var(--color-bg);
+  line-height: 1.55;
+  overflow-wrap: anywhere;
 }

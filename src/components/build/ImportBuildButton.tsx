@@ -1,5 +1,5 @@
 import { useRef, useState, useMemo } from 'react';
-import { parseDDOBuildFile, type DDOBuildImport } from '@/utils/ddoBuildParser';
+import { explainBuildFileError, parseDDOBuildFile, type DDOBuildImport } from '@/utils/ddoBuildParser';
 import { itemRecordToGearItem, loadItemsForSlot } from '@/utils/itemCatalog';
 import { useBuildStore } from '@/store/buildStore';
 import { useGameDataStore } from '@/store/gameDataStore';
@@ -7,14 +7,17 @@ import { nameToId, skillNameToId } from '@/utils/classAdapter';
 import { Button } from '@/components/ui/Button';
 import styles from './ImportBuildButton.module.css';
 
-type Status = 'idle' | 'success' | 'error';
+type Report = { status: 'success' | 'warning' | 'error'; message: string; file: string; warnings: string[]; info: string[] };
 
 export function ImportBuildButton() {
   const inputRef = useRef<HTMLInputElement>(null);
   const setBuild = useBuildStore(s => s.setBuild);
   const classes  = useGameDataStore(s => s.classes);
-  const [status, setStatus] = useState<Status>('idle');
-  const [message, setMessage] = useState('');
+  const [report, setReport] = useState<Report | null>(null);
+  const [showDetails, setShowDetails] = useState(false);
+  const [copied, setCopied] = useState(false);
+  const fileName = useRef('');
+  const details = useRef<HTMLDialogElement>(null);
   const [draft, setDraft] = useState<DDOBuildImport | null>(null);
   const dialog = useRef<HTMLDialogElement>(null);
 
@@ -38,16 +41,26 @@ export function ImportBuildButton() {
     // Reset so the same file can be re-imported
     e.target.value = '';
 
-    await readBuild(await file.text());
+    fileName.current = file.name;
+    setReport(null);
+    setCopied(false);
+    try {
+      await readBuild(await file.text());
+    } catch (error) {
+      fail(`Something went wrong while reading this file: ${error instanceof Error ? error.message : String(error)}`);
+    }
+  }
+
+  function fail(reason: string) {
+    setReport({ status: 'error', message: 'Could not import this file.', file: fileName.current, warnings: [reason], info: [] });
+    setShowDetails(true);
   }
 
   async function readBuild(text:string){
     const result = parseDDOBuildFile(text, { classSkillsByClassId });
 
     if (!result) {
-      setStatus('error');
-      setMessage('Could not parse file — make sure it is a valid .DDOBuild file.');
-      setTimeout(() => setStatus('idle'), 4000);
+      fail(explainBuildFileError(text));
       return;
     }
 
@@ -87,14 +100,24 @@ export function ImportBuildButton() {
       }),
     };
     setBuild(buildToSet);
-    setStatus('success');
+    const count = result.warnings.length;
+    setReport({
+      status: count ? 'warning' : 'success',
+      message: count ? `Imported with ${count} warning${count === 1 ? '' : 's'}.` : `Imported "${result.build.name}".`,
+      file: fileName.current,
+      warnings: result.warnings,
+      info: result.info,
+    });
+  }
 
-    if (result.warnings.length > 0) {
-      setMessage(`Imported with ${result.warnings.length} warning(s): ${result.warnings[0]}`);
-    } else {
-      setMessage(`"${result.build.name}" imported successfully.`);
+  async function copyDetails(r: Report) {
+    const text = [`File: ${r.file}`, r.message, ...r.warnings.map(w => `- ${w}`), ...r.info].join('\n');
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopied(true);
+    } catch {
+      setCopied(false);
     }
-    setTimeout(() => setStatus('idle'), 4000);
   }
 
   return (
@@ -131,10 +154,34 @@ export function ImportBuildButton() {
           </div>
         </dialog>
       )}
-      {status !== 'idle' && (
-        <span className={status === 'error' ? styles.error : styles.success}>
-          {message}
+      {report && (
+        <span className={styles.report}>
+          <span role="status" className={styles[report.status]}>{report.message}</span>
+          <Button variant="secondary" size="sm" onClick={() => setShowDetails(true)}>Details</Button>
+          <Button variant="ghost" size="sm" aria-label="Dismiss import message" onClick={() => setReport(null)}>✕</Button>
         </span>
+      )}
+      {report && showDetails && (
+        <dialog
+          ref={el => {
+            details.current = el;
+            if (el && !el.open) el.showModal();
+          }}
+          aria-label="Import details"
+          className={styles.review}
+          onClose={() => setShowDetails(false)}
+        >
+          <h2>{report.message}</h2>
+          <p className={styles.file}>{report.file}</p>
+          {report.warnings.length > 0 && (
+            <ul className={styles.list}>{report.warnings.map((w, i) => <li key={i}>{w}</li>)}</ul>
+          )}
+          {report.info.map(line => <p key={line}>{line}</p>)}
+          <div className={styles.actions}>
+            <Button onClick={() => copyDetails(report)}>{copied ? 'Copied' : 'Copy details'}</Button>
+            <Button variant="primary" onClick={() => details.current?.close()}>Close</Button>
+          </div>
+        </dialog>
       )}
     </div>
   );
