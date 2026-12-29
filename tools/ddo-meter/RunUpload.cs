@@ -122,6 +122,19 @@ internal sealed class UploadSegment(bool focused, Func<long>? clock=null)
         Gains+=after-before;
         Event(new {seq=++seq,ms=Ms,kind="hp_gain",recipient="self",before,after});
     }
+    static double Round(float n)=>Math.Round(n,2);
+    public void Move(uint block,int room,System.Numerics.Vector3 at,float? heading)
+    {
+        if(Waiting || Finished)return;
+        int? facing=heading is float h?((int)MathF.Round(h)%360+360)%360:null;
+        Event(new {seq=++seq,ms=Ms,kind="move",block,room,x=Round(at.X),y=Round(at.Y),z=Round(at.Z),heading=facing});
+    }
+    // The target number matches the damage events. It is null for a monster the player never damaged.
+    public void Death(ulong id,bool damaged,uint targetDid,uint block,int room,System.Numerics.Vector3 at)
+    {
+        if(Waiting || Finished)return;
+        Event(new {seq=++seq,ms=Ms,kind="death",target=damaged?Target(id):(int?)null,targetDid=Id(targetDid),block,room,x=Round(at.X),y=Round(at.Y),z=Round(at.Z)});
+    }
     public long Damage=>fight.Loss;
     public bool Active=>fight.Drops>0;
     public void Add(Drop d,ulong id,uint targetDid=0,uint flags=0)

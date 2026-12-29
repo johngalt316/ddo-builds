@@ -55,13 +55,33 @@ export function validatePart(events:unknown): asserts events is unknown[] {
         && validAction(action,abilityDid) && (abilityDid===null||int(abilityDid)));
       continue;
     }
-    if ((event as {kind?:unknown}|null)?.kind!=='observed_loss') { validateEvent(event); continue; }
+    const kind=(event as {kind?:unknown}|null)?.kind;
+    if (kind==='move') {
+      fields(event,'seq ms kind block room x y z heading');
+      validatePlace(event);
+      check(event.heading===null || int(event.heading,0,359));
+      continue;
+    }
+    if (kind==='death') {
+      fields(event,'seq ms kind target targetDid block room x y z');
+      validatePlace(event);
+      check((event.target===null || int(event.target,1,50000)) && (event.targetDid===null || int(event.targetDid)));
+      continue;
+    }
+    if (kind!=='observed_loss') { validateEvent(event); continue; }
     fields(event,'seq ms kind target before after cast actor action abilityDid');
     const {seq,ms,target,before,after,cast,actor,action,abilityDid}=event;
     check(int(seq,1,1000000) && int(ms,0,86400000) && int(target,1,50000) && int(before) && int(after,-2147483648,before-1));
     check((cast===null || int(cast,1,50000)) && (actor===null || int(actor,1,1024)) &&
       (action===null || validAction(action,abilityDid)) && (abilityDid===null || int(abilityDid)));
   }
+}
+
+// Positions use the game's dungeon block and room numbers. Only definition IDs describe monsters.
+function validatePlace(e:Record<string,unknown>) {
+  const near=(n:unknown)=>typeof n==='number' && Number.isFinite(n) && Math.abs(n)<=100000;
+  check(int(e.seq,1,1000000) && int(e.ms,0,86400000) && int(e.block,0x80200000,0x802fffff) && int(e.room,0,65535)
+    && near(e.x) && near(e.y) && near(e.z));
 }
 
 function validateEvent(e:unknown) {

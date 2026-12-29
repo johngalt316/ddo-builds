@@ -10,7 +10,7 @@ Game rules and account risks
 Unbalanced is independent of Standing Stone Games and Daybreak Game Company. Neither company sponsors or endorses it. You are responsible for checking and following the game's current rules on third-party software. The developers cannot guarantee that using the plugin will be permitted or that your game account will be free from restrictions, suspension or termination.
 
 Sharing your data
-You can record and replay locally without an account. Uploading a run makes your character name, build and replay public. Review what you share before uploading.
+You can record and replay locally without an account. Uploading a run makes your character name, build and replay public. The replay includes where you moved and where monsters died. Review what you share before uploading.
 
 No warranty
 To the fullest extent permitted by applicable law, the developers and contributors provide Unbalanced “as is” and “as available” without express or implied warranties, including merchantability, fitness for a particular purpose and noninfringement. They do not guarantee accuracy, security, uninterrupted operation or compatibility.

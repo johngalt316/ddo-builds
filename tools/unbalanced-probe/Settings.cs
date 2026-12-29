@@ -208,7 +208,7 @@ public sealed partial class Plugin
                 Color(Gold,attached.CharacterName+" · Build snapshot");
                 Text("DDO Builds account @"+loginName);
                 Text("Build captured "+attached.CapturedAt.ToLocalTime().ToString("MMM d, yyyy h:mm tt"));
-                Text("Publish to the DDOBuilds leaderboard? Anyone can view this character’s name, server, build, combat summary and full replay.");
+                Text("Publish to the DDOBuilds leaderboard? Anyone can view this character’s name, server, build, combat summary and full replay, including where you moved and where monsters died.");
                 Text("The build can include gear, feats, enhancements and past lives. Uses one upload slot. Limit 4 MiB compressed. DPS excludes overkill.");
                 ImGui.PopTextWrapPos();
                 if(ImGui.Button("Publish trace and build")){

@@ -22,6 +22,15 @@ test('dynamic spell keys require the matching numeric definition',()=>{
   expect(()=>validatePart([{...hit,action:'arbitrary'}])).toThrow();
 });
 
+test('movement and monster deaths accept only bounded positions and numeric IDs',()=>{
+  const move={seq:1,ms:0,kind:'move',block:0x80215802,room:470,x:44.6,y:42.2,z:-234.1,heading:90};
+  const death={seq:2,ms:900,kind:'death',target:3,targetDid:1879305023,block:0x80215802,room:470,x:40,y:41.5,z:-234.1};
+  validatePart([move,{...move,heading:null},death,{...death,target:null,targetDid:null}]);
+  for(const bad of [{...move,heading:360},{...move,block:1},{...move,room:70000},{...move,x:'44'},{...move,z:1e9},{...move,name:'Player'},
+    {...death,name:'Kobold'},{...death,target:0},{...death,targetDid:'kobold'},{...death,y:null}])
+    expect(()=>validatePart([bad])).toThrow();
+});
+
 test('recompute attribution and reject unsupported inputs',()=>{
   expect(parseRun(sample)).toMatchObject({total:400,self:350,unknown:50,gains:80});
   expect(parseRun(focused).self).toBe(350);

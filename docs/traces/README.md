@@ -184,6 +184,9 @@ The existing single POST remains limited to 4 MiB and 50,000 events.
    The server checks totals against ability rows. These are client claims.
    The replay may include observed_loss with before/after HP, actor, action,
    abilityDid and cast, with nulls where attribution is uncertain.
+   It may also include move events (block, room, x, y, z, heading) and death events
+   (target, targetDid, block, room, x, y, z). Heading is 0 to 359 or null. Block is the
+   game's 0x802RXXYY dungeon block. These do not affect scores.
    GET /api/runs/{id}/summary reads D1 only. GET /api/runs/{id} streams
    the detailed replay from R2. The manifest limit is 640 KiB, including up to 256 KiB of build XML.
    Save the returned uploadId. One active session per account lasts 24 hours.

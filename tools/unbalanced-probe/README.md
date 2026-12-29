@@ -1,6 +1,6 @@
 # Unbalanced for Dungeon Helper 5
 
-Unbalanced 0.18.0 uses SDK 5.4.1. Local Reload activates the signed replacement.
+Unbalanced 0.19.0 uses SDK 5.4.1. Local Reload activates the signed replacement.
 Build `Unbalanced.csproj` from this directory in a full checkout. It also
 compiles shared code from [ddo-meter](../ddo-meter/) and embeds the repository's
 gear catalogs and icons. The website and Worker do not need to be running.
@@ -22,6 +22,15 @@ build, summary and replay before sending. Earlier recordings can attach the
 current build for that upload only. This is labeled attached_later and never
 replaces a recorded snapshot. Publishing makes the name, build, summary and replay public. Account management stays private.
 Deploy the matching Worker before uploading these runs.
+
+## Movement and monster deaths
+
+Instance runs record the player's position up to five times a second, and the position of every monster
+that dies nearby. Positions use the game's dungeon block and room numbers. Other players are never
+recorded. Towns, explorer areas and single target traces have no path.
+The local archive holds path.json with monster names for the [dungeon viewer](../dungeon-viewer/).
+Uploads carry the same points as move and death events with numeric IDs only, and are public like the
+rest of the replay. Deploy the matching Worker first, because older ones reject these events.
 
 ## .DDOBuild compatibility
 

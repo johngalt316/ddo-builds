@@ -30,7 +30,7 @@ public sealed partial class Plugin
         if(single?.End!=null && self!=0)FinishTarget(true);
         single=null;
         run=new(){Partial=timer.Start!=null
-            ,Strict=true
+            ,Strict=true,Path=run.Path.Since(arrivedAt)
         };
         merge.Clear();
         lookingUp.Clear();partyCheck=0;
@@ -73,6 +73,7 @@ public sealed partial class Plugin
         lock(gate){
             if(entering){pendingReport=null;timer.Portal();}
             else {
+                if(timer.Loading || !timer.Waiting)arrivedAt=Now;
                 timer.Area();
                 if(map.HasValue)liveArea=map.Value;
                 refreshAt=Now+400;
@@ -119,6 +120,7 @@ public sealed partial class Plugin
         if(fx=="SL_OnDeath"){
             // On a quick kill this can arrive just before the first damage.
             if(!run.Saved && id!=self)run.Death(id,now);
+            TrackDeath(id,now);
             if(single?.Focus==id){
                 single.Start??=now;
                 single.Death(id,now);
@@ -309,6 +311,7 @@ public sealed partial class Plugin
                 }
                 if(!capturing)return;
                 CheckParty();
+                TrackPosition();
                 if(me?.Position is {} position && (timer.Waiting || timer.Quest!=0 && timer.Start==null)){
                     timer.Move(Now,position);
                     if(run.Focus==0 && timer.Start!=null && run.Start==null){run.Start=timer.Start;run.Partial=timer.Partial;}
@@ -351,6 +354,9 @@ public sealed partial class Plugin
         var build=gameBuild;
         var at=DateTime.UtcNow;var now=Now;
         var snapshot=current.Build;
+        byte[]? path=null;
+        try{if(current.Focus==0)path=current.Path.Save(location.QuestId,location.Quest,current.Start!.Value,current.End!.Value,current.Hurt.ContainsKey);}
+        catch{ /* The path is optional. */ }
         _=Task.Run(async ()=>{
             try {
                 var data=current.Snapshot(location,Version,build,now);
@@ -359,7 +365,7 @@ public sealed partial class Plugin
                 var target=current.Focus!=0;
                 var label=(target?current.Targets[current.Focus].Name:location.Place)+(location.Difficulty=="Unknown"?"":" · "+location.Difficulty);
                 var info=new Completion(data.Id,at,target?"Target":"Instance",label,current.End!.Value-current.Start!.Value,current.Events.Sum(x=>(long)x.Loss));
-                info=info with {World=location.World,CharacterName=data.Build?.CharacterName??location.CharacterName};
+                info=info with {World=location.World,CharacterName=data.Build?.CharacterName??location.CharacterName,Path=path};
                 if(!target)info=info with {Participation=current.Group.Value};
                 history.Remember(info,data,persist);
                 note="Completed "+label+(data.Build==null?" · Build unavailable":"");

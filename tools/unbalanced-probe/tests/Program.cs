@@ -141,6 +141,56 @@ if(restarted.List().Length!=1)throw new Exception("Premature expiry");
 restarted.SetRetention(30);restarted.Prune(moment);
 if(restarted.List().Length!=0 || !File.Exists(extraFile))throw new Exception("Archive cleanup scope");
 Console.WriteLine("PASS default retention, permanent after restart, 60 and 30 day cleanup and unrelated files");
+ILocation Place(float x,float y,float z,uint raw=0x00010182)=>Proxy.Mock<ILocation>(("get_Position",(System.Numerics.Vector3?)new System.Numerics.Vector3(x,y,z)),
+    ("get_LandblockRaw",raw),("get_LandblockX",(byte)0x82),("get_LandblockY",(byte)1),("get_Region",(byte)2),("get_CellId",(ushort)181));
+var walked=new RunPath();
+if(RunPath.Read(Place(1,2,3),90) is not {Block:0x80228201,Room:181,Heading:90f} || RunPath.Read(Place(1,2,3,uint.MaxValue))!=null ||
+    RunPath.Read(Place(float.NaN,2,3))!=null || RunPath.Read(null)!=null)throw new Exception("Path location");
+walked.Move(100,RunPath.Read(Place(0,0,0),0));
+var arrived=walked.Since(1000);
+arrived.Move(1000,RunPath.Read(Place(1,0,0),0));
+for(int t=1200;t<2000;t+=200)arrived.Move(t,RunPath.Read(Place(1,0,0),359));
+arrived.Move(2000,RunPath.Read(Place(2,0,0),359));
+arrived.Move(5000,RunPath.Read(Place(9,0,0),0));
+arrived.Death(new(1500,7,55,"Kobold",RunPath.Read(Place(4,5,6))!.Value));
+arrived.Death(new(1600,7,55,"Kobold",RunPath.Read(Place(8,8,8))!.Value));
+arrived.Death(new(9000,8,55,"Too late",RunPath.Read(Place(8,8,8))!.Value));
+var pathJson=arrived.Save(123,"Quest",1200,4000,id=>id==7)!;
+using(var track=JsonDocument.Parse(pathJson)){
+    var steps=track.RootElement.GetProperty("steps").EnumerateArray().Select(x=>(x[0].GetInt64(),x[3].GetDouble())).ToArray();
+    var fallen=track.RootElement.GetProperty("deaths").EnumerateArray().ToArray();
+    if(!steps.SequenceEqual([(0L,1d),(600L,1d),(800L,2d)]) || fallen.Length!=1 || fallen[0].GetProperty("ms").GetInt32()!=300 ||
+        fallen[0].GetProperty("x").GetDouble()!=4 || !fallen[0].GetProperty("damagedByYou").GetBoolean())
+        throw new Exception("Path timing: "+System.Text.Encoding.UTF8.GetString(pathJson));
+}
+if(new RunPath().Save(1,"Quest",0,1,_=>false)!=null)throw new Exception("Empty path saved");
+var pathFolder=Path.Combine(AppContext.BaseDirectory,"archive",Guid.NewGuid().ToString("N"));
+var pathStore=new DdoMeter.CompletionStore(pathFolder);
+pathStore.Write(entry with {Id=enriched.Id,Path=pathJson},enriched);
+using(var zip=System.IO.Compression.ZipFile.OpenRead(Directory.GetFiles(pathFolder,"*.zip").Single())){
+    string Entry(string name){using var r=new StreamReader(zip.GetEntry(name)!.Open());return r.ReadToEnd();}
+    if(Entry("path.json")!=System.Text.Encoding.UTF8.GetString(pathJson) || Entry("run.json").Contains("path.v1") || Entry("info.json").Contains("Path"))
+        throw new Exception("Path archive");
+}
+var pathLoaded=pathStore.Load(enriched.Id);
+if((pathLoaded.Manifest()+string.Concat(pathLoaded.Parts.Select(System.Text.Encoding.UTF8.GetString))).Contains("path.v1"))throw new Exception("Named local path entered upload");
+var routed=new PersonalRun{Start=1200,End=4000,Path=arrived};
+routed.Targets[7]=new(55,"Kobold",50);
+routed.Damage(new(1400,7,(uint)FX.OnDamage,1,.5f,0));routed.Flush(9000,true);
+var routedZone=new DdoMeter.Zone(10,"Area",123,"Quest","Heroic R1",new(){{"Fighter",8}},8);
+var routedSnap=routed.Snapshot(routedZone,"0.19.0","8200.0054.7019.4009",4900);
+var routedText=string.Concat(routedSnap.Parts.Select(System.Text.Encoding.UTF8.GetString));
+using(var trace=JsonDocument.Parse(routedText)){
+    var routedRows=trace.RootElement.EnumerateArray().ToArray();
+    var kinds=string.Join(",",routedRows.Select(x=>x.GetProperty("kind").GetString()));
+    var death=routedRows.Single(x=>x.GetProperty("kind").GetString()=="death");
+    if(!kinds.EndsWith("component,death,move,move") || !kinds.StartsWith("move,") || death.GetProperty("ms").GetInt32()!=300 || death.GetProperty("target").GetInt32()!=1 ||
+        !routedRows.Select((x,i)=>x.GetProperty("seq").GetInt32()==i+1).All(x=>x) || routedText.Contains("Kobold") || routedRows[0].GetProperty("block").GetUInt32()!=0x80228201)
+        throw new Exception("Path events: "+routedText);
+}
+if(new LocalReplay(routedSnap).Duration!=2800)throw new Exception("Replay with a path");
+File.WriteAllText(Path.Combine(AppContext.BaseDirectory,"path-run.json"),routedText);
+Console.WriteLine("PASS player path, standing still, monster deaths, local archive and upload events without names");
 var colors=new BarColors();
 var ability=Breakdown.Rows(fight.Events.ToArray(),0,false,colors).Single();
 var extra=fight.Events.First() with {Action="Trip",Cast=0,Loss=1000,Enemy=new(10,"Kobold",1200)};

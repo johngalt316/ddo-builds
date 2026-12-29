@@ -8,6 +8,10 @@ internal record Completion(Guid Id,DateTime At,string Type,string Place,long Dur
     public string? CharacterName {get;init;}
     public string? World {get;init;}
     public string? Participation {get;init;}
+    // Movement and kills with monster names for the local 3D viewer, stored as path.json.
+    // Uploads carry the same points as trace events, without names.
+    [System.Text.Json.Serialization.JsonIgnore]
+    public byte[]? Path {get;init;}
     public string TimeText=>At.ToLocalTime().ToString("MMM d, HH:mm:ss");
     public string Elapsed=>TimeSpan.FromMilliseconds(Duration).ToString(@"h\:mm\:ss\.fff");
 }
@@ -112,6 +116,10 @@ internal sealed class CompletionStore(string folder)
                 if(data.Build!=null){
                     using var writer=new StreamWriter(zip.CreateEntry("build.DDOBuild").Open());
                     writer.Write(data.Build.Xml);
+                }
+                if(info.Path!=null){
+                    using var s=zip.CreateEntry("path.json").Open();
+                    s.Write(info.Path);
                 }
                 for(int i=0;i<data.Parts.Length;i++){
                     using var s=zip.CreateEntry($"{i}.json",CompressionLevel.Fastest).Open();

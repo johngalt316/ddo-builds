@@ -7,6 +7,7 @@ internal sealed class PersonalRun : CombatRun
 {
     public readonly Participation Group=new();
     public Zone? FirstDamageZone;
+    public RunPath Path {get;init;}=new();
     public void PruneLive(long now,ulong keep)=>Prune(now,keep,LiveWindow.MaxMs);
     public Task<RunBuild?>? Build;
     public void StartBuild(ulong id,Func<Task<RunBuild?>> capture){
@@ -24,22 +25,27 @@ internal sealed class PersonalRun : CombatRun
         segment.FirstAction();
         segment.SetStartUtc(DateTime.UtcNow.AddMilliseconds(time-now));
         var ordered=Events.OrderBy(e=>e.Time);
-        int gain=0;
-        void AddGains(long until){
-            while(gain<Gains.Count && Gains[gain].Time<=until){
-                var heal=Gains[gain++];
-                time=Math.Clamp(heal.Time,time,stop);
-                segment.Gain(heal.Before,heal.After);
+        // Heals, movement and deaths go between the hits in time order.
+        var (steps,deaths)=Focus==0?Path.Between(time,stop):([],[]);
+        var others=Gains.Select(x=>(x.Time,Write:(Action)(()=>segment.Gain(x.Before,x.After))))
+            .Concat(steps.Select(x=>(x.Time,Write:(Action)(()=>segment.Move(x.Spot.Block,x.Spot.Room,x.Spot.At,x.Spot.Heading)))))
+            .Concat(deaths.Select(x=>(x.Time,Write:(Action)(()=>segment.Death(x.Id,Hurt.ContainsKey(x.Id),x.Did,x.Spot.Block,x.Spot.Room,x.Spot.At)))))
+            .OrderBy(x=>x.Time).ToArray();
+        int next=0;
+        void AddOthers(long until){
+            while(next<others.Length && others[next].Time<=until){
+                time=Math.Clamp(others[next].Time,time,stop);
+                others[next++].Write();
             }
         }
         foreach(var e in ordered){
-            AddGains(e.Time);
+            AddOthers(e.Time);
             time=Math.Clamp(e.Time,time,stop);
             var action=UploadSegment.ActionKey(e.Action)!=null?e.Action:e.Ability!=0?"ability_"+e.Ability:"Unassigned";
             segment.Signal(e.Id,"Self",e.Fx,0,e.Cast,action,e.Ability);
             segment.Add(new(time,e.Loss,new Attack("Self",action),e.Raw-e.Loss,e.Ability,e.Cast,e.Loss),e.Id,e.Enemy.Did,e.Flags);
         }
-        AddGains(stop);
+        AddOthers(stop+850);
         time=stop;
         if(Focus!=0)segment.TargetDied();else segment.QuestComplete();
         return segment.Snapshot(zone,version,build);
