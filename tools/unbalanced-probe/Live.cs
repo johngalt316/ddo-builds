@@ -199,7 +199,7 @@ public sealed partial class Plugin
             var did=entity.WeenieId??0;
             // Only use a static creature definition. No other character's live name.
             var title=reader?.Name(did,P.Name)??"Target";
-            lock(gate)if(current==run)current.Targets[id]=new(did,title,entity.HitPoints_Max!.Value);
+            lock(gate)if(current==run)current.Target(id,new(did,title,entity.HitPoints_Max!.Value));
         }catch{ /* A despawned target can no longer supply a reliable scale. */ }
         finally{lock(gate)if(current==run)lookingUp.Remove(id);}
     }

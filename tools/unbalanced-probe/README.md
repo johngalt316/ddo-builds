@@ -43,6 +43,9 @@ when needed and always returns to review before publication.
 
 ## Build and distribution
 
+The [combat core](../unbalanced-core/) is compiled into the plugin. Its standalone
+runner exercises the damage calculations and saved replays without Dungeon Helper.
+
 Keep signing material outside the repository. Use .NET 10 and PowerShell 7.
 The website and signed archive share `TERMS.txt`. Keep each heading and its
 paragraph together, with blank lines between sections. Package a new release

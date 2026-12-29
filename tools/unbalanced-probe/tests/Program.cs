@@ -8,6 +8,8 @@ using VoK.Sdk.Properties;
 using P=VoK.Sdk.Enums.DdoProperty;
 using Unbalanced;
 
+for(int bit=0;bit<32;bit++)
+    if(DamageKinds.Names[bit]!=((DamageType)(bit+1)).ToString())throw new Exception($"Damage flag {bit} changed");
 var druidTest=new DdoMeter.CharacterSnapshot();
 foreach(var (field,value) in new Dictionary<string,int>{
     ["Character_DruidLevel"]=20,["Character_TotalLevel"]=34,["Feat_Race_Shifter_Traits"]=1,

@@ -1,0 +1,8 @@
+<Project>
+  <!-- Compile into each host so Dungeon Helper still loads one signed assembly. -->
+  <ItemGroup>
+    <Compile Include="$(MSBuildThisFileDirectory)*.cs" Link="Core/%(Filename)%(Extension)" />
+    <Compile Include="$(MSBuildThisFileDirectory)../ddo-meter/Display/Timeline.cs" Link="Core/Timeline.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)../ddo-meter/TraceParts.cs" Link="Core/TraceParts.cs" />
+  </ItemGroup>
+</Project>

@@ -23,12 +23,13 @@
     <Compile Include="../ddo-meter/ProbeJournal.cs" Condition="'$(DEV)'=='true'" />
     <Compile Remove="Diagnostics.cs;FullCapture.cs" Condition="'$(DEV)'!='true'" />
     <InternalsVisibleTo Include="Unbalanced.Tests" />
-    <Compile Include="../ddo-meter/BuildExport.cs;../ddo-meter/Equipment.cs;../ddo-meter/CharacterSnapshot.cs;../ddo-meter/MeterConnection.cs;../ddo-meter/RunUpload.cs;../ddo-meter/Completions.cs;../ddo-meter/Meter.cs;../ddo-meter/Instance.cs;../ddo-meter/Display/Skills.cs;../ddo-meter/Display/Timeline.cs;../ddo-meter/TracePlayback.cs" />
+    <Compile Include="../ddo-meter/BuildExport.cs;../ddo-meter/Equipment.cs;../ddo-meter/CharacterSnapshot.cs;../ddo-meter/MeterConnection.cs;../ddo-meter/RunUpload.cs;../ddo-meter/Completions.cs;../ddo-meter/Meter.cs;../ddo-meter/Instance.cs;../ddo-meter/Display/Skills.cs;../ddo-meter/TracePlayback.cs" />
     <EmbeddedResource Include="../../src/utils/socketCatalog.json;../../src/utils/gearAliases.json;../../src/utils/mythicEffects.json;../../src/utils/reaperBonuses.json" LogicalName="%(Filename).json" />
     <EmbeddedResource Include="../ddo-meter/BuildCatalog.json" LogicalName="BuildCatalog.json" />
     <EmbeddedResource Include="../../public/data/items/by-slot/*.json" LogicalName="Gear.%(Filename).json" />
     <Compile Remove="tests/**/*.cs" />
     <EmbeddedResource Include="Toolbar.png" LogicalName="Unbalanced.Toolbar.png" />
   </ItemGroup>
+  <Import Project="../unbalanced-core/Core.props" />
   <Import Project="../ddo-meter/Display/Assets.props" />
 </Project>

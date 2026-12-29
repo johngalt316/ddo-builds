@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+  <Import Project="../Core.props" />
+  <ItemGroup>
+    <None Include="../../../public/data/combat-names.en.json" Link="combat-names.en.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../../unbalanced-probe/tests/sea-lions.json" Link="sea-lions.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

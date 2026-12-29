@@ -150,19 +150,8 @@ internal sealed class CompletionStore(string folder)
         lock(gate) if(recent.TryGetValue(id,out var item))return item.Data;
         using var zip=ZipFile.OpenRead(PathFor(id));
         var run=Read<UploadSnapshot>(zip,"run.json");
-        using var doc=JsonDocument.Parse(run.Json);
-        var hashes=doc.RootElement.GetProperty("sha256");
-        if(run.Id!=id || doc.RootElement.GetProperty("header").GetProperty("runId").GetGuid()!=id ||
-            hashes.GetArrayLength() is <1 or >32)throw new InvalidDataException("Invalid trace header.");
-        var parts=new byte[hashes.GetArrayLength()][];
-        for(int i=0;i<parts.Length;i++){
-            var part=zip.GetEntry($"{i}.json");
-            if(part==null || part.Length is <1 or >2097152)throw new InvalidDataException("Missing or oversized trace part.");
-            using var stream=part.Open();
-            stream.ReadExactly(parts[i]=new byte[(int)part.Length]);
-            if(!string.Equals(Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(parts[i])),hashes[i].GetString(),StringComparison.OrdinalIgnoreCase))
-                throw new InvalidDataException("Trace checksum mismatch.");
-        }
+        if(run.Id!=id)throw new InvalidDataException("Invalid trace ID.");
+        var parts=TraceParts.Read(zip,id,run.Json);
         if(run.Build is {} build){
             var file=zip.GetEntry("build.DDOBuild");
             if(file==null || file.Length is <1 or >262144)throw new InvalidDataException("Missing or oversized build.");
