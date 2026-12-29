@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dungeon viewer</title>
+<link rel="stylesheet" href="viewer.css">
+</head>
+<body>
+<canvas id="view" tabindex="0" aria-label="3D dungeon map"></canvas>
+<div id="labels" aria-hidden="true"></div>
+<aside id="panel">
+  <label for="map" class="quiet">Dungeon</label><select id="map"></select>
+  <h1 id="title">Loading…</h1>
+  <p id="summary"></p>
+  <div class="row" role="group" aria-label="Camera">
+    <button id="overview">Overview</button><button id="top">Top down</button><button id="enter">Entrance</button>
+  </div>
+  <div class="row" id="controls" role="group" aria-label="Controls">
+    <button id="orbit" aria-pressed="true">Orbit</button><button id="fly" aria-pressed="false">Fly</button>
+  </div>
+  <p id="hint"></p>
+
+  <h2>Replay a run</h2>
+  <div class="row"><button id="open">Open saved run</button></div><input id="file" type="file" accept=".zip" hidden>
+  <p id="runText" role="status">Runs are in %LOCALAPPDATA%\DdoMeter\Completions. You can also drop one here.</p>
+  <div id="player" hidden>
+    <input id="seek" type="range" min="0" step="50" value="0" aria-label="Time in run">
+    <p><b id="time"></b> · <span id="stats"></span></p>
+    <div class="row"><button id="play">Play</button>
+      <select id="speed" aria-label="Speed"><option value="1">1×</option><option value="2">2×</option><option value="4" selected>4×</option><option value="10">10×</option></select>
+      <button id="closeRun">Close run</button></div>
+    <div class="row" id="views" role="group" aria-label="Replay camera"><button data-view="follow" title="Follow the player from above (V)">Orbit</button><button data-view="eyes" title="See through the player's eyes (V)">FPV</button><button data-view="free" title="Move the camera yourself">Free</button></div>
+    <label id="aheadRow"><input id="ahead" type="checkbox" checked> Show path ahead in FPV</label>
+    <p class="quiet">Press V to switch between Orbit and FPV.</p>
+  </div>
+  <details id="kills" hidden><summary>Monster deaths (<span id="killCount"></span>)</summary><ul id="killList"></ul></details>
+
+  <h2>Route</h2>
+  <label for="from" class="quiet">From</label><select id="from"></select>
+  <label for="to" class="quiet">To</label><select id="to"></select>
+  <div class="row"><button id="find">Show route</button><button id="walk" disabled>Walk it</button><button id="clear" disabled>Clear</button></div>
+  <p id="routeText" role="status"></p>
+
+  <details open><summary>Objectives</summary><ol id="objectives"></ol></details>
+  <details><summary>Find a place or creature</summary>
+    <input id="search" type="search" placeholder="Puzzle, ladder, ooze…" aria-label="Find a marker"><ul id="results"></ul></details>
+  <details open><summary>Height</summary>
+    <label for="cut" class="quiet">Hide above <output id="cutText"></output></label><input id="cut" type="range" step="1">
+    <label for="floor" class="quiet">Hide below <output id="floorText"></output></label><input id="floor" type="range" step="1"></details>
+  <details open><summary>Show</summary><div id="layers"></div></details>
+  <details><summary>Creatures and objects without a position</summary>
+    <p>The game client names these but does not store where they appear.</p><ul id="unplaced"></ul></details>
+</aside>
+<div id="info" hidden><p id="infoText"></p><div class="row"><button id="routeFrom">Route from here</button><button id="routeTo">Route to here</button></div></div>
+<div id="status"></div>
+<script src="vendor/three.min.js"></script>
+<script src="vendor/OrbitControls.js"></script>
+<script src="data/maps.js"></script>
+<script>
+  const slug=(new URLSearchParams(location.search).get('map')||'the-pit').replace(/[^a-z0-9-]/g,'');
+  for(const [id,name] of Object.entries(window.MAPS||{}))document.getElementById('map').add(new Option(name,id,false,id===slug));
+  document.getElementById('map').onchange=e=>location.search='?map='+e.target.value;
+  const data=document.createElement('script');data.src='data/'+slug+'.js';
+  data.onload=()=>{const s=document.createElement('script');s.src='viewer.js';s.onload=()=>{const r=document.createElement('script');r.src='replay.js';document.body.append(r);};document.body.append(s);};
+  data.onerror=()=>{document.getElementById('title').textContent='No map data';document.getElementById('summary').textContent='Run the exporter first. See README.md.';};
+  document.body.append(data);
+</script>
+</body>
+</html>
