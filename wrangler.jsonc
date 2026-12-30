@@ -20,7 +20,8 @@
     { "binding": "RUN_FILES", "bucket_name": "ddo-traces-production" }
   ],
   "assets": {
-    "run_worker_first": ["/downloads/unbalanced/*"],
+    // With a list here, paths that are not listed never reach the Worker: they get the SPA page.
+    "run_worker_first": ["/api/*", "/downloads/unbalanced/*"],
     "directory": "./dist",
     "not_found_handling": "single-page-application",
     "binding": "ASSETS"
