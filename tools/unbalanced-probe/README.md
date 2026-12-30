@@ -1,6 +1,6 @@
 # Unbalanced for Dungeon Helper 5
 
-Unbalanced 0.22.0 uses SDK 5.4.1. Local Reload activates the signed replacement.
+Unbalanced 0.22.1 uses SDK 5.4.1. Local Reload activates the signed replacement.
 Build `Unbalanced.csproj` from this directory in a full checkout. It also
 compiles shared code from [ddo-meter](../ddo-meter/) and embeds the repository's
 gear catalogs and icons. The website and Worker do not need to be running.

@@ -32,9 +32,13 @@ public sealed partial class Plugin
     volatile bool working;
     string linkCode="";
     public void ImGui_Render(){
+        // Dungeon Helper can call this while the window is hidden, so the check belongs here.
+        if(!WindowVisible)return;
+        bool open=true;
         ImGui.SetNextWindowSize(new Vector2(492,430),ImGuiCond.FirstUseEver);
         ImGui.SetNextWindowSizeConstraints(new Vector2(300,260),new Vector2(4096,4096));
-        var visible=ImGui.Begin("Unbalanced  "+Version+BuildLabel+"###UnbalancedMeter",ImGuiWindowFlags.NoCollapse);
+        var visible=ImGui.Begin("Unbalanced  "+Version+BuildLabel+"###UnbalancedMeter",ref open,ImGuiWindowFlags.NoCollapse);
+        if(!open)WindowVisible=false;
         try{
             if(!visible)return;
             bool focus;lock(gate)focus=single!=null;
