@@ -5,7 +5,7 @@ Build `Unbalanced.csproj` from this directory in a full checkout. It also
 compiles shared code from [ddo-meter](../ddo-meter/) and embeds the repository's
 gear catalogs and icons. The website and Worker do not need to be running.
 This is the published plugin. It records, saves and uploads runs, and builds dungeon maps. It has no damage meter in
-any build, and Bundle.ps1 checks that.
+any build.
 
 Recordings count damage attributed to the active character. An explicit
 damage origin takes precedence over the script source. Amounts come from combat
@@ -74,14 +74,12 @@ Keep signing material outside the repository. Use .NET 10 and PowerShell 7.
 The website and signed archive share `TERMS.txt`. Keep each heading and its
 paragraph together, with blank lines between sections. Package a new release
 when the terms change.
-- `dotnet build -c Release ../unbalanced-maps` creates the map builder. Bundle.ps1 needs it.
+- `dotnet build -c Release ../unbalanced-maps` creates the map builder, which ships with the plugin.
 - `dotnet build -c Release` creates the production DLL without probe code.
 - `dotnet build -c Release -p:DEV=true` creates a separate DEV build in bin/DEV.
 - `dotnet run --project tests -c Release` tests the DEV build.
-- `./Bundle.ps1 -Dev` signs a local test package. The DEV option cannot be used with StageDownload.
-- `./Bundle.ps1 -StageDownload` signs production and stages a versioned ZIP,
-  SHA-256 file and latest.json in public/downloads/unbalanced. Run before
-  building the site. The script does not deploy. Never reuse a published version.
+
+Signing and packaging are done with a private script that is not in this repository. Never reuse a published version.
 
 ## DEV diagnostics
 
