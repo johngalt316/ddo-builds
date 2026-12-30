@@ -59,15 +59,21 @@ export function Home() {
             <Link to="/dungeons">Dungeon maps</Link>
             <Link to="/builder">Open the builder</Link>
           </div>
-          {release && (
+          {release && <>
+              <p className={styles.release}>
+                <strong>Why is there an .exe in the ZIP?</strong>{' '}
+                <code>UnbalancedMaps.exe</code> builds the 3D dungeon maps. It runs only when you choose to generate maps
+                in the plugin. It reads your DDO game files, saves the maps on your PC and makes no network connections.
+                It is separate so that building maps doesn’t make the game stutter, and it closes when the game does.{' '}
+                <a href="https://github.com/johngalt316/ddo-builds/tree/master/tools/unbalanced-maps">View its source</a>.
+              </p>
               <p className={styles.release}>
                 <strong>Use Unbalanced at your own risk.</strong>{' '}
-                It includes a small helper program that builds dungeon maps from your game files.{' '}
                 Chrome may flag this ZIP because it isn’t commonly downloaded.{' '}
                 You can check the <a href={release.url + '.sha256'}>SHA-256 checksum</a>{' '}
                 and review the <a href="https://github.com/johngalt316/ddo-builds/tree/master/tools/unbalanced-probe">plugin source</a>.
               </p>
-          )}
+          </>}
           <p className={styles.release}>Record and replay locally without an account. <Link to="/account">Log in via Discord</Link> to publish your character, build and replay.</p>
         </div>
         <a className={styles.preview} href="/dungeon-replay.jpg"
