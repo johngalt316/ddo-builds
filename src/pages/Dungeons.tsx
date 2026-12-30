@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type DragEvent } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { Button } from '@/components/ui/Button';
 import {
   canRemember, forgetFolder, fromFiles, fromHandle, listRuns, loadMap, mapFor, openLibrary, pickFolder, readRun, rememberFolder, rememberedFolder,
@@ -174,7 +174,7 @@ export function Dungeons() {
           <li>Connect the <strong>Unbalanced</strong> folder in your Documents. The site can only read it.</li>
         </ol>
         <Button variant="primary" onClick={()=>void choose()}>Connect folder</Button>
-        <p className={s.note}>{canRemember()?'Your browser can remember the folder for later visits.':'This browser cannot remember the folder, so choose it again on each visit. Chrome can remember it.'} The plugin is not available to download at the moment.</p>
+        <p className={s.note}>{canRemember()?'Your browser can remember the folder for later visits.':'This browser cannot remember the folder, so choose it again on each visit. Chrome can remember it.'} Need the plugin? <Link to="/">Download Unbalanced</Link>.</p>
       </>}
     </section>:<>
       <div className={s.actions}>

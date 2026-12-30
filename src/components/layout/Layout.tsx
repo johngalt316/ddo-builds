@@ -7,7 +7,7 @@ export function Layout() {
       <header className={styles.header}>
         <div className={styles.brand}>
           <span className={styles.brandIcon}>⚔️</span>
-          <span className={styles.brandName}>DDO DPS Tracker</span>
+          <span className={styles.brandName}>DDO Replay Tracker</span>
         </div>
         <nav className={styles.nav}>
           <NavLink to="/" end className={({ isActive }) => isActive ? styles.navLinkActive : styles.navLink}>
@@ -31,7 +31,7 @@ export function Layout() {
         <Outlet />
       </main>
       <footer className={styles.footer}>
-        <p>DDO DPS Tracker — a fan-made hobby project. Not affiliated with Standing Stone Games. <NavLink to="/terms">Terms of Use</NavLink></p>
+        <p>DDO Replay Tracker — a fan-made hobby project. Not affiliated with Standing Stone Games. <NavLink to="/terms">Terms of Use</NavLink></p>
         <p className={styles.version} title="Auto-bumped on every push">
           v{__APP_VERSION__} · <code>{__APP_SHA__}</code> · {__APP_COMMIT_DATE__}
         </p>

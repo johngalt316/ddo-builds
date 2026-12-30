@@ -6,6 +6,7 @@
 .intro { margin:.5rem 0 1.6rem; max-width:65ch; }
 .connect { background:var(--color-surface); border:1px solid var(--color-border); border-radius:7px; padding:1.4rem 1.5rem; max-width:680px; }
 .connect ol { margin:0 0 1.2rem; padding-left:1.3rem; line-height:1.6; }
+.note a { color:var(--color-gold-light); }
 .page .note { margin:1rem 0 0; font-size:.88rem; }
 .actions { display:flex; flex-wrap:wrap; align-items:center; gap:.6rem; margin-bottom:1.2rem; color:#abaac3; }
 .columns { display:grid; grid-template-columns:1.2fr 1fr; gap:2rem; align-items:start; }

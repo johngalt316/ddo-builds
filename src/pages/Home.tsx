@@ -1,7 +1,17 @@
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import styles from './Home.module.css';
 
 export function Home() {
+  const [release,setRelease]=useState<{version:string;url:string;bytes:number}>();
+  useEffect(()=>{
+    const controller=new AbortController();
+    fetch('/downloads/unbalanced/latest.json',{signal:controller.signal,cache:'no-store'})
+      .then(r=>r.json()).then(d=>{
+        if(/^\/downloads\/unbalanced\/Unbalanced_[\d.]+\.zip$/.test(d.url))setRelease(d);
+      }).catch(()=>{});
+    return ()=>controller.abort();
+  },[]);
   return (
     <div className={styles.page}>
       <div className={styles.alphaBanner} role="alert">
@@ -23,21 +33,47 @@ export function Home() {
 
       <section className={styles.hero}>
         <div>
-          <h1 className={styles.title}>DDO DPS Tracker</h1>
+          <h1 className={styles.title}>DDO Replay Tracker</h1>
           <p className={styles.subtitle}>
-            Track your damage in <em>Dungeons &amp; Dragons Online</em> with Unbalanced.
-            Replay a fight, inspect the build behind a leaderboard run, or plan your next character.
+            Record your quests in <em>Dungeons &amp; Dragons Online</em> with Unbalanced and replay them in 3D.
+            Watch leaderboard runs, inspect their builds, or plan your next character.
           </p>
+          {release && (
+            <form id="download" className={styles.download} method="post" action={release.url}>
+              <label className={styles.consent}>
+                <input type="checkbox" name="agree" value={release.version} required autoComplete="off" />
+                <span>
+                  I have read and agree to the{' '}
+                  <Link to="/terms" target="_blank" rel="noopener">Terms of Use</Link>{' '}
+                  and understand that I use Unbalanced at my own risk.
+                </span>
+              </label>
+              <button className={styles.cta} type="submit">Download Unbalanced ↓</button>
+              <p className={styles.release}>
+                Dungeon Helper 5 · v{release.version} · {(release.bytes/1048576).toFixed(2)} MiB
+              </p>
+            </form>
+          )}
           <div className={styles.actions}>
             <Link to="/leaderboards">View leaderboards</Link>
+            <Link to="/dungeons">Dungeon maps</Link>
             <Link to="/builder">Open the builder</Link>
           </div>
+          {release && (
+              <p className={styles.release}>
+                <strong>Use Unbalanced at your own risk.</strong>{' '}
+                It includes a small helper program that builds dungeon maps from your game files.{' '}
+                Chrome may flag this ZIP because it isn’t commonly downloaded.{' '}
+                You can check the <a href={release.url + '.sha256'}>SHA-256 checksum</a>{' '}
+                and review the <a href="https://github.com/johngalt316/ddo-builds/tree/master/tools/unbalanced-probe">plugin source</a>.
+              </p>
+          )}
           <p className={styles.release}>Record and replay locally without an account. <Link to="/account">Log in via Discord</Link> to publish your character, build and replay.</p>
         </div>
-        <a className={styles.preview} href="/unbalanced-replay.png"
-          aria-label="Open the Unbalanced replay screenshot at full size">
-          <img src="/unbalanced-replay.png" width="469" height="502"
-            alt="Unbalanced replay showing damage, DPS and damage per cast for Ice Flowers, Moonlance and other abilities" />
+        <a className={styles.preview} href="/dungeon-replay.jpg"
+          aria-label="Open the dungeon replay screenshot at full size">
+          <img src="/dungeon-replay.jpg" width="1470" height="703"
+            alt="A run replayed in 3D: the player's path through Locked Away, with playback controls and monster deaths" />
         </a>
       </section>
 
