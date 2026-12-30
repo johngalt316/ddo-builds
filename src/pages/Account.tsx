@@ -43,10 +43,10 @@ function UploadHistory(){
     {runs?.length===0&&<p>No recordings uploaded yet.</p>}
     {runs?.map(r=><div className={s.row} key={r.id}>
       {r.characterName&&<span><a href={r.buildUrl??'/api/auth/history/'+r.id+'/build'}>{r.characterName}{r.world?' ('+r.world+')':''} · Build</a>
-        {r.buildUrl&&<> · <a href={'/leaderboards/'+r.id+'/replay'}>Replay</a></>}<br/>
+        {r.buildUrl&&<> · <a href={'/dungeons?replay='+r.id}>Replay</a></>}<br/>
         {r.buildCapturedAt&&'Build captured '+new Date(r.buildCapturedAt).toLocaleString()}</span>}
       <span><strong>{r.label}{r.skulls?' · R'+r.skulls:''}</strong> {r.upload_type==='instance'&&<Participation value={r.participation}/>}<br/>{new Date(r.started_at).toLocaleString()}</span>
-      <span>{(r.duration_ms/1000).toFixed(1)}s · {Math.round(1000*r.self_estimate/r.duration_ms).toLocaleString()} DPS</span>
+      <span>{(r.duration_ms/1000).toFixed(1)}s</span>
     </div>)}
   </div>;
 }
@@ -140,7 +140,7 @@ export function Account() {
         <h2>Unbalanced uploads</h2>
         {profile.quota.dailyLimit===null?<p><strong>Unlimited daily uploads</strong></p>:
           <p><strong>{profile.quota.remaining} of {profile.quota.dailyLimit}</strong> remaining today. Resets at midnight UTC.</p>}
-        <p>In Unbalanced, select a recording in <strong>Replay</strong> and choose <strong>Upload Trace</strong>. Match the code in your browser, then choose <strong>Connect this meter</strong>.</p>
+        <p>In Unbalanced, select a recording in <strong>Runs</strong> and choose <strong>Upload Trace</strong>. Match the code in your browser, then choose <strong>Connect this meter</strong>.</p>
         {profile.meterExpires && <div className={s.row}><span>Access expires {new Date(profile.meterExpires*1000).toLocaleDateString()}</span>
           <Button disabled={busy} onClick={()=>void changeKey(true)}>Disconnect meter</Button></div>}
         <details><summary>Manual token for older versions</summary>

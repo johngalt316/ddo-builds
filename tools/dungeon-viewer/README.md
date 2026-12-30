@@ -1,18 +1,28 @@
 # Dungeon viewer
 
-A local 3D map built from an installed DDO client. Open `index.html` in a browser; no server is needed.
+3D maps built from an installed DDO client, shown by the website's **Dungeons** page.
 
-`data/` holds geometry and textures from the game. It is ignored by git: do not commit, deploy or share it.
+- `public/viewer/` is the 3D view. `src/pages/Dungeons.tsx` shows it in a frame and passes it a map and a run.
+- `src/utils/mapLibrary.ts` reads maps and saved runs from the visitor's `Unbalanced` folder, in the browser.
+- `src/utils/uploadedRun.ts` turns a published leaderboard run into the same form.
+- `exporter/` builds maps. The Unbalanced plugin runs it through [UnbalancedMaps](../unbalanced-maps/).
 
-Create the map data (needs the .NET 10 SDK and the game installed):
+Maps hold geometry and textures from the game. Do not commit, deploy or share them. The site hosts none: visitors
+need their own, so a leaderboard replay asks for the folder first. `data/` is ignored by git.
+
+Chrome can remember the folder. Browsers without the File System Access API use a folder upload box, which reads the
+files locally but has to be used on each visit.
+
+## Build maps without the plugin
+
+Needs the .NET 10 SDK and the game installed. Maps go to `Documents\Unbalanced\Maps`.
 
     cd exporter
+    dotnet run -- --list
     dotnet run -- --find "pit"
-    dotnet run -- "The Pit"
+    dotnet run -- "The Pit" [game folder] [maps folder]
 
-`--find` lists quests whose name contains the text. The second form exports one quest and adds it to the page's
-dungeon menu. Add a game folder as a second argument if it is not in the default location. The first run reads every
-dungeon block to index arrival points; later runs reuse that index until the game updates.
+## What the maps show
 
 Routes use floors, walls and ladders from the client. Where two areas only share an opening, the route is drawn in
 orange because the client does not say whether a ladder, door or jump is there. Locked doors are not known.
@@ -20,10 +30,6 @@ orange because the client does not say whether a ladder, door or jump is there. 
 Creature markers show the first patrol point a creature is linked to, not its exact spawn point. The client
 does not appear to store positions for spawned creatures, chests, levers or shrines.
 
-## Replay a run
-
-Runs saved by Unbalanced 0.19 or later include where you moved and where monsters died. Choose **Open saved run** and
-pick a ZIP from `%LOCALAPPDATA%\DdoMeter\Completions`, or drop it on the page. Turn on Auto Save completions in the
-plugin first. The file is read in the browser and is not sent anywhere. Export the dungeon first if it is not in the menu.
-Switch between **Orbit**, **FPV** and **Free** while it plays, or press V. FPV shows where the character faced, not the game camera.
-Outdoor quests span several blocks, and only the exported block is shown.
+Runs from Unbalanced 0.19 or later include where the player moved and where monsters died. Switch between **Orbit**,
+**FPV** and **Free** while one plays, or press V. FPV shows where the character faced, not the game camera. Outdoor
+quests span several blocks and are not supported yet.

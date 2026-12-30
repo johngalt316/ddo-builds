@@ -1,8 +1,9 @@
 import { Participation } from '@/components/build/Participation';
-import { Fragment, useState, useEffect } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { useState, useEffect } from 'react';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { Button } from '@/components/ui/Button';
-import {get,dictionaries,split,place as locationName,bracket as difficulty,ability,elapsed,type Dictionaries,type Score,type Detail} from '@/utils/trace';
+import {get,dictionaries,split,place as locationName,bracket as difficulty,elapsed,type Dictionaries,type Score} from '@/utils/trace';
+import { hasMovement } from '@/utils/uploadedRun';
 type Mode=Score['upload_type'];
 const classBase=(name:string)=>name==='Dragon Lord'?'Fighter':name;
 const icon=(name:string)=>'/assets/images/ClassImages/'+classBase(name).replaceAll(' ','')+'.png';
@@ -23,25 +24,9 @@ function Trophy() {
 }
 
 
-function Summary({id,names}:{id:string;names:Dictionaries}){
-  const [summary,show]=useState<Detail>();
-  const [failed,fail]=useState(false);
-  useEffect(()=>{
-    const ctrl=new AbortController();
-    get<Detail>('/api/leaderboard/'+id+'/summary',ctrl.signal).then(show).catch(()=>{if(!ctrl.signal.aborted)fail(true);});
-    return ()=>ctrl.abort();
-  },[id]);
-  if(!summary)return <p>{failed?'Run unavailable':'Loading breakdown…'}</p>;
-  return <>{summary.abilities.map(a=>{
-    const share=Math.round(100*a.amount/summary.self_estimate);
-    return <div key={a.action} className={s.ability}><span/><span>{ability(a.action,a.did,names.abilities)}</span>
-      <div className={s.track}><i style={{width:share+'%'}}/></div><b>{share}%</b><span>{fmt.format(a.amount)}</span></div>;
-  })}</>;
-}
-
 export function Leaderboards() {
   const [params,setParams]=useSearchParams();
-  const [expanded,setExpanded]=useState('');
+  const navigate=useNavigate();
   const mode:Mode=params.get('mode')==='target'?'target':'instance';
   const partial=params.get('view')==='partial';
   const instance=mode==='instance';
@@ -64,7 +49,8 @@ export function Leaderboards() {
     load().catch(()=>{if(!signal.aborted)fail(true);});
     return ()=>ctrl.abort();
   },[mode,partial]);
-  const rows=data?.mode===mode && data.partial===partial?data.rows:[];
+  // Fastest first. Partial recordings are not comparable, so they are newest first.
+  const rows=data?.mode===mode && data.partial===partial?[...data.rows].sort((a,b)=>partial?b.started_at.localeCompare(a.started_at):a.duration_ms-b.duration_ms):[];
   const location=(row:Score)=>locationName(row,data!.names);
   const places=[...new Set(rows.map(location))].sort();
   const place=valid(params.get('place'),places,places[0]??'');
@@ -78,7 +64,7 @@ export function Leaderboards() {
     return {id:row.id,url:row.buildUrl,captured:row.buildCapturedAt,name:row.characterName,world:row.world??'Server unknown',participation:row.participation,
       primary:build[0]!,gameBuild:row.game_build??'',rank:i+1,level:row.character_level,build,levels:list.map(c=>c.levels),
       split:list.map(c=>c.name+' '+c.levels).join(' / '),seconds:row.duration_ms/1000,
-      targetHp:row.target_max_hp??undefined,damage:row.self_estimate,dps:row.personal_dps};
+      targetHp:row.target_max_hp,replay:hasMovement(row)?'/dungeons?replay='+row.id:undefined};
   });
   const classes=[...new Set(runs.flatMap(r=>r.build.flatMap(c=>[c,classBase(c)])))].sort();
   const query=params.get('q')??'';
@@ -99,7 +85,6 @@ export function Leaderboards() {
     if(key==='place'||key==='mode')next.delete('level');
     if(key==='mode'){next.delete('place'); next.delete('bracket');}
     if(value)next.set(key,value);else next.delete(key);
-    setExpanded('');
     setParams(next,{replace:key==='q'});
   }
   function select(label:string,key:string,options:string[],value:string,empty?:string) {
@@ -112,7 +97,7 @@ export function Leaderboards() {
   }
   return <section className={s.page}>
     <div className={s.title}><Trophy/><h1>Leaderboards</h1></div>
-    <p className={s.intro}>DPS uses the full recording duration. Select a character for the recorded build or expand a run for its replay. Scores are player-reported.</p>
+    <p className={s.intro}>Fastest runs first. Select a character for the recorded build, or a run to replay it on the dungeon map. Times are player-reported.</p>
     <div className={s.tabs} role="group" aria-label="Recording type">
       {boards.map(b=><button key={b} aria-pressed={mode===b} onClick={()=>{if(mode!==b)change('mode',b);}}>{b==='instance'?'Instance':'Target'}</button>)}
     </div>
@@ -135,19 +120,16 @@ export function Leaderboards() {
     <div className={s.summary}>
       <h2>{place} <span>{bracket}</span></h2>
       <span aria-live="polite">{matches.length} of {runs.length} runs</span>
-      <Button size="sm" variant="ghost" onClick={()=>{setExpanded('');setParams({mode,...(partial?{view:'partial'}:{})});}}>Reset</Button>
+      <Button size="sm" variant="ghost" onClick={()=>{setParams({mode,...(partial?{view:'partial'}:{})});}}>Reset</Button>
     </div>
     <div className={s.board}>
       <table aria-label={place+' '+bracket+' rankings'}>
         <thead><tr><th>Rank</th><th>Character</th><th className={s.build}>Class split</th><th className={s.lvl}>Level</th><th className={s.version}>Game version</th>
-          <th className={s.damage}>{!instance && runs.every(r=>r.targetHp!=null)?'Max HP':'Damage'}</th><th className={s.time}>Time</th><th aria-sort="descending">DPS ↓</th><th aria-label="Details"/></tr></thead>
+          {!instance&&<th className={s.damage}>Max HP</th>}<th aria-sort={partial?undefined:'ascending'}>Time</th><th className={s.watch}>Replay</th></tr></thead>
         <tbody>{matches.slice(start,start+pageSize).map(r=>{
-          const key=r.id;
-          const open=expanded===key;
           const character=<a className={s.character} href={r.url} target="_blank" rel="noopener noreferrer"
-            title={'Open '+r.name+'’s recorded build in a new tab'} onClick={e=>e.stopPropagation()}>{r.name}</a>;
-          return <Fragment key={key}>
-            <tr className={open?s.active:s.run} onClick={()=>setExpanded(open?'':key)}>
+            title={'Open '+r.name+'’s recorded build in a new tab'+(r.captured?'. Captured '+new Date(r.captured).toLocaleString():'')} onClick={e=>e.stopPropagation()}>{r.name}</a>;
+          return <tr key={r.id} className={r.replay&&s.run} onClick={()=>{if(r.replay)void navigate(r.replay);}}>
               <td><span className={s.rank} data-rank={partial?undefined:r.rank}>{partial?'—':r.rank}</span></td>
               <td><div className={s.person}><img alt="" src={icon(r.primary)}/><div>
                 {character} {instance&&<Participation value={r.participation}/>}
@@ -155,22 +137,9 @@ export function Leaderboards() {
                 <small className={s.mini}>{r.primary} · L{r.level}</small>
               </div></div></td>
               <td className={s.build}>{r.split}</td><td className={s.lvl}>{r.level}</td><td className={s.version}>{gameVersion(r.gameBuild)}</td>
-              <td className={s.damage}>{fmt.format((runs.every(row=>row.targetHp!=null))?r.targetHp??r.damage:r.damage)}</td><td className={s.time}>{elapsed(Math.round(r.seconds*1000))}</td>
-              <td><strong>{fmt.format(r.dps)}</strong><div className={s.track}><i style={{width:(100*r.dps/runs[0]!.dps)+'%'}}/></div></td>
-              <td className={s.arrow}><button type="button" aria-expanded={open} aria-label={'Run details for '+r.name}>{open?'−':'+'}</button></td>
-            </tr>
-            {open && <tr><td colSpan={9} className={s.detail}><div>
-              <div><h3>{character} · {r.world}</h3><p>Level {r.level} · {r.split}</p>
-                {r.id&&<p><a className={s.character} href={'/leaderboards/'+r.id+'/replay'}>View DPS replay</a>{r.captured&&' · Build captured '+new Date(r.captured).toLocaleString()}</p>}
-                <p>Game version {gameVersion(r.gameBuild)}</p>
-                {r.targetHp && <p>Max HP {fmt.format(r.targetHp)}</p>}
-                <p>{fmt.format(r.damage)} damage in {elapsed(Math.round(r.seconds*1000))}</p>
-                <small>{instance?'Includes time between fights.':'One focused target.'}</small>
-              </div>
-              <div><h3>Damage by ability</h3>
-              {data && <Summary id={r.id} names={data.names}/>}</div>
-            </div></td></tr>}
-          </Fragment>;
+              {!instance&&<td className={s.damage}>{r.targetHp?fmt.format(r.targetHp):'—'}</td>}<td><strong>{elapsed(Math.round(r.seconds*1000))}</strong></td>
+              <td className={s.watch}>{r.replay?<Link className={s.character} to={r.replay} aria-label={'Watch replay of '+r.name} onClick={e=>e.stopPropagation()}>Watch</Link>:<small>No movement</small>}</td>
+            </tr>;
         })}</tbody>
       </table>
       {matches.length===0 && <div className={s.empty}><h3>No matching runs</h3><p>Try another character or remove a filter.</p>

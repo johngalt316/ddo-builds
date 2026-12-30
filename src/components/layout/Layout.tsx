@@ -19,6 +19,9 @@ export function Layout() {
           <NavLink to="/leaderboards" className={({ isActive }) => isActive ? styles.navLinkActive : styles.navLink}>
             Leaderboards
           </NavLink>
+          <NavLink to="/dungeons" className={({ isActive }) => isActive ? styles.navLinkActive : styles.navLink}>
+            Dungeons
+          </NavLink>
           <NavLink to="/account" className={({ isActive }) => isActive ? styles.navLinkActive : styles.navLink}>
             Account
           </NavLink>

@@ -9,7 +9,6 @@
 <canvas id="view" tabindex="0" aria-label="3D dungeon map"></canvas>
 <div id="labels" aria-hidden="true"></div>
 <aside id="panel">
-  <label for="map" class="quiet">Dungeon</label><select id="map"></select>
   <h1 id="title">Loading…</h1>
   <p id="summary"></p>
   <div class="row" role="group" aria-label="Camera">
@@ -21,8 +20,7 @@
   <p id="hint"></p>
 
   <h2>Replay a run</h2>
-  <div class="row"><button id="open">Open saved run</button></div><input id="file" type="file" accept=".zip" hidden>
-  <p id="runText" role="status">Runs are in %LOCALAPPDATA%\DdoMeter\Completions. You can also drop one here.</p>
+  <p id="runText" role="status"></p>
   <div id="player" hidden>
     <input id="seek" type="range" min="0" step="50" value="0" aria-label="Time in run">
     <p><b id="time"></b> · <span id="stats"></span></p>
@@ -55,15 +53,16 @@
 <div id="status"></div>
 <script src="vendor/three.min.js"></script>
 <script src="vendor/OrbitControls.js"></script>
-<script src="data/maps.js"></script>
 <script>
-  const slug=(new URLSearchParams(location.search).get('map')||'the-pit').replace(/[^a-z0-9-]/g,'');
-  for(const [id,name] of Object.entries(window.MAPS||{}))document.getElementById('map').add(new Option(name,id,false,id===slug));
-  document.getElementById('map').onchange=e=>location.search='?map='+e.target.value;
-  const data=document.createElement('script');data.src='data/'+slug+'.js';
-  data.onload=()=>{const s=document.createElement('script');s.src='viewer.js';s.onload=()=>{const r=document.createElement('script');r.src='replay.js';document.body.append(r);};document.body.append(s);};
-  data.onerror=()=>{document.getElementById('title').textContent='No map data';document.getElementById('summary').textContent='Run the exporter first. See README.md.';};
-  document.body.append(data);
+  // The Dungeons page (src/pages/Dungeons.tsx) shows this page in a frame and passes it a map from the visitor's own folder.
+  if(parent===window)location.replace('/dungeons');
+  const load=src=>new Promise((done,fail)=>{const s=document.createElement('script');s.src=src;s.onload=done;s.onerror=()=>fail(Error('Could not load the viewer.'));document.body.append(s);});
+  window.startViewer=async map=>{
+    window.DUNGEON=map;await load('viewer.js');await load('replay.js');
+    if(!window.VIEWER)throw Error('Could not start the 3D view. Check that hardware acceleration is on in your browser.');
+  };
+  addEventListener('dragover',e=>e.preventDefault());
+  addEventListener('drop',e=>{e.preventDefault();const f=e.dataTransfer.files[0];if(f&&window.onRunFile)window.onRunFile(f);});
 </script>
 </body>
 </html>

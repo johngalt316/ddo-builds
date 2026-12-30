@@ -1,5 +1,5 @@
 import { type ReactNode } from 'react';
-import { createBrowserRouter, RouterProvider } from 'react-router-dom';
+import { createBrowserRouter, redirect, RouterProvider } from 'react-router-dom';
 import { Layout } from '@/components/layout/Layout';
 import { Home } from '@/pages/Home';
 import { BuildEditor } from '@/pages/BuildEditor';
@@ -16,7 +16,9 @@ const router = createBrowserRouter([
       { path: 'builder', element: <BuildEditor /> },
       { path: 'account', lazy: async () => ({ Component: (await import('@/pages/Account')).Account }) },
 
-      { path: 'leaderboards/:runId/replay', lazy: async () => ({ Component: (await import('@/pages/TraceReplay')).TraceReplay }) },
+      { path: 'dungeons', lazy: async () => ({ Component: (await import('@/pages/Dungeons')).Dungeons }) },
+      // Replays open in the dungeon viewer. The damage replay (pages/TraceReplay.tsx) is hidden for now.
+      { path: 'leaderboards/:runId/replay', loader: ({ params }) => redirect('/dungeons?replay=' + encodeURIComponent(params.runId ?? '')) },
       { path: 'leaderboards', lazy: async () => ({ Component: (await import('@/pages/Leaderboards')).Leaderboards }) },
       { path: 'admin/upload-links', lazy: async () => {
         const { LimitLinks } = await import('@/pages/LimitLinks');

@@ -32,13 +32,12 @@ it('opens the meter snapshot, resolves unassigned IDs and scrubs effective and r
   fireEvent.change(view.getByRole('slider'),{target:{value:'1'}});
   expect(view.getByText('No personal damage yet.')).toBeTruthy();
 });
-it('shows public scores and links the exact build and replay without loading events',async()=>{
+it('links the exact build, shows no DPS and offers no replay without movement',async()=>{
   const request=vi.fn(async(url:string)=>Response.json(url.includes('/data/')?names:url.endsWith('/summary')?run:[run]));
   vi.stubGlobal('fetch',request);
   const v=render(<MemoryRouter initialEntries={['/leaderboards?mode=target']}><Leaderboards/></MemoryRouter>);
   expect((await v.findByRole('link',{name:'Testhero'})).getAttribute('href')).toBe(run.buildUrl);
-  fireEvent.click(v.getByRole('button',{name:'Run details for Testhero'}));
-  expect(v.getByText('View DPS replay').getAttribute('href')).toBe('/leaderboards/abc/replay');
-  expect(await v.findByText('Melee')).toBeTruthy();
-  expect(request.mock.calls.some(([path])=>path.includes('/replay'))).toBe(false);
+  expect(v.getByText('No movement')).toBeTruthy();
+  expect(v.container.textContent).not.toMatch(/dps|damage/i);
+  expect(request.mock.calls.some(([path])=>path.includes('/abc/'))).toBe(false);
 });

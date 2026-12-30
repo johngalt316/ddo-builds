@@ -16,7 +16,7 @@ it('maps full client builds to DDO update labels without guessing patch numbers'
 it('keeps partial recordings separate from the ranked board and links the recorded build',async()=>{
   const rows=Array.from({length:12},(_,i)=>({characterName:'Test'+i,id:String(i),world:'Thrane',level:36,
     buildUrl:'/leaderboards/'+i+'/build',quest_did:1,upload_type:'instance',duration_ms:10000,
-    tier:'legendary',difficulty:'reaper',skulls:1,personal_dps:123,self_estimate:1230,
+    tier:'legendary',difficulty:'reaper',skulls:1,personal_dps:123,self_estimate:1230,started_at:'2026-12-29T00:00:00Z',
     classes:JSON.stringify([{base:'druid',levels:20}]),character_level:36,participation:'solo'}));
   vi.stubGlobal('fetch',async (url:string)=>Response.json(url.includes('/data/')?
     {quests:{1:'The Pit'},areas:{},abilities:{}}:url.includes('view=partial')?rows:[]));

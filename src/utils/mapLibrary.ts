@@ -1,0 +1,144 @@
+// Reads dungeon maps and saved runs from the visitor's own "Unbalanced" folder. Nothing here uses the network.
+export interface MapEntry { File:string; Title:string; Quest:number; Block:string; Normal:number|null; Hard:number|null; Elite:number|null; Format:number }
+export interface RunInfo { Id:string; At:string; Type:string; Place:string; Duration:number; CharacterName?:string|null }
+export interface RunPath { schema:string; quest:string|null; durationMs:number; steps:number[][]; deaths:{ms:number;block:number;room:number;x:number;y:number;z:number;name:string;damagedByYou:boolean}[] }
+export interface Run { info:RunInfo; path:RunPath; hits:[number,number][] }
+export interface SavedRun { info:RunInfo; hasPath:boolean; file:File }
+export interface DungeonMap { block:string; textures:Record<string,unknown> }
+export interface Folder { name:string; open(path:string):Promise<File>; list(dir:string):Promise<string[]> }
+export interface Library { folder:Folder; maps:MapEntry[]; root:string }
+
+// These parts of the File System Access API are only in Chromium and are not in TypeScript's own types.
+type Permission={mode:'read'};
+export type StoredFolder=FileSystemDirectoryHandle & {
+  queryPermission(p:Permission):Promise<PermissionState>;
+  requestPermission(p:Permission):Promise<PermissionState>;
+  values():AsyncIterable<FileSystemHandle>;
+};
+type Picker=(options:{id:string;mode:'read';startIn:string})=>Promise<StoredFolder>;
+const picker=()=>(window as unknown as {showDirectoryPicker?:Picker}).showDirectoryPicker;
+export const canRemember=()=>!!picker();
+export const pickFolder=()=>picker()!.call(window,{id:'unbalanced',mode:'read',startIn:'documents'});
+
+export function fromHandle(root:StoredFolder):Folder {
+  const dirs=new Map<string,Promise<FileSystemDirectoryHandle>>([['',Promise.resolve(root)]]);
+  const dir=(path:string):Promise<FileSystemDirectoryHandle>=>{
+    let found=dirs.get(path);
+    if(!found){
+      const cut=path.lastIndexOf('/');
+      found=dir(path.slice(0,Math.max(0,cut))).then(d=>d.getDirectoryHandle(path.slice(cut+1)));
+      dirs.set(path,found);
+      found.catch(()=>dirs.delete(path)); // It may be created later.
+    }
+    return found;
+  };
+  return {
+    name:root.name,
+    async open(path){const cut=path.lastIndexOf('/');return (await (await dir(path.slice(0,Math.max(0,cut)))).getFileHandle(path.slice(cut+1))).getFile();},
+    async list(path){const names:string[]=[];for await(const x of (await dir(path) as StoredFolder).values())if(x.kind==='file')names.push(x.name);return names;},
+  };
+}
+// Browsers without the API can still read a folder chosen through a file input, but only for this visit.
+export function fromFiles(files:Iterable<File>):Folder {
+  const all=new Map<string,File>();let name='';
+  for(const f of files){const [top,...rest]=f.webkitRelativePath.split('/');name=top??'';all.set(rest.join('/'),f);}
+  return {
+    name,
+    async open(path){const f=all.get(path);if(!f)throw new DOMException(path,'NotFoundError');return f;},
+    async list(dir){return [...all.keys()].filter(k=>k.startsWith(dir+'/')).map(k=>k.slice(dir.length+1)).filter(k=>!k.includes('/'));},
+  };
+}
+
+const missing=(e:unknown)=>e instanceof DOMException && e.name==='NotFoundError';
+export async function openLibrary(folder:Folder):Promise<Library> {
+  // Accept the Unbalanced folder or the Maps folder inside it.
+  for(const root of ['Maps/','']){
+    let file:File;
+    try{file=await folder.open(root+'index.json');}catch(e){if(missing(e))continue;throw e;}
+    return {folder,root,maps:JSON.parse(await file.text()) as MapEntry[]};
+  }
+  // Runs can be saved before any map is built.
+  if((await folder.list('Runs').catch(()=>[])).length)return {folder,root:'Maps/',maps:[]};
+  throw new Error(`No maps or runs in "${folder.name}". Choose the Unbalanced folder, which is usually in Documents.`);
+}
+
+const unpack=(blob:Blob,format:CompressionFormat)=>new Response(blob.stream().pipeThrough(new DecompressionStream(format)));
+export async function loadMap({folder,root}:Library,entry:MapEntry):Promise<DungeonMap> {
+  if(entry.Format!==1)throw new Error('This map needs a newer version of the website. Reload the page and try again.');
+  const read=async(name:string)=>unpack(await folder.open(root+name),'gzip').json();
+  const map=await read(entry.File) as DungeonMap;
+  // Maps share textures. A missing one leaves a plain surface.
+  await Promise.all(Object.keys(map.textures).filter(k=>map.textures[k]===null).map(async key=>{
+    try{map.textures[key]=await read(`textures/${key}.json.gz`);}catch{delete map.textures[key];}
+  }));
+  return map;
+}
+
+// Enough of the ZIP format for saved runs: stored or deflated entries, no ZIP64.
+async function unzip(file:File) {
+  const view=async(from:number,to:number)=>new DataView(await file.slice(from,to).arrayBuffer());
+  const bad=()=>new Error(`${file.name} is not a saved run.`);
+  const tail=await view(Math.max(0,file.size-65557),file.size);
+  let e=tail.byteLength-22;
+  while(e>=0 && tail.getUint32(e,true)!==0x06054b50)e--;
+  if(e<0)throw bad();
+  const at=tail.getUint32(e+16,true),list=await view(at,at+tail.getUint32(e+12,true)),out=new Map<string,()=>Promise<unknown>>();
+  try{
+    for(let p=0,n=tail.getUint16(e+10,true);n--;){
+      const method=list.getUint16(p+10,true),size=list.getUint32(p+20,true),name=list.getUint16(p+28,true),local=list.getUint32(p+42,true);
+      out.set(new TextDecoder().decode(new Uint8Array(list.buffer,p+46,name)),async()=>{
+        const head=await view(local,local+30),start=local+30+head.getUint16(26,true)+head.getUint16(28,true),raw=file.slice(start,start+size);
+        return method===8?unpack(raw,'deflate-raw').json():JSON.parse(await raw.text());
+      });
+      p+=46+name+list.getUint16(p+30,true)+list.getUint16(p+32,true);
+    }
+  }catch{throw bad();}
+  if(!out.has('info.json'))throw bad();
+  return out;
+}
+export async function listRuns({folder}:Library):Promise<SavedRun[]> {
+  const names=(await folder.list('Runs').catch(()=>[])).filter(n=>n.endsWith('.zip'));
+  const runs=await Promise.all(names.map(async name=>{
+    try{
+      const file=await folder.open('Runs/'+name),zip=await unzip(file);
+      return {file,info:await zip.get('info.json')!() as RunInfo,hasPath:zip.has('path.json')};
+    }catch{return null;} // Still being written, or not a run.
+  }));
+  return runs.filter(r=>r!==null).filter(r=>r.info.Type==='Instance').sort((a,b)=>b.info.At.localeCompare(a.info.At));
+}
+export async function readRun(file:File):Promise<Run> {
+  const zip=await unzip(file);
+  if(!zip.has('path.json'))throw new Error('This run has no recorded movement. Unbalanced 0.19 and later record it.');
+  const path=await zip.get('path.json')!() as RunPath;
+  if(path.schema!=='ddobuilds.path.v1')throw new Error('This run needs a newer version of the website. Reload the page and try again.');
+  const hits:[number,number][]=[];
+  for(let i=0;zip.has(i+'.json');i++)
+    for(const e of await zip.get(i+'.json')!() as {kind:string;ms:number;effective:number}[])if(e.kind==='component')hits.push([e.ms,e.effective]);
+  return {path,info:await zip.get('info.json')!() as RunInfo,hits:hits.sort((a,b)=>a[0]-b[0])};
+}
+// The map where the player spent the most time. Quests can share an area, so the quest's own map wins a tie.
+export function mapFor(run:Run,maps:MapEntry[]):MapEntry {
+  const time=new Map<number,number>();
+  for(const [,block] of run.path.steps)time.set(block!,(time.get(block!)??0)+1);
+  const score=(m:MapEntry)=>(time.get(parseInt(m.Block,16))??0)+(m.Title===run.path.quest?.5:0);
+  const best=maps.filter(m=>time.has(parseInt(m.Block,16))).sort((a,b)=>score(b)-score(a))[0];
+  if(!best)throw new Error(`No map for ${run.path.quest??run.info.Place}. In Unbalanced, open Utilities and choose Generate this dungeon while you are inside. Outdoor areas are not supported yet.`);
+  return best;
+}
+
+// The browser keeps the folder handle. It holds no file contents.
+function store<T>(mode:IDBTransactionMode,ask:(s:IDBObjectStore)=>IDBRequest<T>):Promise<T> {
+  return new Promise((done,fail)=>{
+    const open=indexedDB.open('dungeon-maps',1);
+    open.onupgradeneeded=()=>open.result.createObjectStore('folders');
+    open.onerror=()=>fail(open.error);
+    open.onsuccess=()=>{
+      const db=open.result,request=ask(db.transaction('folders',mode).objectStore('folders'));
+      request.onsuccess=()=>{done(request.result);db.close();};
+      request.onerror=()=>{fail(request.error);db.close();};
+    };
+  });
+}
+export const rememberFolder=(folder:StoredFolder)=>store('readwrite',s=>s.put(folder,'library'));
+export const rememberedFolder=()=>store<StoredFolder|undefined>('readonly',s=>s.get('library'));
+export const forgetFolder=()=>store('readwrite',s=>s.delete('library'));
