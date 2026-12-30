@@ -18,11 +18,19 @@ public sealed partial class Plugin
     string? gameBuild;
     long refreshAt,frameAt,lastRangedMonitor;
     uint liveArea;
-    bool capturing=true,busy,autoSave,overkill;
+    bool capturing=true,busy,autoSave;
     int? previousHp,previousMax;
     string note="";
-    static string Home=>Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"DdoMeter");
-    readonly CompletionStore history=new(Path.Combine(Home,"Completions"));
+    // Tests set this so they never touch real runs, settings or maps.
+    internal static string? TestFolder;
+    static string Home=>TestFolder is {} test?Path.Combine(test,"Home"):Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"DdoMeter");
+    // Maps and saved runs. The website asks for this folder, and browsers do not open anything inside AppData.
+    // Documents can be inside OneDrive, which would upload gigabytes of maps, so use the profile folder then.
+    internal static string LibraryFor(string documents,string profile,string? cloud)=>
+        Path.Combine(documents=="" || !string.IsNullOrEmpty(cloud) && (documents+"\\").StartsWith(cloud.TrimEnd('\\')+"\\",StringComparison.OrdinalIgnoreCase)?profile:documents,"Unbalanced");
+    internal static string Library=>TestFolder is {} test?Path.Combine(test,"Library"):LibraryFor(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments),
+        Environment.GetFolderPath(Environment.SpecialFolder.UserProfile),Environment.GetEnvironmentVariable("OneDrive"));
+    readonly CompletionStore history=new(Path.Combine(Library,"Runs"));
     readonly HashSet<ulong> lookingUp=new();
     static long Now=>Environment.TickCount64;
     PersonalRun? single;
@@ -65,7 +73,7 @@ public sealed partial class Plugin
     void Logout(){
         lock(gate){
             self=selected=0;me=null;timer=new();zone=Zone.Empty;liveArea=0;refreshAt=0;activeReport=pendingReport=null;
-            ResetRun();history.ClearSession();choices=[];replay=null;chosen=null;review=null;confirmSend=false;
+            ResetRun();history.ClearSession();choices=[];CloseTrace();
         }
     }
     void Transfer(bool entering,uint? map)

@@ -1,13 +1,16 @@
+#nullable disable
 using System.Numerics;
 
-record Ladder(Vector3 Bottom,float Height);
-record NavGraph(short[] Nodes,int[] Links,int[] Extra,float Step,float X,float Y,float Z);
+namespace DungeonMaps;
+
+internal record Ladder(Vector3 Bottom,float Height);
+internal record NavGraph(short[] Nodes,int[] Links,int[] Extra,float Step,float X,float Y,float Z);
 
 // Builds a walkable grid from floors and walls. Doors are not in the client data, so closed doors are not known.
-static class Navigation
+internal static class Navigation
 {
     const float Grid=1.25f,Climb=1.6f,Drop=60,Bucket=2.5f;
-    public static NavGraph Build(List<Vector3[]> triangles,List<(Vector3 Min,Vector3 Max)> rooms,List<(int A,int B)> openings,List<Ladder> ladders,Vector3 start,TextWriter log)
+    public static NavGraph Build(List<Vector3[]> triangles,List<(Vector3 Min,Vector3 Max)> rooms,List<(int A,int B)> openings,List<Ladder> ladders,Vector3 start,TextWriter log,int threads,CancellationToken cancel)
     {
         var min=rooms.Select(r=>r.Min).Aggregate(Vector3.Min)-new Vector3(.37f,.41f,0);var max=rooms.Select(r=>r.Max).Aggregate(Vector3.Max);
         int width=(int)((max.X-min.X)/Grid)+2,height=(int)((max.Y-min.Y)/Grid)+2;
@@ -51,7 +54,7 @@ static class Navigation
             return false;
         }
         var links=new int[points.Count*4];Array.Fill(links,-1);var drops=new System.Collections.Concurrent.ConcurrentBag<(int A,int B)>();
-        Parallel.For(0,floors.Length,k=>{
+        Parallel.For(0,floors.Length,new ParallelOptions{MaxDegreeOfParallelism=threads,CancellationToken=cancel},k=>{
             for(int n=columns[k];n<columns[k+1];n++)for(int side=0;side<4;side++){
                 int x=k%width+(side==0?1:side==2?-1:0),y=k/width+(side==1?1:side==3?-1:0);if(x<0 || y<0 || x>=width || y>=height)continue;
                 var p=points[n];int next=-1,fall=-1;var c=y*width+x;
@@ -96,7 +99,7 @@ static class Navigation
         points.AddRange(rooms.Select(r=>(r.Min+r.Max)/2));
         Array.Resize(ref links,points.Count*4);Array.Fill(links,-1,hub*4,rooms.Count*4);
         var outgoing=extra.ToLookup(e=>e.A,e=>e.B);var keep=new int[points.Count];Array.Fill(keep,-1);var order=new List<int>();
-        var first=Near(start,6,6);if(first<0)throw new InvalidDataException("No floor at the entrance");
+        var first=Near(start,6,6);if(first<0)first=Near(start,1e6f,1e6f);if(first<0)throw new InvalidDataException("No floor found");
         int Reach(bool useOpenings)
         {
             Array.Fill(keep,-1);order.Clear();keep[first]=0;order.Add(first);

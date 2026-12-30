@@ -35,11 +35,12 @@ public sealed partial class Plugin : IPlugin
     {
         game=provider;
         events.OnExamineObject.AddHandler(examinations.Notify);
+        history.MoveFrom(Path.Combine(Home,"Completions"));
         autoSave=history.Enabled;
         history.LoadRetention();
-        LoadPreferences();
         events.OnUserInputState.AddHandler(Input);
 #if DEV
+        LoadPreferences();
         events.OnRunScript.AddHandler(e=>OnScript(e,false));
         Subscribe(events);
         events.OnLogout.AddHandler(()=>{Stop("logout");Logout();return Task.CompletedTask;});
@@ -84,6 +85,7 @@ public sealed partial class Plugin : IPlugin
     }
     public void Dispose(){
         linkCancel?.Cancel();
+        maps.Stop();
 #if DEV
         Stop("unloaded");
 #endif

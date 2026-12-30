@@ -3,11 +3,11 @@
     <TargetFramework>net10.0-windows</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
-    <Version>0.19.0</Version>
+    <Version>0.21.0</Version>
     <Product>Unbalanced</Product>
     <Company>Kemton</Company>
     <Authors>Kemton</Authors>
-    <Description>Personal combat meter for Dungeon Helper 5</Description>
+    <Description>Run recorder and dungeon maps for Dungeon Helper 5</Description>
     <DefineConstants>$(DefineConstants);DH5</DefineConstants>
     <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
   </PropertyGroup>
@@ -21,7 +21,7 @@
     <PackageReference Include="VoK.Sdk" Version="[5.4.1]" ExcludeAssets="runtime" />
     <Compile Include="../ddo-meter/DamageProbe.cs" />
     <Compile Include="../ddo-meter/ProbeJournal.cs" Condition="'$(DEV)'=='true'" />
-    <Compile Remove="Diagnostics.cs;FullCapture.cs" Condition="'$(DEV)'!='true'" />
+    <Compile Remove="Diagnostics.cs;FullCapture.cs;MeterView.cs" Condition="'$(DEV)'!='true'" />
     <InternalsVisibleTo Include="Unbalanced.Tests" />
     <Compile Include="../ddo-meter/BuildExport.cs;../ddo-meter/Equipment.cs;../ddo-meter/CharacterSnapshot.cs;../ddo-meter/MeterConnection.cs;../ddo-meter/RunUpload.cs;../ddo-meter/Completions.cs;../ddo-meter/Meter.cs;../ddo-meter/Instance.cs;../ddo-meter/Display/Skills.cs;../ddo-meter/TracePlayback.cs" />
     <EmbeddedResource Include="../../src/utils/socketCatalog.json;../../src/utils/gearAliases.json;../../src/utils/mythicEffects.json;../../src/utils/reaperBonuses.json" LogicalName="%(Filename).json" />

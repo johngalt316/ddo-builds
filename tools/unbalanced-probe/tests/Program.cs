@@ -354,6 +354,7 @@ if(string.Join(";",graze.Events.Select(e=>e.Label))!="Melee;Melee;DoT / Addition
 Console.WriteLine("PASS confirmed hits, whole-message claims, Adrenaline, misses and expiry");
 if(!swing.Events.Select(e=>Breakdown.Key(e,0)).SequenceEqual(new[]{"Dire Charge (inferred)","DoT / Additional Hits (Fire)","DoT / Additional Hits (Pierce)"}))throw new Exception("Multi-element attack");
 Console.WriteLine("PASS all SDK damage types, weapon styles and a multi-element attack");
+Plugin.TestFolder=Path.Combine(AppContext.BaseDirectory,"home",Guid.NewGuid().ToString("N"));
 var plugin=new Plugin();
 var healingTest=new PersonalRun();
 healingTest.Targets[1]=new(123,"Enemy",10000);
@@ -703,6 +704,46 @@ Console.WriteLine("PASS consent, missing properties, duplicate damage components
 Console.WriteLine(file);
 
 // Same shape as the host's recent-message list.
+// Older runs move out of AppData once, with their settings, and nothing is replaced.
+var moving=Directory.CreateTempSubdirectory("runs");
+try{
+    string was=Path.Combine(moving.FullName,"old"),goes=Path.Combine(moving.FullName,"new");
+    Directory.CreateDirectory(was);Directory.CreateDirectory(goes);
+    foreach(var (oldName,oldText) in new[]{("a.zip","1"),("b.zip","old"),("auto-save.txt","enabled"),("retention-days.txt","60"),("other.json","x")})File.WriteAllText(Path.Combine(was,oldName),oldText);
+    File.WriteAllText(Path.Combine(goes,"b.zip"),"new");
+    var moved=new DdoMeter.CompletionStore(goes);moved.MoveFrom(was);moved.MoveFrom(was);moved.MoveFrom(Path.Combine(moving.FullName,"none"));moved.LoadRetention();
+    if(!moved.Enabled || moved.Days!=60 || File.ReadAllText(Path.Combine(goes,"a.zip"))!="1" || File.ReadAllText(Path.Combine(goes,"b.zip"))!="new" ||
+       string.Join(",",Directory.GetFiles(was).Select(Path.GetFileName).Order())!="b.zip,other.json" || moved.Warning!=null)throw new Exception("Moving runs");
+}finally{moving.Delete(true);}
+if(Plugin.LibraryFor(@"C:\Users\A\Documents",@"C:\Users\A",@"C:\Users\A\OneDrive")!=@"C:\Users\A\Documents\Unbalanced" ||
+   Plugin.LibraryFor(@"C:\Users\A\OneDrive\Documents",@"C:\Users\A",@"C:\Users\A\OneDrive")!=@"C:\Users\A\Unbalanced" ||
+   Plugin.LibraryFor(@"D:\Docs",@"C:\Users\A",null)!=@"D:\Docs\Unbalanced")throw new Exception("Library folder");
+Console.WriteLine("PASS older runs move safely and maps stay out of OneDrive");
+// The map builder is a separate program. Check what the page shows for each line it prints.
+var mapJob=new MapJob();
+if(mapJob.Read("map\t4\t673\tThe Pit") || mapJob.Status!="5 of 673 · The Pit" || mapJob.Progress is <=0 or >=.01f ||
+   mapJob.Read("map\t0\t1\tThe Pit") || mapJob.Status!="Building The Pit…" || mapJob.Read("unknown") ||
+   !mapJob.Read("done\t2\t3\t1\t0\t2500000000") || !mapJob.Status.StartsWith("2 maps built, 3 already up to date, 1 outdoor not supported. Folder size 2") ||
+   !mapJob.Read("error\tDisk full") || mapJob.Status!="Disk full")throw new Exception("Map progress");
+var gameRoot=Directory.CreateTempSubdirectory("maps");
+try{
+    var client=Path.Combine(gameRoot.FullName,"x64","dndclient64.exe");Directory.CreateDirectory(Path.GetDirectoryName(client)!);
+    if(MapJob.GameFolder(client)==gameRoot.FullName)throw new Exception("Game folder without files");
+    File.WriteAllText(Path.Combine(gameRoot.FullName,"client_gamelogic.dat"),"");
+    if(MapJob.GameFolder(client)!=gameRoot.FullName)throw new Exception("Game folder");
+    mapJob.Start(Path.Combine(gameRoot.FullName,"missing.exe"),"","x","y",0);
+    if(mapJob.Running || !mapJob.Status.Contains("missing"))throw new Exception("Missing map builder");
+    // A program that prints nothing useful and ends must not leave the page waiting.
+    mapJob.Start(Path.Combine(Environment.SystemDirectory,"where.exe"),"nothing-here",gameRoot.FullName,"y",0);
+    for(int i=0;i<100 && mapJob.Running;i++)await Task.Delay(50);
+    if(mapJob.Running || !mapJob.Status.Contains("stopped early"))throw new Exception("Map builder exit");
+    mapJob.Start(Path.Combine(Environment.SystemDirectory,"ping.exe"),"127.0.0.1","-n","20",0);
+    mapJob.Stop();
+    if(mapJob.Running || !mapJob.Status.StartsWith("Canceled"))throw new Exception("Map cancel");
+    await Task.Delay(300);
+    if(!mapJob.Status.StartsWith("Canceled"))throw new Exception("Canceled status replaced");
+}finally{gameRoot.Delete(true);}
+Console.WriteLine("PASS map builder progress, missing program, early exit and cancel");
 public sealed class FakeRow{public long Sequence;public DateTime Time;public ushort System,Message;public bool Handled;public string? Reason;public byte[]? Data;}
 public static class FakeFeed
 {

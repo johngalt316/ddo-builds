@@ -67,7 +67,9 @@ public sealed partial class Plugin
                 lock(gate)if(single==target && target.End==null){single=null;note="Single target trace canceled.";}
             }
         }
+#if DEV
         if(ImGui.Checkbox("Count overkill",ref overkill))SavePreferences();
+#endif
         ImGui.Separator();
         Color(Gold,"Data");
         static string RetentionLabel(int d)=>d==0?"Permanent":d+" days";
@@ -106,6 +108,7 @@ public sealed partial class Plugin
         }
         if(working)Text("Working…");
         ImGui.PushTextWrapPos(0);Text(note);ImGui.PopTextWrapPos();
+        DrawMaps();
 #if DEV
         ImGui.Separator();Color(Gold,"Diagnostics");
         if(ImGui.Checkbox("Show live diagnostics",ref diagnostics))SavePreferences();
@@ -123,13 +126,17 @@ public sealed partial class Plugin
             }
         }
         string duration=TimeSpan.FromMilliseconds(row.Duration).ToString(row.Duration>=3600000?@"h\:mm\:ss":row.Duration<60000?@"mm\:ss\.fff":@"mm\:ss");
+        string stats=duration;
+#if DEV
         string amount=row.Damage>=1000000?$"{row.Damage/1e6:0.##}M":row.Damage>=10000?$"{row.Damage/1e3:0.#}K":Qty(row.Damage);
         double dps=row.Damage*1000d/Math.Max(1,row.Duration);
         string rate=dps>=10000?Qty((long)Math.Round(dps)).ToUpperInvariant():dps.ToString("N1");
+        stats+=$" · {amount} damage · {rate} DPS";
+#endif
         var who=string.IsNullOrWhiteSpace(row.CharacterName)?"Character not recorded":row.CharacterName;
         if(row.World!=null)who+=" ("+row.World+")";
         string kind=target?"Single target":row.Participation switch {"party"=>"Party instance","solo"=>"Solo instance",_=>"Instance · Group unknown"};
-        return ($"{who} · {name}",$"{kind} · {duration} · {amount} damage · {rate} DPS",row.At.ToLocalTime().ToString("MMM d, h:mm tt"));
+        return ($"{who} · {name}",$"{kind} · {stats}",row.At.ToLocalTime().ToString("MMM d, h:mm tt"));
     }
     static bool TraceEntry(Completion row,bool selectable){
         var label=TraceLabel(row);
@@ -150,7 +157,6 @@ public sealed partial class Plugin
         return click;
     }
     UploadSnapshot? review;
-    bool replayRaw;
     void Picker(){
         if(chosen==null){
             Color(Gold,"Completed traces");Next();
@@ -160,19 +166,24 @@ public sealed partial class Plugin
                 if(TraceEntry(row,true)){
                     try{
                         var loaded=history.Load(row.Id);
+#if DEV
                         replay=new LocalReplay(loaded,did=>reader?.Name(did,VoK.Sdk.Enums.DdoProperty.Name),did=>Spell(did)?.Name);
-                        review=loaded;chosen=row;playbackMs=replay.Duration;playAt=0;
-                        replayWindow=0;replayRaw=false;confirmSend=false;note="";
+                        playbackMs=replay.Duration;playAt=0;replayWindow=0;replayRaw=false;
+#endif
+                        review=loaded;chosen=row;confirmSend=false;note="";
                     }catch{note="Could not read that recording.";}
                 }
             }
-        }else if(replay!=null){
+        }else if(review!=null){
             var row=chosen;
             if(ImGui.Button("Completed traces") && !working){ListTraces();return;}
             if(Width>Font*9)Next();
             ImGui.BeginDisabled(working || confirmSend);
             if(ImGui.Button("Upload Trace") && !working && !confirmSend){
-                playAt=0;note="";
+#if DEV
+                playAt=0;
+#endif
+                note="";
                 Background(()=>ReviewUpload(row.Id));
             }
             ImGui.EndDisabled();
@@ -185,7 +196,14 @@ public sealed partial class Plugin
                 if(ImGui.Button("Cancel login"))linkCancel?.Cancel();
             }
             else if(working)Text("Working…");
-            else if(!confirmSend)PlayRecording(replay);
+            else if(!confirmSend){
+#if DEV
+                if(replay!=null)PlayRecording(replay);
+#else
+                Text(TraceLabel(row).Stats);
+                ImGui.PushTextWrapPos(0);Text("To watch this run on the dungeon map, open DDOBuilds and choose Dungeons.");ImGui.PopTextWrapPos();
+#endif
+            }
             else if(review?.Build==null){
                 if(ImGui.Button("Cancel upload")){confirmSend=false;return;}
                 ImGui.PushTextWrapPos(0);Text("No build was saved with this run. Only attach your current character if it matches the recording.");ImGui.PopTextWrapPos();
@@ -209,7 +227,7 @@ public sealed partial class Plugin
                 Text("DDO Builds account @"+loginName);
                 Text("Build captured "+attached.CapturedAt.ToLocalTime().ToString("MMM d, yyyy h:mm tt"));
                 Text("Publish to the DDOBuilds leaderboard? Anyone can view this character’s name, server, build, combat summary and full replay, including where you moved and where monsters died.");
-                Text("The build can include gear, feats, enhancements and past lives. Uses one upload slot. Limit 4 MiB compressed. DPS excludes overkill.");
+                Text("The build can include gear, feats, enhancements and past lives. Uses one upload slot. Limit 4 MiB compressed.");
                 ImGui.PopTextWrapPos();
                 if(ImGui.Button("Publish trace and build")){
                     confirmSend=false;

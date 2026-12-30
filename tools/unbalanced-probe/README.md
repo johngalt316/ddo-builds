@@ -1,9 +1,12 @@
 # Unbalanced for Dungeon Helper 5
 
-Unbalanced 0.19.0 uses SDK 5.4.1. Local Reload activates the signed replacement.
+Unbalanced 0.21.0 uses SDK 5.4.1. Local Reload activates the signed replacement.
 Build `Unbalanced.csproj` from this directory in a full checkout. It also
 compiles shared code from [ddo-meter](../ddo-meter/) and embeds the repository's
 gear catalogs and icons. The website and Worker do not need to be running.
+The damage meter (Live, Instance and in-game playback) is only in development builds. Production records, saves
+and uploads runs, and builds dungeon maps. Its meter code is not compiled in, and Bundle.ps1 checks that.
+
 Live and Instance count damage attributed to the active character. An explicit
 damage origin takes precedence over the script source. Amounts come from combat
 results when available, otherwise from fractions and target maximum HP. See
@@ -22,6 +25,19 @@ build, summary and replay before sending. Earlier recordings can attach the
 current build for that upload only. This is labeled attached_later and never
 replaces a recorded snapshot. Publishing makes the name, build, summary and replay public. Account management stays private.
 Deploy the matching Worker before uploading these runs.
+
+## Dungeon maps
+
+Utilities can build maps for the [dungeon viewer](../dungeon-viewer/) from the installed game: every dungeon, or the
+one you are in. Maps go to `Documents\Unbalanced\Maps` and saved runs to `Documents\Unbalanced\Runs`; browsers cannot
+open AppData. If Documents is inside OneDrive, both go to `Unbalanced` in the user folder instead. Runs saved by older
+versions move there on the first start. The website's Dungeons page reads this folder.
+ They contain game geometry and textures, so they stay on the
+PC and are never uploaded. Finished maps are skipped next time until the game updates. Outdoor areas are not supported.
+
+The work runs in a separate signed program, [UnbalancedMaps](../unbalanced-maps/), at the lowest priority. Inside the
+game its memory use caused pauses of 50 to 110 ms. It reads the game folder, writes only to the maps folder, makes no
+network connections, and closes with the game.
 
 ## Movement and monster deaths
 
@@ -47,7 +63,7 @@ sentient jewel and Filigree or ArtifactFiligree with the optional Rare flag.
 Preserve upstream names. Add aliases in the site data as described in
 [DATA_PATCHES.md](../../docs/DATA_PATCHES.md). Test both direct export and
 the archived build against the same schema.
-Open Replay to select a local recording. Upload Trace starts Discord pairing
+Open Runs to select a local recording. Upload Trace starts Discord pairing
 when needed and always returns to review before publication.
 
 ## Build and distribution
@@ -59,6 +75,7 @@ Keep signing material outside the repository. Use .NET 10 and PowerShell 7.
 The website and signed archive share `TERMS.txt`. Keep each heading and its
 paragraph together, with blank lines between sections. Package a new release
 when the terms change.
+- `dotnet build -c Release ../unbalanced-maps` creates the map builder. Bundle.ps1 needs it.
 - `dotnet build -c Release` creates the production DLL without probe code.
 - `dotnet build -c Release -p:DEV=true` creates a separate DEV build in bin/DEV.
 - `dotnet run --project tests -c Release` tests the DEV build.

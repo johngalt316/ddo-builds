@@ -5,7 +5,7 @@ if($Dev -and $StageDownload){throw "Development plugins cannot be staged for dis
 $build=if($Dev){"bin\DEV\Release"}else{"bin\Release"}
 $source=Join-Path $PSScriptRoot "$build\net10.0-windows"
 $metadata=[Text.Encoding]::ASCII.GetString([IO.File]::ReadAllBytes("$source\Unbalanced.dll"))
-foreach($symbol in 'ProbeJournal','DrawProbe','CheckClock','OnEffectAblativeUse'){
+foreach($symbol in 'ProbeJournal','DrawProbe','CheckClock','OnEffectAblativeUse','MeterView','PlayRecording','DrawTimeline'){
     if($metadata.Contains($symbol) -ne $Dev.IsPresent){throw "Unexpected plugin flavor at $symbol. Rebuild before signing."}
 }
 $version=[Reflection.AssemblyName]::GetAssemblyName("$source\Unbalanced.dll").Version.ToString()
@@ -26,14 +26,19 @@ $cert=Get-ChildItem Cert:\CurrentUser\My | Where-Object {
 if(!$cert){throw "Matching author certificate unavailable"}
 New-Item -ItemType Directory -Path $dir |Out-Null
 foreach($ext in 'dll','deps.json'){Copy-Item -LiteralPath "$source\Unbalanced.$ext" -Destination $dir}
+# The map builder runs outside the game. It loads the SDK from Dungeon Helper's own folder.
+$maps=Join-Path $PSScriptRoot "../unbalanced-maps/bin/Release/net10.0"
+foreach($ext in 'exe','dll','deps.json','runtimeconfig.json'){Copy-Item -LiteralPath "$maps/UnbalancedMaps.$ext" -Destination $dir}
 foreach($ext in 'entitlement','entitlement.sig'){Copy-Item -LiteralPath "$Registration\Unbalanced.$ext" -Destination $dir}
 Copy-Item -LiteralPath "$Registration\public.pem" -Destination "$dir\Unbalanced.pem"
 Copy-Item -LiteralPath "$PSScriptRoot\TERMS.txt" -Destination $dir
 $tool=Get-ChildItem "${env:ProgramFiles(x86)}\Windows Kits\10\bin\*\x64\signtool.exe" |Sort-Object FullName -Descending|Select-Object -First 1
-& $tool.FullName sign /fd SHA256 /s My /sha1 $cert.Thumbprint "$dir\Unbalanced.dll"
-if($LASTEXITCODE){throw "DLL signing failed"}
-$sig=Get-AuthenticodeSignature "$dir\Unbalanced.dll"
-if($sig.SignerCertificate.Thumbprint -ne $cert.Thumbprint -or $sig.Status -eq 'HashMismatch'){throw "Unexpected signer or hash mismatch"}
+foreach($name in 'UnbalancedMaps.exe','UnbalancedMaps.dll','Unbalanced.dll'){
+    & $tool.FullName sign /fd SHA256 /s My /sha1 $cert.Thumbprint "$dir\$name"
+    if($LASTEXITCODE){throw "Signing failed: $name"}
+    $sig=Get-AuthenticodeSignature "$dir\$name"
+    if($sig.SignerCertificate.Thumbprint -ne $cert.Thumbprint -or $sig.Status -eq 'HashMismatch'){throw "Unexpected signer or hash mismatch: $name"}
+}
 "Authenticode: $($sig.Status) ($($sig.SignerCertificate.Subject))"
 $entries=@(Get-ChildItem -LiteralPath $dir -File |Sort-Object Name|ForEach-Object {
     [ordered]@{path=$_.Name;sha256=(Get-FileHash -LiteralPath $_.FullName).Hash}

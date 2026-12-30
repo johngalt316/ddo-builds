@@ -1,3 +1,4 @@
+#nullable disable
 using System.Text;
 using System.Text.Json;
 using System.Text.RegularExpressions;
@@ -6,30 +7,53 @@ using VoK.Sdk.Dat;
 using VoK.Sdk.Enums;
 using VoK.Sdk.Properties;
 
-record Objective(string Text,string Done,string Story,bool Optional);
-record Quest(uint Id,string Title,string Destination,uint[] Blocks,int? Normal,int? Hard,int? Elite,List<Objective> Objectives);
+namespace DungeonMaps;
+
+internal record Objective(string Text,string Done,string Story,bool Optional);
+internal record Quest(uint Id,string Title,string Destination,uint[] Blocks,int? Normal,int? Hard,int? Elite,List<Objective> Objectives);
 
 // Finds quests by name and the block that holds each quest's arrival point.
-static class Quests
+internal static class Quests
 {
-    public static List<Quest> Find(string text,string game,string cache,IPropertyMaster master,TextWriter log)
+    // Reads one quest. Null when the row is not a quest with an arrival point and a name.
+    public static Quest Read(GameFiles files,uint id,Dictionary<string,List<string>> blocks)
     {
-        var blocks=Destinations(game,cache,master,log);
+        var master=files.Master;var row=master.GetPropertyCollection(id);
+        var title=Text(row?.GetProperty((uint)DdoProperty.Quest_Name),master,row);
+        if(string.IsNullOrWhiteSpace(title))return null;
+        var to=Value(row.GetProperty((uint)DdoProperty.Teleport_Destination));
+        int? Level(DdoProperty p)=>int.TryParse(Value(row.GetProperty((uint)p)),out var n)?n:null;
+        return new(id,title,to,to!=null && blocks!=null && blocks.TryGetValue(to,out var b)?b.Select(x=>Convert.ToUInt32(x,16)).ToArray():[],
+            Level(DdoProperty.Quest_CR_Normal),Level(DdoProperty.Quest_CR_Hard),Level(DdoProperty.Quest_CR_Elite),Objectives(row,master));
+    }
+    // Every quest whose arrival point is in a readable block, one per arrival point.
+    public static List<Quest> All(GameFiles files,string cache,TextWriter log,CancellationToken cancel=default)
+    {
+        var blocks=Destinations(files,cache,log,cancel);var found=new List<Quest>();
+        var name=BitConverter.GetBytes((uint)DdoProperty.Quest_Name);var to=BitConverter.GetBytes((uint)DdoProperty.Teleport_Destination);
+        foreach(var f in files.Logic.FileList.Where(f=>f.Id>>24==0x79 && f.Size>300)){
+            cancel.ThrowIfCancellationRequested();
+            try{
+                var raw=files.Logic.GetFileContents(f.Id).AsSpan();
+                if(raw.IndexOf(name)<0 || raw.IndexOf(to)<0)continue;
+                if(Read(files,f.Id&0xFFFFFF|0x70000000,blocks) is {Blocks.Length:>0} q)found.Add(q);
+            }catch(Exception e) when(e is not OperationCanceledException){log.WriteLine($"  {f.Id:X8} unreadable: {e.Message}");}
+        }
+        return found.GroupBy(q=>(q.Blocks[0],q.Destination.ToLowerInvariant())).Select(g=>g.OrderBy(q=>q.Id).First()).OrderBy(q=>q.Title,StringComparer.OrdinalIgnoreCase).ToList();
+    }
+    public static List<Quest> Find(string text,GameFiles files,string cache,TextWriter log)
+    {
+        var blocks=Destinations(files,cache,log);
         // A definition refers to its text by string table, so search the tables first.
-        var local=DatFactory.LoadDatFile(Path.Combine(game,"client_local_English.dat"));var needle=Encoding.Unicode.GetBytes(text);
+        var local=DatFactory.LoadDatFile(Path.Combine(files.Folder,"client_local_English.dat"));var needle=Encoding.Unicode.GetBytes(text);
         var tables=local.FileList.Where(f=>{try{return local.GetFileContents(f.Id).AsSpan().IndexOf(needle)>=0;}catch{return false;}}).Select(f=>BitConverter.GetBytes(f.Id)).ToList();
-        var logic=DatFactory.LoadDatFile(Path.Combine(game,"client_gamelogic.dat"));var found=new List<Quest>();
-        foreach(var f in logic.FileList.Where(f=>f.Id>>24==0x79 && f.Size>300)){
-            byte[] raw;try{raw=logic.GetFileContents(f.Id);}catch{continue;}
+        var found=new List<Quest>();
+        foreach(var f in files.Logic.FileList.Where(f=>f.Id>>24==0x79 && f.Size>300)){
+            byte[] raw;try{raw=files.Logic.GetFileContents(f.Id);}catch{continue;}
             if(!tables.Any(t=>raw.AsSpan().IndexOf(t)>=0))continue;
             try{
-                var id=f.Id&0xFFFFFF|0x70000000;var row=master.GetPropertyCollection(id);
-                var title=Text(row?.GetProperty((uint)DdoProperty.Quest_Name),master,row);
-                if(title?.Contains(text,StringComparison.OrdinalIgnoreCase)!=true)continue;
-                var to=Value(row.GetProperty((uint)DdoProperty.Teleport_Destination));
-                int? Level(DdoProperty p)=>int.TryParse(Value(row.GetProperty((uint)p)),out var n)?n:null;
-                found.Add(new(id,title,to,to!=null && blocks.TryGetValue(to,out var b)?b.Select(x=>Convert.ToUInt32(x,16)).ToArray():[],
-                    Level(DdoProperty.Quest_CR_Normal),Level(DdoProperty.Quest_CR_Hard),Level(DdoProperty.Quest_CR_Elite),Objectives(row,master)));
+                var quest=Read(files,f.Id&0xFFFFFF|0x70000000,blocks);
+                if(quest?.Title.Contains(text,StringComparison.OrdinalIgnoreCase)==true)found.Add(quest);
             }catch(Exception e){log.WriteLine($"  {f.Id:X8} unreadable: {e.Message}");}
         }
         return found;
@@ -61,21 +85,22 @@ static class Quests
     static string Text(IProperty p,IPropertyMaster master,IPropertyCollection row)=>
         p is IStringInfoProperty s?(string.IsNullOrEmpty(s.Text)?s.GetText(master,null,row):s.Text)?.Trim():null;
     static string Value(IProperty p)=>p?.ToString()?.Split(": ",2).Last().Trim();
-    static Dictionary<string,List<string>> Destinations(string game,string cache,IPropertyMaster master,TextWriter log)
+    static Dictionary<string,List<string>> Destinations(GameFiles files,string cache,TextWriter log,CancellationToken cancel=default)
     {
         // The index depends on the game version, so rebuild it when a cell file changes.
-        var stamp=Enumerable.Range(1,4).Max(n=>File.GetLastWriteTimeUtc(Path.Combine(game,$"client_cell_{n}.dat"))).Ticks;
+        var stamp=Enumerable.Range(1,4).Max(n=>File.GetLastWriteTimeUtc(Path.Combine(files.Folder,$"client_cell_{n}.dat"))).Ticks;
         var path=Path.Combine(cache,$"destinations-{stamp}.json");
         if(File.Exists(path))return new(JsonSerializer.Deserialize<Dictionary<string,List<string>>>(File.ReadAllText(path)),StringComparer.OrdinalIgnoreCase);
         var blocks=new Dictionary<string,List<string>>(StringComparer.OrdinalIgnoreCase);int unreadable=0;
         for(int n=1;n<=4;n++){
-            var cell=DatFactory.LoadDatFile(Path.Combine(game,$"client_cell_{n}.dat"));
+            var cell=files.Cell((uint)n);
             foreach(var f in cell.FileList.Where(f=>f.Id>>20==0x802))try{
-                foreach(var e in LandblockInfo.Load(cell,master,f.Id).Entities.Where(e=>e.Name!=null && e.EntityType.ToString()=="TeleportDestination")){
+                cancel.ThrowIfCancellationRequested();
+                foreach(var e in LandblockInfo.Load(cell,files.Master,f.Id).Entities.Where(e=>e.Name!=null && e.EntityType.ToString()=="TeleportDestination")){
                     if(!blocks.TryGetValue(e.Name,out var list))blocks[e.Name]=list=[];
                     list.Add(f.Id.ToString("X8"));
                 }
-            }catch{unreadable++;}
+            }catch(Exception e) when(e is not OperationCanceledException){unreadable++;}
         }
         Directory.CreateDirectory(cache);File.WriteAllText(path,JsonSerializer.Serialize(blocks));
         log.WriteLine($"Indexed {blocks.Count} destinations. {unreadable} blocks could not be read.");

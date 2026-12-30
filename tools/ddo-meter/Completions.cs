@@ -33,6 +33,17 @@ internal sealed class CompletionStore(string folder)
     readonly Dictionary<Guid,(Completion Info,UploadSnapshot Data)> recent=new();
     public string? Warning {get;private set;}
 #if DH5
+    // Runs and their settings used to be inside AppData. Nothing is replaced: a file that exists in both places stays put.
+    public void MoveFrom(string old){
+        try{
+            if(!Directory.Exists(old))return;
+            Directory.CreateDirectory(folder);
+            foreach(var path in Directory.EnumerateFiles(old).Where(p=>Path.GetExtension(p) is ".zip" || Path.GetFileName(p) is "auto-save.txt" or "retention-days.txt").ToArray()){
+                var target=Path.Combine(folder,Path.GetFileName(path));
+                if(!File.Exists(target))File.Move(path,target);
+            }
+        }catch(Exception ex) when(ex is IOException or UnauthorizedAccessException){Warning="Some older runs could not be moved. They are in "+old;}
+    }
     internal static readonly int[] Periods=[7,14,30,60,90,0];
     string RetentionFile=>Path.Combine(folder,"retention-days.txt");
     int days=30;
