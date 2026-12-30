@@ -47,8 +47,8 @@ if(fight.Events.Count!=12 || fight.Events.Sum(e=>e.Raw)!=747 || fight.Events.Sum
 var entry=new DdoMeter.Completion(Guid.NewGuid(),DateTime.UtcNow,"Instance","Cold Snap Heroic R1",621453,40221);
 var caption=Plugin.TraceLabel(entry with {CharacterName="Testhero"});
 var targetCaption=Plugin.TraceLabel(entry with {Type="Target",Place="Lamordia Sea Lion",Duration=1750});
-if(caption.Title!="Testhero · Cold Snap · Heroic R1" || !targetCaption.Title.StartsWith("Character not recorded") || !caption.Stats.Contains("10:21") || !caption.Stats.Contains("damage") ||
-   !caption.Stats.Contains("DPS") || !targetCaption.Stats.StartsWith("Single target") || !targetCaption.Stats.Contains("00:01.750"))
+if(caption.Title!="Testhero · Cold Snap · Heroic R1" || !targetCaption.Title.StartsWith("Character not recorded") || !caption.Stats.Contains("10:21") || caption.Stats.Contains("damage") ||
+   caption.Stats.Contains("DPS") || !targetCaption.Stats.StartsWith("Single target") || !targetCaption.Stats.Contains("00:01.750"))
     throw new Exception("Completion labels");
 var focused=new PersonalRun{Focus=18};
 var whole=new PersonalRun();

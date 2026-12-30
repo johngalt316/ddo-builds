@@ -5,8 +5,11 @@ if($Dev -and $StageDownload){throw "Development plugins cannot be staged for dis
 $build=if($Dev){"bin\DEV\Release"}else{"bin\Release"}
 $source=Join-Path $PSScriptRoot "$build\net10.0-windows"
 $metadata=[Text.Encoding]::ASCII.GetString([IO.File]::ReadAllBytes("$source\Unbalanced.dll"))
-foreach($symbol in 'ProbeJournal','DrawProbe','CheckClock','OnEffectAblativeUse','MeterView','PlayRecording','DrawTimeline'){
+foreach($symbol in 'ProbeJournal','DrawProbe','CheckClock','OnEffectAblativeUse'){
     if($metadata.Contains($symbol) -ne $Dev.IsPresent){throw "Unexpected plugin flavor at $symbol. Rebuild before signing."}
+}
+foreach($symbol in 'MeterView','PlayRecording','DrawTimeline','DrawRows'){
+    if($metadata.Contains($symbol)){throw "The published plugin must not contain the damage meter: $symbol"}
 }
 $version=[Reflection.AssemblyName]::GetAssemblyName("$source\Unbalanced.dll").Version.ToString()
 $dir=Join-Path $PSScriptRoot ("bundle\"+[guid]::NewGuid()+"\Unbalanced")

@@ -40,7 +40,6 @@ public sealed partial class Plugin : IPlugin
         history.LoadRetention();
         events.OnUserInputState.AddHandler(Input);
 #if DEV
-        LoadPreferences();
         events.OnRunScript.AddHandler(e=>OnScript(e,false));
         Subscribe(events);
         events.OnLogout.AddHandler(()=>{Stop("logout");Logout();return Task.CompletedTask;});

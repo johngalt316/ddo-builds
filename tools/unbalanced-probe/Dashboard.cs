@@ -22,12 +22,8 @@ public sealed partial class Plugin
         if(selected)ImGui.PopStyleColor();
         return clicked;
     }
-    // The damage meter (MeterView.cs) is only in development builds. Production records, saves and uploads runs.
-#if DEV
-    static readonly string[] Pages=["Live","Instance","Runs","Utilities"];
-#else
+    // This is the published plugin. It records, saves and uploads runs and has no damage meter.
     static readonly string[] Pages=["Runs","Utilities"];
-#endif
     int page;
     bool confirmClear,confirmSend;
     Completion[] choices=[];
@@ -57,16 +53,10 @@ public sealed partial class Plugin
                 if(i!=0)Next();
                 if(Choice(Pages[i],page==i) && page!=i){
                     confirmSend=false;page=i;
-#if DEV
-                    playAt=0;
-#endif
                     if(Pages[i]=="Runs" && chosen==null)ListTraces();
                 }
             }
             ImGui.Separator();
-#if DEV
-            if(page<2){MeterView(page==0);return;}
-#endif
             if(Pages[page]=="Utilities")Utilities();
             else{
                 if(chosen==null)RecordingStatus();
@@ -86,9 +76,6 @@ public sealed partial class Plugin
     }
     void CloseTrace(){
         chosen=null;review=null;confirmSend=false;
-#if DEV
-        replay=null;playAt=0;
-#endif
     }
     void AutoSaveOption(){
         if(ImGui.Checkbox("Auto Save completions",ref autoSave)){

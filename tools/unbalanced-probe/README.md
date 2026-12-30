@@ -1,22 +1,22 @@
 # Unbalanced for Dungeon Helper 5
 
-Unbalanced 0.21.0 uses SDK 5.4.1. Local Reload activates the signed replacement.
+Unbalanced 0.22.0 uses SDK 5.4.1. Local Reload activates the signed replacement.
 Build `Unbalanced.csproj` from this directory in a full checkout. It also
 compiles shared code from [ddo-meter](../ddo-meter/) and embeds the repository's
 gear catalogs and icons. The website and Worker do not need to be running.
-The damage meter (Live, Instance and in-game playback) is only in development builds. Production records, saves
-and uploads runs, and builds dungeon maps. Its meter code is not compiled in, and Bundle.ps1 checks that.
+This is the published plugin. It records, saves and uploads runs, and builds dungeon maps. It has no damage meter in
+any build, and Bundle.ps1 checks that.
 
-Live and Instance count damage attributed to the active character. An explicit
+Recordings count damage attributed to the active character. An explicit
 damage origin takes precedence over the script source. Amounts come from combat
 results when available, otherwise from fractions and target maximum HP. See
-[Combat results meter](#combat-results-meter) for how hits are assigned. The website score excludes estimated overkill.
+[Combat results](#combat-results) for how hits are assigned. The website score excludes estimated overkill.
 Utilities provides build export and local retention controls. Saved runs expire
 after 30 days by default. The menu also offers 7, 14, 60 and 90 days or
 Permanent. Changing the interval applies to existing archives at the next
 cleanup. Only completed local runs are eligible. The DEV build adds diagnostics.
-Create Single Target Trace locks Live to the selected target until death or cancellation.
-Instance continues recording all personal damage. Auto Save completions applies to both.
+Create Single Target Trace follows the selected target until death or cancellation.
+The instance recording continues. Auto Save completions applies to both.
 A trace starts reading the active character's build on its first personal damage
 event. Single target traces wait for the selected target's first personal hit.
 The archive includes the character name in info.json and a build.DDOBuild file
@@ -32,8 +32,7 @@ Utilities can build maps for the [dungeon viewer](../dungeon-viewer/) from the i
 one you are in. Maps go to `Documents\Unbalanced\Maps` and saved runs to `Documents\Unbalanced\Runs`; browsers cannot
 open AppData. If Documents is inside OneDrive, both go to `Unbalanced` in the user folder instead. Runs saved by older
 versions move there on the first start. The website's Dungeons page reads this folder.
- They contain game geometry and textures, so they stay on the
-PC and are never uploaded. Finished maps are skipped next time until the game updates. Outdoor areas are not supported.
+Maps contain game geometry and textures, so they stay on the PC and are never uploaded. Finished maps are skipped next time until the game updates. Outdoor areas are not supported.
 
 The work runs in a separate signed program, [UnbalancedMaps](../unbalanced-maps/), at the lowest priority. Inside the
 game its memory use caused pauses of 50 to 110 ms. It reads the game folder, writes only to the maps folder, makes no
@@ -121,11 +120,11 @@ server's combat feedback, message 0x0518:0x0010, as combatResult. The SDK has no
 event for it. The reader copies Dungeon Helper's own recent-message list through
 reflection, without hooks or patches, and keeps only that message. This is not a
 supported interface. A host update can remove it, in which case combatFeed
-reports available false and the dump continues. See Combat results meter for the
+reports available false and the dump continues. See Combat results for the
 known fields.
 A message with an unexpected layout is written as combatUnread. combatMissed counts any
 messages, of every type, that left the list before they were read.
-These recordings stay local and do not affect DPS.
+These recordings stay local.
 
 Ordinary SDK property snapshots can also contain health fields.
 `node Damage.mjs path-to-probe.jsonl` reports the originator, flags and fraction
@@ -134,11 +133,11 @@ overkill. A late max HP lookup is flagged. Missing max HP remains unknown.
 Do not add these rows as hit counts or confirmed totals until overlapping
 callbacks, multipliers and rounding have been checked against the game.
 
-## Combat results meter
+## Combat results
 
-The meter reads combat results whenever capture is on. It copies Dungeon Helper's own
+The recorder reads combat results whenever capture is on. It copies Dungeon Helper's own
 recent-message list through reflection, without hooks or patches. This is not a
-supported interface. If a host update removes it, the meter uses damage scripts alone.
+supported interface. If a host update removes it, the recorder uses damage scripts alone.
 
 **Source.** Damage scripts skip some hits, can be missing altogether, and report
 damage before reduction. Combat results report the hit points lost. When both
@@ -180,15 +179,6 @@ Misses were recorded on training dummies. Grazing hits and dodges were recorded 
 against players. Ranged and thrown results have not been recorded. Saved replays and
 uploads keep the ability but not the (inferred) label, and show additional hits as
 Unassigned.
-
-## Target DPS
-
-With Live or Instance grouped by Target, each row's DPS is its damage divided by the
-time the target was alive after first taking damage. Targets that share a name share a
-row, and their times are added together. Each target counts for at least one second.
-Live only counts the part inside its window. A target that survives or is left behind
-counts as alive until the run ends. The total above the list, other groupings and
-Replay divide by the full interval.
 
 ## Quest timing
 

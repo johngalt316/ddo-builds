@@ -207,7 +207,7 @@ internal sealed class UploadSegment(bool focused, Func<long>? clock=null)
         var chunks=parts.Append(Seal()).ToArray();
         var sha256=chunks.Select(p=>Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(p)).ToLowerInvariant()).ToArray();
         var json=JsonSerializer.Serialize(new {header,summary,sha256});
-        return new(IdKey,json,chunks,$"{type} · {zone.Place} · {durationMs/1000d:N1}s · {self*1000d/durationMs:N0} personal DPS");
+        return new(IdKey,json,chunks,$"{type} · {zone.Place} · {durationMs/1000d:N1}s");
     }
     static uint? Id(uint value)=>value==0?null:value;
 }
