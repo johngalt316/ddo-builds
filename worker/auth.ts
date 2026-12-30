@@ -1,4 +1,4 @@
-import { dailyQuota, digest, type RunBindings } from './runs';
+import { dailyQuota, deleteRuns, digest, type RunBindings } from './runs';
 
 export interface AuthBindings extends RunBindings {
   DISCORD_CLIENT_ID?: string;
@@ -71,7 +71,7 @@ export async function handleAuth(req:Request,env:AuthBindings,url:URL) {
       const pending=await db.prepare('SELECT 1 FROM trace_pairings WHERE device_hash=? AND expires>unixepoch()').bind(key).first();
       return pending?json({pending:true},202):json({error:'expired or disconnected'},401);
     }
-    if(req.method==='POST' && req.headers.get('origin')!==origin) return json({error:'invalid origin'},403);
+    if((req.method==='POST'||req.method==='DELETE') && req.headers.get('origin')!==origin) return json({error:'invalid origin'},403);
     if(path==='discord' && req.method==='POST') {
       const verifier=random(), state=random();
       const hash=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(verifier));
@@ -120,13 +120,23 @@ export async function handleAuth(req:Request,env:AuthBindings,url:URL) {
       return new Response(item.xml,{headers:{...headers,'content-type':'application/octet-stream',
         'content-disposition':'attachment; filename="Unbalanced-'+path.split('/')[1]+'.DDOBuild"','x-content-type-options':'nosniff'}});
     }
+    const removing=path.match(/^history(?:\/([0-9a-f-]{36}))?$/);
+    if(removing && req.method==='DELETE') {
+      if(!env.RUN_FILES) return json({error:'archive unavailable'},503);
+      const deleted=await deleteRuns(db,env.RUN_FILES,user.owner_id,removing[1]);
+      return deleted||!removing[1]?json({deleted}):json({error:'not found'},404);
+    }
     if(path==='history' && req.method==='GET') {
+      const offset=Number(url.searchParams.get('offset')??0);
+      if(!Number.isSafeInteger(offset)||offset<0) return json({error:'invalid offset'},400);
       const rows=await db.prepare(`SELECT r.id, upload_type, started_at, duration_ms, quest_did, area_did, world, participation, game_build, meter_version, schema_version,
         target_did, skulls, tier, difficulty, self_estimate, character_name AS characterName, build_url AS buildUrl,
         build_source AS buildSource,json_extract(client_manifest,'$.build.capturedAt') AS buildCapturedAt FROM trace_runs r JOIN trace_scores s ON s.run_id=r.id
-        WHERE r.owner_id=? AND r.deleting=0 AND s.revision='hp-v1' ORDER BY started_at DESC,r.id DESC LIMIT 20`)
-        .bind(user.owner_id).all();
-      return json(rows.results);
+        WHERE r.owner_id=? AND r.deleting=0 AND s.revision='hp-v1' ORDER BY started_at DESC,r.id DESC LIMIT 20 OFFSET ?`)
+        .bind(user.owner_id,offset).all();
+      const total=await db.prepare(`SELECT COUNT(*) AS n FROM trace_runs r JOIN trace_scores s ON s.run_id=r.id
+        WHERE r.owner_id=? AND r.deleting=0 AND s.revision='hp-v1'`).bind(user.owner_id).first<number>('n');
+      return json({runs:rows.results,total});
     }
     if(path==='device/approve' && req.method==='POST') {
       const code=req.headers.get('x-meter-code');

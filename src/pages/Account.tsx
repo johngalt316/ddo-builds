@@ -20,34 +20,77 @@ async function english<T>(file:string):Promise<T> {
   if(!response.ok)throw new Error('Names unavailable');
   return response.json();
 }
+const pageSize=20;
 function UploadHistory(){
   const [runs,setRuns]=useState<(Run&{label:string})[]>();
+  const [total,setTotal]=useState(0);
+  const [page,setPage]=useState(0);
   const [busy,setBusy]=useState(false);
-  const [failed,setFailed]=useState(false);
-  async function load(){
-    setBusy(true);setFailed(false);
+  const [deleting,setDeleting]=useState('');
+  const [failed,setFailed]=useState('');
+  const [note,setNote]=useState('');
+  // Returns false when the server could not confirm the list. Old rows are cleared rather than shown as current.
+  async function load(wanted:number){
+    setBusy(true);
     try {
-      const rows=await api<Run[]>('history');
+      const get=(n:number)=>api<{runs:Run[],total:number}>('history?offset='+n*pageSize);
+      let data=await get(wanted);
+      // Deleting the last run on a page leaves it empty, so step back to the new last page.
+      if(!data.runs.length&&data.total){wanted=Math.ceil(data.total/pageSize)-1;data=await get(wanted);}
+      const rows=data.runs;
       const targets:Names=rows.some(r=>r.target_did)?await english<Names>('monsters'):{};
       const places=rows.some(r=>r.quest_did||r.area_did)?await english<{quests:Names,areas:Names}>('combat-names'):undefined;
       setRuns(rows.map(r=>({...r,label:r.upload_type==='target'
         ? targets[String(r.target_did)]??(r.target_did?'Target '+r.target_did:'Focused target')
         : places?.quests[String(r.quest_did)]??places?.areas[String(r.area_did)]??('Quest '+r.quest_did)})));
-    }catch{setFailed(true);}finally{setBusy(false);}
+      setTotal(data.total);setPage(wanted);
+      return true;
+    }catch{setRuns(undefined);setTotal(0);return false;}finally{setBusy(false);}
   }
+  async function open(wanted:number){
+    setNote('');setFailed('');
+    if(!await load(wanted))setFailed('Could not load uploads. Please try again.');
+  }
+  async function remove(run?:Run&{label:string}){
+    const what=run?'your '+run.label+' upload from '+new Date(run.started_at).toLocaleString():total===1?'your only upload':'all '+total+' of your uploads';
+    if(!window.confirm('Delete '+what+'?\n\nThis permanently removes the runs, replays and build links from the website. Recordings on your PC are not affected.'))return;
+    setDeleting(run?.id??'all');setFailed('');setNote('');
+    try {
+      const response=await fetch('/api/auth/history'+(run?'/'+run.id:''),{method:'DELETE',cache:'no-store',redirect:'error'});
+      // 404 means it is already gone, for example deleted in another tab.
+      const done=response.ok||response.status===404;
+      // Report the result only once the list matches what is on the website.
+      const current=await load(run?page:0);
+      if(!done)setFailed('Could not finish deleting. '+(current?'The list shows what is still on the website.':'Please reload the page to see what is left.'));
+      else if(!current)setFailed('Deleted, but the list could not be refreshed. Please reload the page.');
+      else setNote(run?run.label+' upload deleted.':'All uploads deleted.');
+    }catch{
+      setFailed('Could not reach the website. '+(await load(page)?'The list shows what is still there.':'Please reload the page to see what is left.'));
+    }finally{setDeleting('');}
+  }
+  const locked=busy||!!deleting;
+  const pages=Math.ceil(total/pageSize);
   return <div className={s.panel}>
-    <div className={s.row}><h2>Recent uploads</h2>
-      <Button disabled={busy} onClick={()=>void load()}>{busy?'Loading…':runs?'Refresh':'Show my runs'}</Button>
+    <div className={s.row}><h2>Your uploads{runs?' ('+total+')':''}</h2>
+      <Button disabled={locked} onClick={()=>void open(page)}>{busy?'Loading…':runs?'Refresh':'Show my runs'}</Button>
     </div>
-    {failed&&<p role="alert">Could not load uploads. Please try again.</p>}
-    {runs?.length===0&&<p>No recordings uploaded yet.</p>}
+    {failed&&<p role="alert">{failed}</p>}
+    <p role="status" className={s.note}>{note}</p>
+    {runs&&!total&&<p>No recordings uploaded.</p>}
     {runs?.map(r=><div className={s.row} key={r.id}>
       {r.characterName&&<span><a href={r.buildUrl??'/api/auth/history/'+r.id+'/build'}>{r.characterName}{r.world?' ('+r.world+')':''} · Build</a>
         {r.buildUrl&&<> · <a href={'/dungeons?replay='+r.id}>Replay</a></>}<br/>
         {r.buildCapturedAt&&'Build captured '+new Date(r.buildCapturedAt).toLocaleString()}</span>}
       <span><strong>{r.label}{r.skulls?' · R'+r.skulls:''}</strong> {r.upload_type==='instance'&&<Participation value={r.participation}/>}<br/>{new Date(r.started_at).toLocaleString()}</span>
       <span>{(r.duration_ms/1000).toFixed(1)}s</span>
+      <Button size="sm" disabled={locked} aria-label={'Delete '+r.label+' upload'} onClick={()=>void remove(r)}>{deleting===r.id?'Deleting…':'Delete'}</Button>
     </div>)}
+    {total>0&&<div className={s.row}>
+      {pages>1&&<span className={s.pager}><Button size="sm" disabled={locked||!page} onClick={()=>void open(page-1)}>Previous</Button>
+        <span>{page+1} / {pages}</span>
+        <Button size="sm" disabled={locked||page+1>=pages} onClick={()=>void open(page+1)}>Next</Button></span>}
+      <Button size="sm" className={s.deleteAll} disabled={locked} onClick={()=>void remove()}>{deleting==='all'?'Deleting…':'Delete all'}</Button>
+    </div>}
   </div>;
 }
 

@@ -8,6 +8,9 @@
 .discord { border:0; border-radius:5px; background:#4752c4; color:white; font:inherit; font-weight:650; width:100%; padding:.8rem; cursor:pointer; margin-top:.4rem; }
 .discord:hover { background:#5460db; }
 .row { display:flex; align-items:center; justify-content:space-between; gap:.75rem; flex-wrap:wrap; margin:.75rem 0; }
+.page .note:empty { display:none; }
+.pager { display:flex; align-items:center; gap:.75rem; }
+.row .deleteAll { margin-left:auto; color:#ff9c9c; border-color:#8a4444; }
 .code { font:700 1.7rem var(--font-mono); letter-spacing:.12em; text-align:center; }
 .page details { border-top:1px solid var(--color-border); margin-top:1rem; padding-top:1rem; }
 .page summary { cursor:pointer; color:var(--color-text-muted); font-size:.9rem; }

@@ -32,6 +32,8 @@ test('Discord PKCE, identity continuity, scoped meter tokens and logout',async()
     }
     for(const sql of readFileSync('worker/migrations/0007_meter_pairing.sql','utf8').trim().split(/\r?\n\r?\n/))
       await db.prepare(sql).run();
+    for(const name of ['0004_chunk_uploads','0005_client_summary','0008_run_builds','0010_trace_share'])
+      for(const sql of readFileSync('worker/migrations/'+name+'.sql','utf8').trim().split(/\r?\n\r?\n/))await db.prepare(sql).run();
     const call=(path:string,cookie='',method='GET',site=origin)=>mf.dispatchFetch(origin+'/api/auth/'+path,
       {method,headers:{cookie,origin:site},redirect:'manual'});
     const post=(path:string,cookie='')=>call(path,cookie,'POST');
@@ -65,6 +67,57 @@ test('Discord PKCE, identity continuity, scoped meter tokens and logout',async()
     expect((await post('meter',first)).status).toBe(401);
     const again=await login();
     expect(await db.prepare('SELECT COUNT(*) AS n FROM trace_accounts').first('n')).toBe(1);
+    // Uploads: only the signed-in owner can delete, and the replay goes with the run.
+    const files=await mf.getR2Bucket('RUN_FILES');
+    const owner=await db.prepare('SELECT owner_id FROM trace_accounts').first<string>('owner_id');
+    const add=async(who:string,n:number,deleting=0)=>{
+      const id=crypto.randomUUID(),session=crypto.randomUUID();
+      await db.prepare(`INSERT INTO trace_runs(id,owner_id,client_run_id,object_key,content_sha256,schema_version,meter_version,upload_type,stored_bytes,
+        started_at,duration_ms,quest_did,character_level,capture_complete,measurement,attribution,replay_parts,build_url,build_encoded,deleting)
+        VALUES (?,?,?,?,'x','v','v','instance',1,?,1000,1,8,1,'m','a',2,?,'gtest',?)`)
+        .bind(id,who,id,id,'2026-12-'+String(n).padStart(2,'0')+'T00:00:00Z','/b/'+id,deleting).run();
+      await db.prepare("UPDATE trace_runs SET upload_session=?,client_manifest='{\"header\":{}}' WHERE id=?").bind(session,id).run();
+      await db.prepare("INSERT INTO trace_scores(run_id,revision,observed_loss,self_estimate,other_estimate,unattributed,self_hp_gained,reason) VALUES (?,'hp-v1',0,0,0,0,0,'t')").bind(id).run();
+      for(const part of [0,1])await files.put('replays/'+session+'/'+part,'x');
+      return id;
+    };
+    await db.prepare('UPDATE trace_accounts SET daily_upload_limit=0').run();
+    const mine:string[]=[];
+    for(let n=1;n<=22;n++)mine.push(await add(owner!,n));
+    const other=await add('someone-else',1);
+    const stored=async()=>(await files.list({prefix:'replays/'})).objects.length;
+    const remove=(id:string,cookie=again,site=origin)=>call('history/'+id,cookie,'DELETE',site);
+    expect((await remove(mine[0]!,'')).status).toBe(401);
+    expect((await remove(mine[0]!,again,'https://other.test')).status).toBe(403);
+    expect((await remove(other)).status).toBe(404);
+    expect(await stored()).toBe(46);
+    const first20=await json(await call('history',again));
+    expect([first20.runs.length,first20.total]).toEqual([20,22]);
+    expect((await json(await call('history?offset=20',again))).runs.map((r:{id:string})=>r.id)).toEqual([mine[1],mine[0]]);
+    expect((await call('history?offset=-1',again)).status).toBe(400);
+    const board=async()=>(await mf.dispatchFetch(origin+'/api/leaderboard')).text();
+    expect(await board()).toContain(mine[0]);
+    expect((await remove(mine[0]!)).status).toBe(200);
+    expect(await board()).not.toContain(mine[0]);
+    expect((await mf.dispatchFetch(origin+'/api/leaderboard/'+mine[0]+'/replay')).status).toBe(404);
+    expect(await db.prepare('SELECT COUNT(*) AS n FROM trace_scores WHERE run_id=?').bind(mine[0]).first('n')).toBe(0);
+    expect(await stored()).toBe(44);
+    expect((await remove(mine[0]!)).status).toBe(404);
+    // A deletion interrupted after hiding the run is finished by the hourly cleanup.
+    await add(owner!,1,1);
+    expect(await stored()).toBe(46);
+    await (await mf.getWorker()).scheduled({cron:'37 * * * *'});
+    expect(await stored()).toBe(44);
+    expect(await db.prepare('SELECT COUNT(*) AS n FROM trace_runs').first('n')).toBe(22);
+    // Delete all spans several batches and leaves other accounts alone.
+    for(let n=1;n<=45;n++)await add(owner!,n%28+1);
+    expect((await call('history','','DELETE')).status).toBe(401);
+    expect((await call('history',again,'DELETE','https://other.test')).status).toBe(403);
+    expect(await json(await call('history',again,'DELETE'))).toEqual({deleted:66});
+    expect(await json(await call('history',again))).toEqual({runs:[],total:0});
+    expect(await db.prepare('SELECT id FROM trace_runs').first('id')).toBe(other);
+    expect(await stored()).toBe(2);
+    expect(await json(await call('history',again,'DELETE'))).toEqual({deleted:0});
     const pair=async()=>{
       const {device,code}=await json(await mf.dispatchFetch(origin+'/api/auth/device/start',{method:'POST'}));
       const approve=(cookie:string)=>mf.dispatchFetch(origin+'/api/auth/device/approve',{method:'POST',headers:{origin,cookie,'x-meter-code':code}});

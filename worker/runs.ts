@@ -186,6 +186,35 @@ export async function cleanExpired(env:RunBindings,owner?:string) {
     await files.delete(Array.from({length:32},(_,i)=>partKey(id,i)));
     await db.prepare('DELETE FROM trace_staging WHERE id=? AND expires<=unixepoch()').bind(id).run();
   }
+  if (owner) return;
+  // Finish deletions that were interrupted after the runs were hidden.
+  await purge(db,files);
+}
+
+// Removes hidden runs with their replay files. Small batches stay within the R2 limit of 1000 keys per call.
+// Anything left after the last batch is picked up by the hourly cleanup.
+async function purge(db:D1Database,files:R2Bucket,owner?:string,id?:string) {
+  for (let batch=0;batch<10;batch++) {
+    const {results}=await db.prepare(`SELECT id,object_key,upload_session,client_manifest IS NOT NULL AS client,replay_parts FROM trace_runs
+      WHERE deleting=1 AND (?1 IS NULL OR owner_id=?1) AND (?2 IS NULL OR id=?2) LIMIT 30`)
+      .bind(owner??null,id??null).all<{id:string,object_key:string,upload_session:string,client:number,replay_parts:number}>();
+    if (!results.length) return;
+    const keys=results.flatMap(r=>r.client?Array.from({length:r.replay_parts},(_,i)=>partKey(r.upload_session,i)):[r.object_key]);
+    if (keys.length) await files.delete(keys);
+    // Scores, classes and abilities go with the run.
+    await db.prepare('DELETE FROM trace_runs WHERE deleting=1 AND id IN (SELECT value FROM json_each(?))')
+      .bind(JSON.stringify(results.map(r=>r.id))).run();
+    if (results.length<30) return;
+  }
+}
+
+// Deletes one run, or all of the owner's runs. They are hidden first, so a failure part way
+// never leaves a public run without its replay.
+export async function deleteRuns(db:D1Database,files:R2Bucket,owner:string,id?:string) {
+  const hidden=await db.prepare('UPDATE trace_runs SET deleting=1 WHERE owner_id=?1 AND (?2 IS NULL OR id=?2) RETURNING id')
+    .bind(owner,id??null).all();
+  if (hidden.results.length) await purge(db,files,owner,id);
+  return hidden.results.length;
 }
 
 async function chunks(req:Request,db:D1Database,files:R2Bucket,path:string,owner:string) {
@@ -437,10 +466,7 @@ export async function handleRuns(req:Request,env:RunBindings,url:URL):Promise<Re
       .bind(id,owner).first<{object_key:string,deleting:number,upload_session:string,client_manifest:string|null,replay_parts:number}>();
     if (!row) return missing();
     if (req.method==='DELETE') {
-      await db.prepare('UPDATE trace_runs SET deleting=1 WHERE id=? AND owner_id=?').bind(id,owner).run();
-      if (!row.client_manifest) await files.delete(row.object_key);
-      else if (row.replay_parts) await files.delete(Array.from({length:row.replay_parts},(_,i)=>partKey(row.upload_session,i)));
-      await db.prepare('DELETE FROM trace_runs WHERE id=? AND owner_id=?').bind(id,owner).run();
+      await deleteRuns(db,files,owner,id);
       return new Response(null,{status:204,headers});
     }
     if (req.method!=='GET') return error(405,'method not allowed');
