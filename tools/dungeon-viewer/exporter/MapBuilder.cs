@@ -43,13 +43,18 @@ internal static class MapBuilder
     // Raise when the file format or the contents change, so older maps are built again.
     public const int Format=1;
     public static string Slug(string title)=>Regex.Replace(title.ToLowerInvariant().Replace("'",""),"[^a-z0-9]+","-").Trim('-');
-    public static string Build(GameFiles files,Quest quest,uint did,Stream output,TextWriter log,int threads=-1,CancellationToken cancel=default,ITextureStore store=null,Vector3? standing=null)
+    public static string Build(GameFiles files,Quest quest,uint did,Stream output,TextWriter log,int threads,CancellationToken cancel,ITextureStore store,Vector3? standing,out string[] blocks)
     {
         var (title,entranceName)=(quest.Title,quest.Destination);var (master,logic,general,meshes,surfaces)=(files.Master,files.Logic,files.General,files.Meshes,files.Surfaces);
         var block=LandblockInfo.Load(files.Cell(did>>16&0xF),master,did);
         if(!(block?.Cells?.Count>0))throw new OutdoorArea();
         // Small blocks can lack any of these lists.
-        var (linksInBlock,weeniesInBlock,entitiesInBlock)=(block.Links??[],block.Weenies??[],block.Entities??[]);
+        var area=Ground.Area(files,did).Select(a=>(a.Block,a.Shift,a.Ground,Info:a.Block==did?block:files.Cell(did>>16&0xF).HasFile(a.Block)?LandblockInfo.Load(files.Cell(did>>16&0xF),master,a.Block):null)).ToList();
+        blocks=area.Count>1?area.Select(a=>a.Block.ToString("X8")).ToArray():null;
+        var linksInBlock=area.SelectMany(a=>a.Info?.Links??[]).ToList();var weeniesInBlock=area.SelectMany(a=>a.Info?.Weenies??[]).ToList();
+        var entitiesInBlock=block.Entities??[];
+        // Rooms are numbered within a block. The first block keeps its own numbers.
+        var cellsInArea=area.SelectMany((a,n)=>(a.Info?.Cells??[]).Select(c=>(Key:(uint)n<<24|c.Key,Cell:c.Value,Tag:(uint)n<<24,a.Shift))).ToList();
         uint U(byte[] b,int o)=>BitConverter.ToUInt32(b,o);
         float R(float x)=>MathF.Round(x,4);
         string B64<T>(T[] data) where T:struct=>Convert.ToBase64String(System.Runtime.InteropServices.MemoryMarshal.AsBytes(data.AsSpan()));
@@ -131,13 +136,13 @@ internal static class MapBuilder
         }
 
         // Rooms, grouped by which are connected to each other.
-        var parent=block.Cells.Keys.ToDictionary(k=>k,k=>k);
+        var parent=cellsInArea.ToDictionary(c=>c.Key,c=>c.Key);
         uint Root(uint k){while(parent[k]!=k)k=parent[k]=parent[parent[k]];return k;}
-        foreach(var (k,c) in block.Cells)foreach(var n in c.Neighbors??[])if(parent.ContainsKey(n.NeighborIndex))parent[Root(k)]=Root(n.NeighborIndex);
+        foreach(var (k,c,tag,_) in cellsInArea)foreach(var n in c.Neighbors??[])if(parent.ContainsKey(tag|n.NeighborIndex))parent[Root(k)]=Root(tag|n.NeighborIndex);
         var models=new Dictionary<string,object>();var boxes=new Dictionary<uint,(Vector3 Min,Vector3 Max)>();var bounds=new List<(uint Group,Vector3 Min,Vector3 Max)>();
         var rooms=new List<object>();var roomIds=new List<uint>();var collision=new List<Vector3[]>();var ladders=new List<Ladder>();var solid=new HashSet<string>();
         void Collide(string key,Vector3 p,Quaternion q,Vector3 s){foreach(var t in shapes[key])collision.Add([..t.Select(v=>Vector3.Transform(v*s,q)+p)]);}
-        foreach(var (k,c) in block.Cells){
+        foreach(var (k,c,_,shift) in cellsInArea){
             cancel.ThrowIfCancellationRequested();
             var key="c"+c.CellMeshId.ToString("X8");
             try{
@@ -147,12 +152,27 @@ internal static class MapBuilder
                     var points=(m.Vertices?.Count>0?m.Vertices:m.RenderMesh.VertexArray.SelectMany(a=>a.Vertices).Select(a=>a.Position.Value)).ToList();
                     boxes[c.CellMeshId]=(points.Aggregate(Vector3.Min),points.Aggregate(Vector3.Max));
                 }
-                var o=c.Position?.Offset??Vector3.Zero;var q=c.Position?.Rotation??Quaternion.Identity;var box=boxes[c.CellMeshId];
+                var o=(c.Position?.Offset??Vector3.Zero)+shift;var q=c.Position?.Rotation??Quaternion.Identity;var box=boxes[c.CellMeshId];
                 var a=Vector3.Transform(box.Min,q)+o;var z=Vector3.Transform(box.Max,q)+o;
                 roomIds.Add(k);bounds.Add((Root(k),Vector3.Min(a,z),Vector3.Max(a,z)));
                 Collide(key,o,q,Vector3.One);
                 rooms.Add(new {id=k,g=Root(k),m=key,p=new[]{R(o.X),R(o.Y),R(o.Z)},q=new[]{q.X,q.Y,q.Z,q.W}});
             }catch(Exception e){warnings.Add($"room {k:X}: {e.Message}");}
+        }
+        // The names of the game's own ground textures are not known, so slopes are rock coloured and the rest is earth.
+        var outdoors=new List<(Vector3 Min,Vector3 Max)>();
+        foreach(var (id,shift,ground,_) in area){
+            if(ground==null)continue;
+            materials[1]=new {texture=(string)null,color=new[]{.42f,.38f,.27f,1f},twoSided=true,shader="ground"};
+            materials[2]=new {texture=(string)null,color=new[]{.40f,.36f,.31f,1f},twoSided=true,shader="ground"};
+            var key="g"+id.ToString("X8");shapes[key]=ground.Triangles.Select(t=>t.Select(i=>ground.Points[i]).ToArray()).ToList();
+            var position=B64(ground.Points.SelectMany(v=>new[]{v.X,v.Y,v.Z}).ToArray());var normal=B64(ground.Normals.SelectMany(v=>new[]{v.X,v.Y,v.Z}).ToArray());
+            models[key]=ground.Triangles.GroupBy(t=>Vector3.Normalize(Vector3.Cross(ground.Points[t[1]]-ground.Points[t[0]],ground.Points[t[2]]-ground.Points[t[0]])).Z>.75f?"1":"2")
+                .Select(g=>new {material=g.Key,position,normal,uv=(string)null,index=B64(g.SelectMany(t=>t).ToArray())}).ToList();
+            Collide(key,shift,Quaternion.Identity,Vector3.One);
+            rooms.Add(new {id=0x80000000u|id&0xFFFF,g=0u,m=key,p=new[]{shift.X,shift.Y,0f},q=new[]{0f,0f,0f,1f}});
+            var used=ground.Triangles.SelectMany(t=>t).Select(i=>ground.Points[i]).ToList();
+            outdoors.Add((used.Aggregate(Vector3.Min)+shift,used.Aggregate(Vector3.Max)+shift+new Vector3(0,0,30)));
         }
         uint Group(Vector3 p)
         {
@@ -165,9 +185,9 @@ internal static class MapBuilder
         var lights=new List<object>();
         int[] Argb(IProperty p){var n=uint.TryParse(p?.ToString()?.Split(": ").Last(),out var v)?v:0xFFFFFFFF;return [(int)(n>>16&255),(int)(n>>8&255),(int)(n&255)];}
         var objects=new List<object>();var visuals=new Dictionary<uint,string>();
-        foreach(var e in entitiesInBlock.Where(e=>e.Offset!=null)){
+        foreach(var (e,shift) in area.SelectMany(a=>(a.Info?.Entities??[]).Where(e=>e.Offset!=null).Select(e=>(e,a.Shift)))){
             cancel.ThrowIfCancellationRequested();
-            var type=e.EntityType.ToString();var p=e.Offset.Value;var q=e.Rotation??Quaternion.Identity;string model=null;
+            var type=e.EntityType.ToString();var p=e.Offset.Value+shift;var q=e.Rotation??Quaternion.Identity;string model=null;
             if(type=="Physics" && e.VisualDescId is uint visual){
                 if(!visuals.TryGetValue(visual,out model)){
                     try{
@@ -195,15 +215,15 @@ internal static class MapBuilder
         var links=linksInBlock.Select(l=>new {n=l.Name,a=l.InputId.ToString("X"),b=l.OutputId.ToString("X")});
         var begin=entitiesInBlock.FirstOrDefault(e=>e.Name!=null && e.Name.Equals(entranceName,StringComparison.OrdinalIgnoreCase))?.Offset??standing??throw new InvalidDataException("No entrance in this block");
         var slot=roomIds.Select((k,n)=>(k,n)).ToDictionary(x=>x.k,x=>x.n);
-        var openings=block.Cells.SelectMany(c=>(c.Value.Neighbors??[]).Select(n=>(A:c.Key,B:(uint)n.NeighborIndex))).Where(x=>slot.ContainsKey(x.A) && slot.ContainsKey(x.B)).Select(x=>(slot[x.A],slot[x.B])).Distinct().ToList();
-        var nav=Navigation.Build(collision,bounds.Select(b=>(b.Min,b.Max)).ToList(),openings,ladders,begin,log,threads,cancel);
-        var data=new {title,quest=new {quest.Normal,quest.Hard,quest.Elite,quest.Objectives},lights,
-            nav=new {nodes=B64(nav.Nodes),links=B64(nav.Links),extra=B64(nav.Extra),nav.Step,origin=new[]{nav.X,nav.Y,nav.Z}},block=did.ToString("X8"),entrance=entranceName,rooms,objects,models,materials=materials.ToDictionary(x=>x.Key.ToString(),x=>x.Value),textures,
+        var openings=cellsInArea.SelectMany(c=>(c.Cell.Neighbors??[]).Select(n=>(A:c.Key,B:c.Tag|(uint)n.NeighborIndex))).Where(x=>slot.ContainsKey(x.A) && slot.ContainsKey(x.B)).Select(x=>(slot[x.A],slot[x.B])).Distinct().ToList();
+        var nav=Navigation.Build(collision,bounds.Select(b=>(b.Min,b.Max)).ToList(),openings,ladders,begin,log,threads,cancel,outdoors);
+        var data=new {title,quest=new {quest.Normal,quest.Hard,quest.Elite,quest.Epic,quest.EpicHard,quest.EpicElite,quest.Objectives},lights,
+            nav=new {nodes=B64(nav.Nodes),links=B64(nav.Links),extra=B64(nav.Extra),nav.Step,origin=new[]{nav.X,nav.Y,nav.Z}},block=did.ToString("X8"),area=blocks,entrance=entranceName,rooms,objects,models,materials=materials.ToDictionary(x=>x.Key.ToString(),x=>x.Value),textures,
             names=names.ToDictionary(x=>x.Key.ToString("X"),x=>x.Value),links};
         cancel.ThrowIfCancellationRequested();
         JsonSerializer.Serialize(output,data);
         foreach(var g in bounds.GroupBy(b=>b.Group).OrderByDescending(x=>x.Count()))log.WriteLine($"  group {g.Key:X}: {g.Count()} rooms {g.Select(b=>b.Min).Aggregate(Vector3.Min)} to {g.Select(b=>b.Max).Aggregate(Vector3.Max)}");
         foreach(var w in warnings)log.WriteLine("  warning: "+w);
-        return $"{rooms.Count}/{block.Cells.Count} rooms, {objects.Count} objects, {models.Count} models, {materials.Count} materials, {textures.Count} textures, {lights.Count} lights, {quest.Objectives.Count} objectives";
+        return $"{roomIds.Count}/{cellsInArea.Count} rooms, {outdoors.Count} blocks of ground, {objects.Count} objects, {models.Count} models, {materials.Count} materials, {textures.Count} textures, {lights.Count} lights, {quest.Objectives.Count} objectives";
     }
 }

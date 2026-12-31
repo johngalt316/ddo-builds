@@ -8,10 +8,13 @@ const group=new T.Group();W.scene.add(group);
 
 function open({info,path,hits}){
   close();
-  const block=parseInt(D.block,16),steps=path.steps.filter(s=>s[1]===block).map(s=>({ms:s[0],room:s[2],p:V(s[3],s[4],s[5]),h:s[6]}));
+  // An outdoor map covers several blocks, which are 160 m wide. Positions count from the corner of their own block.
+  const block=parseInt(D.block,16),blocks=new Set((D.area??[D.block]).map(b=>parseInt(b,16)));
+  const place=(b,x,y,z)=>V(x+((b>>8&255)-(block>>8&255))*160,y+((b&255)-(block&255))*160,z);
+  const steps=path.steps.filter(s=>blocks.has(s[1])).map(s=>({ms:s[0],room:s[2],p:place(s[1],s[3],s[4],s[5]),h:s[6]}));
   if(!steps.length)throw Error('This run is from another dungeon.');
   let sum=0;const totals=hits.map(([ms,n])=>[ms,sum+=n]);
-  build({steps,hits:totals,info,length:path.durationMs,outside:path.steps.length-steps.length,deaths:path.deaths.filter(d=>d.block===block)});
+  build({steps,hits:totals,info,length:path.durationMs,outside:path.steps.length-steps.length,deaths:path.deaths.filter(d=>blocks.has(d.block)).map(d=>({...d,...(({x,y,z})=>({x,y,z}))(place(d.block,d.x,d.y,d.z))}))});
 }
 function build(r){
   run=r;now=0;

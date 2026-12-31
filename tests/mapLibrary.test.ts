@@ -61,3 +61,8 @@ it('finds the map for a run by area, then by quest name', async()=>{
   expect(mapFor(run,[entry('Other','80210001'),entry('Pit','80210001'),entry('Far','80210002')]).Title).toBe('Pit');
   expect(()=>mapFor(run,[entry('Far','80210002')])).toThrow('No map for Pit');
 });
+
+it('finds an outdoor map when the run was in one of its neighbouring blocks',()=>{
+  const run={path:{quest:null,steps:[[0,0x80210002,1,0,0,0,0]]},info:{}} as unknown as Parameters<typeof mapFor>[0];
+  expect(mapFor(run,[entry('Pit','80210001'),{...entry('Spine','80210101'),Area:['80210101','80210002']}]).Title).toBe('Spine');
+});

@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, type DragEvent } fro
 import { Link, useSearchParams } from 'react-router-dom';
 import { Button } from '@/components/ui/Button';
 import {
-  canRemember, forgetFolder, fromFiles, fromHandle, listRuns, loadMap, mapFor, openLibrary, pickFolder, readRun, rememberFolder, rememberedFolder, siteLibrary,
+  canRemember, forgetFolder, fromFiles, fromHandle, listRuns, loadMap, mapFor, openLibrary, pickFolder, readRun, levels, type Tier, rememberFolder, rememberedFolder, siteLibrary,
   type DungeonMap, type Folder, type Library, type MapEntry, type Run, type SavedRun, type StoredFolder,
 } from '@/utils/mapLibrary';
 import { uploadedRun } from '@/utils/uploadedRun';
@@ -18,6 +18,7 @@ const message=(e:unknown)=>e instanceof DOMException
   ?e.name==='NotFoundError'?'A file is missing from the folder. Choose Refresh, or generate the map again.':'The browser could not read the folder. Connect it again.'
   :e instanceof Error?e.message:'Something went wrong.';
 const preference='dungeon-local-maps';
+const tierName:Record<Tier,string>={heroic:'Heroic',epic:'Epic',legendary:'Legendary'};
 const wantsLocal=()=>{try{return localStorage.getItem(preference)!=='no';}catch{return true;}};
 const key=(m:MapEntry)=>m.File.replace(/\.json\.gz$/,'');
 const length=(ms:number)=>`${Math.floor(ms/60000)}:${String(Math.floor(ms/1000)%60).padStart(2,'0')}`;
@@ -38,6 +39,7 @@ export function Dungeons() {
   const [map,setMap]=useState<{entry:MapEntry;from:Library;data:DungeonMap}>();
   const [ready,setReady]=useState(false);
   const frame=useRef<HTMLIFrameElement>(null),folderInput=useRef<HTMLInputElement>(null),runInput=useRef<HTMLInputElement>(null);
+  const [tier,setTier]=useState<Tier|''>('');
   const [published,setPublished]=useState<{id:string;run:Run}>();
   const wanted=params.get('map'),replay=params.get('replay');
   const useLocal=local && !!library;
@@ -45,6 +47,8 @@ export function Dungeons() {
   const {maps,from}=useMemo(()=>{
     const from=new Map<string,{entry:MapEntry;from:Library}>();
     for(const source of useLocal?[library,site]:[site,library])for(const entry of source?.maps??[])if(!from.has(key(entry)))from.set(key(entry),{entry,from:source!});
+    // Maps made by older plugin versions do not list every level.
+    for(const known of site?.maps??[]){const x=from.get(key(known));if(x && x.from!==site){const {Normal,Hard,Elite,Epic,EpicHard,EpicElite}=known;x.entry={...x.entry,Normal,Hard,Elite,Epic,EpicHard,EpicElite};}}
     return {from,maps:[...from.values()].map(x=>x.entry).sort((a,b)=>a.Title.localeCompare(b.Title))};
   },[useLocal,library,site]);
   const chosen=wanted?from.get(wanted):undefined,entry=chosen?.entry,source=chosen?.from;
@@ -189,12 +193,18 @@ export function Dungeons() {
   </div>;
 
   const words=search.trim().toLowerCase();
-  const found=maps.filter(m=>!words || m.Title.toLowerCase().includes(words) || String(m.Normal)===words);
+  const found=maps.filter(m=>{
+    const offered=levels(m).filter(l=>!tier || l.tier===tier);
+    return (!tier || offered.length>0) && (!words || m.Title.toLowerCase().includes(words) || offered.some(l=>String(l.level)===words));
+  });
   const dungeons=<section>
     <h2>Dungeons <span>{found.length}</span></h2>
     <input type="search" aria-label="Find a dungeon" placeholder="Name or level" value={search} onChange={e=>setSearch(e.target.value)} />
+    <label className={s.tier}>Show <select value={tier} onChange={e=>setTier(e.target.value as Tier|'')}>
+      <option value="">All levels</option><option value="heroic">Heroic</option><option value="epic">Epic</option><option value="legendary">Legendary</option>
+    </select></label>
     <ul className={s.list}>{found.map(m=><li key={m.File}><button onClick={()=>{setRun(undefined);show(m);}}>
-      <span>{m.Title}</span>{m.Normal!=null && <small>Level {m.Normal}</small>}
+      <span>{m.Title}</span>{levels(m).length>0 && <small>{levels(m).map(l=>`${tierName[l.tier]} ${l.level}`).join(' · ')}</small>}
     </button></li>)}</ul>
     {!found.length && <p>{maps.length?'No dungeon matches.':'No maps yet. Generate them in Unbalanced, then choose Refresh.'}</p>}
   </section>;

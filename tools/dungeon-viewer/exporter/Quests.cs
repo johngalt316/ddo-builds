@@ -10,7 +10,7 @@ using VoK.Sdk.Properties;
 namespace DungeonMaps;
 
 internal record Objective(string Text,string Done,string Story,bool Optional);
-internal record Quest(uint Id,string Title,string Destination,uint[] Blocks,int? Normal,int? Hard,int? Elite,List<Objective> Objectives);
+internal record Quest(uint Id,string Title,string Destination,uint[] Blocks,int? Normal,int? Hard,int? Elite,List<Objective> Objectives,int? Epic=null,int? EpicHard=null,int? EpicElite=null);
 
 // Finds quests by name and the block that holds each quest's arrival point.
 internal static class Quests
@@ -23,8 +23,12 @@ internal static class Quests
         if(string.IsNullOrWhiteSpace(title))return null;
         var to=Value(row.GetProperty((uint)DdoProperty.Teleport_Destination));
         int? Level(DdoProperty p)=>int.TryParse(Value(row.GetProperty((uint)p)),out var n)?n:null;
+        // Some quests keep a level for a version that players cannot choose.
+        bool Off(DdoProperty p)=>Value(row.GetProperty((uint)p)) is "0x00";
+        bool heroic=!Off(DdoProperty.Quest_HasHeroicDifficulty),epic=!Off(DdoProperty.Quest_HasEpicDifficulty);
         return new(id,title,to,to!=null && blocks!=null && blocks.TryGetValue(to,out var b)?b.Select(x=>Convert.ToUInt32(x,16)).ToArray():[],
-            Level(DdoProperty.Quest_CR_Normal),Level(DdoProperty.Quest_CR_Hard),Level(DdoProperty.Quest_CR_Elite),Objectives(row,master));
+            heroic?Level(DdoProperty.Quest_CR_Normal):null,heroic?Level(DdoProperty.Quest_CR_Hard):null,heroic?Level(DdoProperty.Quest_CR_Elite):null,Objectives(row,master),
+            epic?Level(DdoProperty.Quest_CR_Epic):null,epic?Level(DdoProperty.Quest_CR_Epic_Hard):null,epic?Level(DdoProperty.Quest_CR_Epic_Elite):null);
     }
     // Every quest whose arrival point is in a readable block, one per arrival point.
     public static List<Quest> All(GameFiles files,string cache,TextWriter log,CancellationToken cancel=default)

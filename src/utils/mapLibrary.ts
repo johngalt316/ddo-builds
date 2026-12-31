@@ -1,11 +1,17 @@
 // Reads dungeon maps and saved runs from the visitor's own "Unbalanced" folder, which is never uploaded,
 // and simplified maps from this site.
-export interface MapEntry { File:string; Title:string; Quest:number; Block:string; Normal:number|null; Hard:number|null; Elite:number|null; Format:number }
+export interface MapEntry { File:string; Title:string; Quest:number; Block:string; Normal:number|null; Hard:number|null; Elite:number|null; Format:number; Area?:string[]|null; Epic?:number|null; EpicHard?:number|null; EpicElite?:number|null }
+export type Tier='heroic'|'epic'|'legendary';
+// The game stores epic and legendary quests the same way. Legendary starts at level 30.
+export const levels=(m:MapEntry):{tier:Tier;level:number}[]=>[
+  ...m.Normal!=null?[{tier:'heroic' as const,level:m.Normal}]:[],
+  ...m.Epic!=null?[{tier:m.Epic<30?'epic' as const:'legendary' as const,level:m.Epic}]:[],
+];
 export interface RunInfo { Id:string; At:string; Type:string; Place:string; Duration:number; CharacterName?:string|null }
 export interface RunPath { schema:string; quest:string|null; durationMs:number; steps:number[][]; deaths:{ms:number;block:number;room:number;x:number;y:number;z:number;name:string;damagedByYou:boolean}[] }
 export interface Run { info:RunInfo; path:RunPath; hits:[number,number][] }
 export interface SavedRun { info:RunInfo; hasPath:boolean; file:File }
-export interface DungeonMap { block:string; textures:Record<string,unknown> }
+export interface DungeonMap { block:string; quest?:object; textures:Record<string,unknown> }
 export interface Folder { name:string; open(path:string):Promise<File>; list(dir:string):Promise<string[]> }
 export interface Library { folder:Folder; maps:MapEntry[]; root:string }
 
@@ -83,6 +89,7 @@ export async function loadMap({folder,root}:Library,entry:MapEntry):Promise<Dung
   if(entry.Format!==1)throw new Error('This map needs a newer version of the website. Reload the page and try again.');
   const read=async(name:string)=>unpack(await folder.open(root+name),'gzip').json();
   const map=await read(entry.File) as DungeonMap;
+  if(map.quest){const {Normal,Hard,Elite,Epic,EpicHard,EpicElite}=entry;Object.assign(map.quest,{Normal,Hard,Elite,Epic,EpicHard,EpicElite});}
   // Maps share textures. A missing one leaves a plain surface.
   await Promise.all(Object.keys(map.textures).filter(k=>map.textures[k]===null).map(async key=>{
     try{map.textures[key]=await read(`textures/${key}.json.gz`);}catch{delete map.textures[key];}
@@ -136,8 +143,10 @@ export async function readRun(file:File):Promise<Run> {
 export function mapFor(run:Run,maps:MapEntry[]):MapEntry {
   const time=new Map<number,number>();
   for(const [,block] of run.path.steps)time.set(block!,(time.get(block!)??0)+1);
-  const score=(m:MapEntry)=>(time.get(parseInt(m.Block,16))??0)+(m.Title===run.path.quest?.5:0);
-  const best=maps.filter(m=>time.has(parseInt(m.Block,16))).sort((a,b)=>score(b)-score(a))[0];
+  // Outdoor maps cover several blocks.
+  const spent=(m:MapEntry)=>(m.Area??[m.Block]).reduce((n,b)=>n+(time.get(parseInt(b,16))??0),0);
+  const score=(m:MapEntry)=>spent(m)+(m.Title===run.path.quest?.5:0);
+  const best=maps.filter(m=>spent(m)>0).sort((a,b)=>score(b)-score(a))[0];
   if(!best)throw new Error(`No map for ${run.path.quest??run.info.Place}. In Unbalanced, open Utilities and choose Generate this dungeon while you are inside. Outdoor areas are not supported yet.`);
   return best;
 }

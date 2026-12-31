@@ -44,7 +44,7 @@ function material(id,name,vertex){
   if(/2B000305|2B000332|2B00031C/.test(m.shader))return materials[key]=new T.MeshLambertMaterial({map,color:map?0xffffff:0x9cc8dc,transparent:true,opacity:map?.75:.3,side:T.DoubleSide,depthWrite:false});
   if(m.shader==='2B000322'&&map)return materials[key]=new T.MeshLambertMaterial({map,transparent:true,alphaTest:.03,side:T.DoubleSide,depthWrite:false}); // Cobwebs and rugs.
   if(/2B0002E6|2B000357/.test(m.shader))return materials[key]=new T.MeshBasicMaterial({map,color:map?0xffffff:0xbfd4dc,transparent:true,opacity:map?.35:.08,side:T.DoubleSide,depthWrite:false,blending:T.AdditiveBlending});
-  return materials[key]=new T.MeshLambertMaterial({map,color:map?0xffffff:0x8795a1,side,alphaTest:m.shader==='2B0002D7'?.35:0,vertexColors:!!vertex});
+  return materials[key]=new T.MeshLambertMaterial({map,color:map?0xffffff:m.shader==='ground'?new T.Color(...m.color).convertSRGBToLinear():0x8795a1,side,alphaTest:m.shader==='2B0002D7'?.35:0,vertexColors:!!vertex});
 }
 const geometry={};
 const parts=model=>geometry[model]??=(D.models[model]||[]).map(p=>{
@@ -117,7 +117,7 @@ function lighting(on){
   for(const [a,col] of lit){on?a.array.set(col):a.array.fill(1);a.needsUpdate=true;}
   sky.intensity=on?1.05:.95;sun.intensity=on?0:.35;lamp.intensity=on?.18:.45;
 }
-const bounds=new T.Box3();D.rooms.forEach(r=>bounds.expandByPoint(V(r.p)));bounds.expandByScalar(25);
+const bounds=new T.Box3();D.rooms.forEach(r=>bounds.expandByPoint(V(r.p)));if(D.area)for(const m of layers.rooms.children)bounds.expandByObject(m);bounds.expandByScalar(25);
 
 // Markers. Creature positions come from the patrol points their script links to.
 const pretty=s=>{if(s!==D.entrance&&s.startsWith(D.entrance+'_'))s=s.slice(D.entrance.length+1);s=s.replace(/\(.*?\)/g,'').replace(/\.(wc|entity)\b/,'').replace(/^(mn|st|int|it|ls|sc)_/,'').replace(/^(sqst|shd|swr|fd|ca|icc|shared|stat)_/,'').replace(/the_pit_|npe_|dragon_dungeon_|_npe\b|crystal_shroud_/g,'').replace(/_/g,' ').replace(/juibless/g,'juiblex').trim();return (s[0]||'').toUpperCase()+s.slice(1);};
@@ -231,7 +231,7 @@ $('find').onclick=showRoute;$('clear').onclick=clearRoute;$('walk').onclick=star
 
 // Panel
 document.title=D.title+' – Dungeon viewer';$('title').textContent=D.title;const Q=D.quest;
-$('summary').textContent=`${Q.Normal?`Level ${Q.Normal} normal, ${Q.Hard} hard, ${Q.Elite} elite. `:''}${D.simple?'Simplified map.':`${D.rooms.length} rooms, ${solid.length.toLocaleString()} objects.`}`;
+$('summary').textContent=`${Q.Normal?`Level ${Q.Normal} normal, ${Q.Hard} hard, ${Q.Elite} elite. `:''}${Q.Epic?`${Q.Epic<30?'Epic':'Legendary'} ${Q.Epic} normal, ${Q.EpicHard} hard, ${Q.EpicElite} elite. `:''}${D.simple?'Simplified map.':`${D.rooms.length} rooms, ${solid.length.toLocaleString()} objects.`}`;
 if(D.simple)$('unplaced').closest('details').hidden=true;
 const guess={'Power up the backup generators':'Floor puzzle','Reset the power breakers':'Lever puzzle'};
 for(const o of Q.Objectives){

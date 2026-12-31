@@ -5,7 +5,7 @@ using System.Text.Json;
 
 namespace DungeonMaps;
 
-internal record MapEntry(string File,string Title,uint Quest,string Block,int? Normal,int? Hard,int? Elite,long Bytes,long Game,int Format);
+internal record MapEntry(string File,string Title,uint Quest,string Block,int? Normal,int? Hard,int? Elite,long Bytes,long Game,int Format,string[] Area=null,int? Epic=null,int? EpicHard=null,int? EpicElite=null);
 
 // A folder of maps: index.json, one compressed file per dungeon, and the textures they share.
 internal sealed class MapStore : ITextureStore
@@ -28,8 +28,9 @@ internal sealed class MapStore : ITextureStore
     public MapEntry Add(GameFiles files,Quest quest,uint block,int threads,CancellationToken cancel,Vector3? standing=null)
     {
         var name=Name(quest,block);
-        Write(Path.Combine(folder,name),s=>MapBuilder.Build(files,quest,block,s,TextWriter.Null,threads,cancel,this,standing));
-        return entries[name]=new(name,quest.Title,quest.Id,block.ToString("X8"),quest.Normal,quest.Hard,quest.Elite,new FileInfo(Path.Combine(folder,name)).Length,game,MapBuilder.Format);
+        string[] area=null;
+        Write(Path.Combine(folder,name),s=>MapBuilder.Build(files,quest,block,s,TextWriter.Null,threads,cancel,this,standing,out area));
+        return entries[name]=new(name,quest.Title,quest.Id,block.ToString("X8"),quest.Normal,quest.Hard,quest.Elite,new FileInfo(Path.Combine(folder,name)).Length,game,MapBuilder.Format,area,quest.Epic,quest.EpicHard,quest.EpicElite);
     }
     public void SaveIndex()
     {

@@ -9,6 +9,6 @@
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="VoK.Sdk" Version="[5.4.1]" ExcludeAssets="runtime" />
-    <Compile Include="../dungeon-viewer/exporter/MapBuilder.cs;../dungeon-viewer/exporter/MapStore.cs;../dungeon-viewer/exporter/Quests.cs;../dungeon-viewer/exporter/Navigation.cs" Link="Maps/%(Filename)%(Extension)" />
+    <Compile Include="../dungeon-viewer/exporter/Ground.cs;../dungeon-viewer/exporter/MapBuilder.cs;../dungeon-viewer/exporter/MapStore.cs;../dungeon-viewer/exporter/Quests.cs;../dungeon-viewer/exporter/Navigation.cs" Link="Maps/%(Filename)%(Extension)" />
   </ItemGroup>
 </Project>

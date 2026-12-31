@@ -2,7 +2,7 @@
 // and no game object names or story text.
 // node simplify.mjs <maps folder> <output folder> <map file>...   converts the named maps
 // node simplify.mjs <maps folder> <output folder> --part 0/3       converts a share of all maps, skipping current ones
-// node simplify.mjs <maps folder> <output folder> --index          lists the converted maps in index.json
+// node simplify.mjs <maps folder> <output folder> --index [levels] lists the converted maps in index.json. Levels: exporter --levels
 import {existsSync,readFileSync,renameSync,statSync,writeFileSync,mkdirSync} from 'node:fs';
 import {join} from 'node:path';
 import {gunzipSync,gzipSync} from 'node:zlib';
@@ -120,7 +120,7 @@ function simplify(file){
   }
   const start=m.objects.find(o=>o.n?.toLowerCase()===m.entrance.toLowerCase()); // The game mixes upper and lower case.
   const plain=m.objects.filter(o=>/clim_ladder/.test(o.n||'')).map((o,i)=>({id:'l'+i,t:'Ladder',n:`clim_ladder_${/_(\d+)m/.exec(o.n)?.[1]??0}m`,p:o.p,q:o.q}));
-  const {Normal,Hard,Elite}=m.quest,simple={title:m.title,block:m.block,simple:true,quest:{Normal,Hard,Elite,Objectives:m.quest.Objectives.map(({Text,Optional})=>({Text,Optional}))},lights:m.lights,links:[],names:{},entrance:'start',
+  const {Normal,Hard,Elite,Epic,EpicHard,EpicElite}=m.quest,simple={title:m.title,block:m.block,area:m.area??undefined,simple:true,quest:{Normal,Hard,Elite,Epic,EpicHard,EpicElite,Objectives:m.quest.Objectives.map(({Text,Optional})=>({Text,Optional}))},lights:m.lights,links:[],names:{},entrance:'start',
     objects:[...start?[{id:'start',t:'Start',n:'start',p:start.p,q:start.q}]:[],...plain],rooms,models,materials,textures:{},nav:m.nav};
   mkdirSync(out,{recursive:true});const data=gzipSync(JSON.stringify(simple),{level:9});writeFileSync(join(out,file+'.tmp'),data);renameSync(join(out,file+'.tmp'),join(out,file));
   const nav=gzipSync(JSON.stringify(m.nav),{level:9}).length;
@@ -130,8 +130,9 @@ function simplify(file){
 const internal=/^D ?N ?T\b|^qa test$|^Dungeon Test\b/i;
 const list=()=>JSON.parse(readFileSync(join(folder,'index.json'),'utf8')).filter(m=>!internal.test(m.Title));
 if(files[0]==='--index'){
+  const levels=new Map(files[1]?JSON.parse(readFileSync(files[1],'utf8')).map(({Quest,...rest})=>[Quest,rest]):[]);
   const all=list(),ready=all.filter(m=>existsSync(join(out,m.File)));
-  writeFileSync(join(out,'index.json'),JSON.stringify(ready.map(({File,Title,Quest,Block,Normal,Hard,Elite,Format})=>({File,Title,Quest,Block,Normal,Hard,Elite,Format,Bytes:statSync(join(out,File)).size}))));
+  writeFileSync(join(out,'index.json'),JSON.stringify(ready.map(({File,Title,Quest,Block,Normal,Hard,Elite,Epic,EpicHard,EpicElite,Format})=>({File,Title,Quest,Block,Normal,Hard,Elite,Epic,EpicHard,EpicElite,...levels.get(Quest),Format,Area:read(join(out,File)).area,Bytes:statSync(join(out,File)).size}))));
   console.log(`${ready.length} of ${all.length} maps, ${(ready.reduce((n,m)=>n+statSync(join(out,m.File)).size,0)/1e9).toFixed(2)} GB`);
 }else if(files[0]==='--part'){
   const [part,of]=files[1].split('/').map(Number);let failed=0;

@@ -15,7 +15,12 @@ out. The Worker serves them from R2 under `maps/` (`worker/maps.ts`). They are d
 commit them either.
 
     node simplify.mjs <Maps folder> <output folder> --part 0/1
-    node simplify.mjs <Maps folder> <output folder> --index
+    node simplify.mjs <Maps folder> <output folder> --index levels.json
+
+`levels.json` holds every heroic, epic and legendary level: `dotnet run -- --levels levels.json` in `exporter`.
+
+Outdoor maps include the ground and the neighbouring blocks (`exporter/Ground.cs`). The game's ground textures are not
+decoded, so the ground has plain earth and rock colours. Quests with no indoor rooms at all are not mapped yet.
 
 Chrome can remember the folder. Browsers without the File System Access API use a folder upload box, which reads the
 files locally but has to be used on each visit.

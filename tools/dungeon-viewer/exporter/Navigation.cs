@@ -10,9 +10,10 @@ internal record NavGraph(short[] Nodes,int[] Links,int[] Extra,float Step,float 
 internal static class Navigation
 {
     const float Grid=1.25f,Climb=1.6f,Drop=60,Bucket=2.5f;
-    public static NavGraph Build(List<Vector3[]> triangles,List<(Vector3 Min,Vector3 Max)> rooms,List<(int A,int B)> openings,List<Ladder> ladders,Vector3 start,TextWriter log,int threads,CancellationToken cancel)
+    public static NavGraph Build(List<Vector3[]> triangles,List<(Vector3 Min,Vector3 Max)> rooms,List<(int A,int B)> openings,List<Ladder> ladders,Vector3 start,TextWriter log,int threads,CancellationToken cancel,List<(Vector3 Min,Vector3 Max)> outdoors=null)
     {
-        var min=rooms.Select(r=>r.Min).Aggregate(Vector3.Min)-new Vector3(.37f,.41f,0);var max=rooms.Select(r=>r.Max).Aggregate(Vector3.Max);
+        var spaces=rooms.Concat(outdoors??[]).ToList(); // Open ground has no openings to join, so it is not a room.
+        var min=spaces.Select(r=>r.Min).Aggregate(Vector3.Min)-new Vector3(.37f,.41f,0);var max=spaces.Select(r=>r.Max).Aggregate(Vector3.Max);
         int width=(int)((max.X-min.X)/Grid)+2,height=(int)((max.Y-min.Y)/Grid)+2;
         var walls=new Dictionary<(int,int),List<int>>();var floors=new List<float>[width*height];
         for(int i=0;i<triangles.Count;i++){
@@ -36,7 +37,7 @@ internal static class Navigation
             foreach(var z in floors[k].OrderDescending()){
                 if(last-z<.6f)continue;
                 p.Z=z;var body=p+Vector3.UnitZ;
-                if(rooms.Any(r=>body.X>=r.Min.X-.1f && body.X<=r.Max.X+.1f && body.Y>=r.Min.Y-.1f && body.Y<=r.Max.Y+.1f && body.Z>=r.Min.Z-.1f && body.Z<=r.Max.Z+1)){points.Add(p);last=z;}
+                if(spaces.Any(r=>body.X>=r.Min.X-.1f && body.X<=r.Max.X+.1f && body.Y>=r.Min.Y-.1f && body.Y<=r.Max.Y+.1f && body.Z>=r.Min.Z-.1f && body.Z<=r.Max.Z+1)){points.Add(p);last=z;}
             }
         }
         columns[^1]=points.Count;
