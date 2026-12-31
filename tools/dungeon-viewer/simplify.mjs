@@ -14,7 +14,7 @@ const tile=40,smallest=.5,roomError=.06,objectError=.12;
 const read=f=>JSON.parse(gunzipSync(readFileSync(f)));
 const bytes=s=>new Uint8Array(Buffer.from(s,'base64')),floats=s=>new Float32Array(bytes(s).buffer);
 const base64=a=>Buffer.from(a.buffer,a.byteOffset,a.byteLength).toString('base64');
-const hidden=/invisible|cullobject|depth_mask|shared_logic|^fx_|^ls_generic/,water=/water_volume/;
+const hidden=/invisible|cullobject|depth_mask|shared_logic|shared_null|frill_killer|sc_occlude|scale_ref|deptmask|^fx_|^ls_generic/,water=/water_volume/;
 const glow={blue:[143,208,255],orange:[255,180,105],purple:[207,166,255],red:[255,138,120],green:[141,240,164],yellow:[255,226,122]};
 
 // Average colour of a texture, in linear light so that dark and bright parts mix as they would to the eye.
@@ -99,7 +99,9 @@ function simplify(file){
       }
     }
   };
-  for(const r of m.rooms)bake(r.m,r.p,r.q,[1,1,1],'',true);
+  // An open space with nothing in it holds a single placeholder triangle.
+  const empty=id=>(m.models[id]||[]).reduce((n,p)=>n+bytes(p.index).length,0)<=6;
+  for(const r of m.rooms)if(!empty(r.m))bake(r.m,r.p,r.q,[1,1,1],'',true);
   for(const o of m.objects)if(o.t==='Physics'&&o.m&&!hidden.test(o.n||''))bake(o.m,o.p,o.q,o.s,o.n||'',false);
 
   const rooms=[],models={};
@@ -120,7 +122,7 @@ function simplify(file){
   }
   const start=m.objects.find(o=>o.n?.toLowerCase()===m.entrance.toLowerCase()); // The game mixes upper and lower case.
   const plain=m.objects.filter(o=>/clim_ladder/.test(o.n||'')).map((o,i)=>({id:'l'+i,t:'Ladder',n:`clim_ladder_${/_(\d+)m/.exec(o.n)?.[1]??0}m`,p:o.p,q:o.q}));
-  const {Normal,Hard,Elite,Epic,EpicHard,EpicElite}=m.quest,simple={title:m.title,block:m.block,area:m.area??undefined,simple:true,quest:{Normal,Hard,Elite,Epic,EpicHard,EpicElite,Objectives:m.quest.Objectives.map(({Text,Optional})=>({Text,Optional}))},lights:m.lights,links:[],names:{},entrance:'start',
+  const {Normal,Hard,Elite,Epic,EpicHard,EpicElite}=m.quest,simple={title:m.title,block:m.block,area:m.area??undefined,sections:m.sections??undefined,simple:true,quest:{Normal,Hard,Elite,Epic,EpicHard,EpicElite,Objectives:m.quest.Objectives.map(({Text,Optional})=>({Text,Optional}))},lights:m.lights,links:[],names:{},entrance:'start',
     objects:[...start?[{id:'start',t:'Start',n:'start',p:start.p,q:start.q}]:[],...plain],rooms,models,materials,textures:{},nav:m.nav};
   mkdirSync(out,{recursive:true});const data=gzipSync(JSON.stringify(simple),{level:9});writeFileSync(join(out,file+'.tmp'),data);renameSync(join(out,file+'.tmp'),join(out,file));
   const nav=gzipSync(JSON.stringify(m.nav),{level:9}).length;

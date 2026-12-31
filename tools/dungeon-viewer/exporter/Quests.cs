@@ -10,7 +10,11 @@ using VoK.Sdk.Properties;
 namespace DungeonMaps;
 
 internal record Objective(string Text,string Done,string Story,bool Optional);
-internal record Quest(uint Id,string Title,string Destination,uint[] Blocks,int? Normal,int? Hard,int? Elite,List<Objective> Objectives,int? Epic=null,int? EpicHard=null,int? EpicElite=null);
+internal record Quest(uint Id,string Title,string Destination,uint[] Blocks,int? Normal,int? Hard,int? Elite,List<Objective> Objectives,int? Epic=null,int? EpicHard=null,int? EpicElite=null)
+{
+    // Blocks that hold the rest of the quest, reached by teleport.
+    public uint[] Sections {get;init;}=[];
+}
 
 // Finds quests by name and the block that holds each quest's arrival point.
 internal static class Quests
@@ -43,7 +47,19 @@ internal static class Quests
                 if(Read(files,f.Id&0xFFFFFF|0x70000000,blocks) is {Blocks.Length:>0} q)found.Add(q);
             }catch(Exception e) when(e is not OperationCanceledException){log.WriteLine($"  {f.Id:X8} unreadable: {e.Message}");}
         }
-        return found.GroupBy(q=>(q.Blocks[0],q.Destination.ToLowerInvariant())).Select(g=>g.OrderBy(q=>q.Id).First()).OrderBy(q=>q.Title,StringComparer.OrdinalIgnoreCase).ToList();
+        var owners=found.Select(q=>q.Destination.ToLowerInvariant()).ToHashSet();var bases=owners.Select(Base).Distinct().ToList();
+        return found.GroupBy(q=>(q.Blocks[0],q.Destination.ToLowerInvariant())).Select(g=>g.OrderBy(q=>q.Id).First()).OrderBy(q=>q.Title,StringComparer.OrdinalIgnoreCase)
+            .Select(q=>q.Objectives.Any(o=>!o.Optional)?q with {Sections=Sections(q,blocks,owners,bases)}:q).ToList();
+    }
+    static string Base(string name)=>Regex.Replace(name,"[-_ ]?(entrance|start|enter|begin|in)$","");
+    static readonly Regex Elsewhere=new("exit|_mtx|return|leave|questgiver|_out$|_qg|landscape|public|rare|transport|test|unused|abandon|grave?r?yard|_art_");
+    // The game names a quest's arrival points alike: dread_raid, dread_raid_maze, dread_raid_boss2.
+    static uint[] Sections(Quest quest,Dictionary<string,List<string>> blocks,HashSet<string> owners,List<string> bases)
+    {
+        var own=quest.Destination.ToLowerInvariant();var start=Base(own);if(start.Length<5)return [];
+        bool Ours(string name)=>name.StartsWith(start) && (name.Length==start.Length || !char.IsLetter(name[start.Length])) && !Elsewhere.IsMatch(name[start.Length..]) &&
+            (name==own || !owners.Contains(name)) && !bases.Any(b=>b.Length>start.Length && name.StartsWith(b));
+        return blocks.Where(b=>Ours(b.Key.ToLowerInvariant())).SelectMany(b=>b.Value).Select(b=>Convert.ToUInt32(b,16)).Where(b=>b!=quest.Blocks[0]).Distinct().Order().Take(8).ToArray();
     }
     public static List<Quest> Find(string text,GameFiles files,string cache,TextWriter log)
     {

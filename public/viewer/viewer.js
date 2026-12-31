@@ -75,7 +75,9 @@ Object.values(layers).forEach(g=>scene.add(g));
 // Rooms are merged per material so each surface can carry its own light.
 {
   const byMaterial=new Map();
-  for(const room of D.rooms)for(const p of parts(room.m)){if(!byMaterial.has(p.material))byMaterial.set(p.material,[]);byMaterial.get(p.material).push({room,g:p.g});}
+  // An open space with nothing in it holds a single placeholder triangle.
+  const empty=ps=>!D.simple&&ps.reduce((n,p)=>n+p.g.index.count,0)<=3;
+  for(const room of D.rooms)for(const p of empty(parts(room.m))?[]:parts(room.m)){if(!byMaterial.has(p.material))byMaterial.set(p.material,[]);byMaterial.get(p.material).push({room,g:p.g});}
   for(const [id,list] of byMaterial){
     const nv=list.reduce((n,x)=>n+x.g.attributes.position.count,0),ni=list.reduce((n,x)=>n+x.g.index.count,0);
     const pos=new Float32Array(nv*3),nor=new Float32Array(nv*3),uv=new Float32Array(nv*2),col=new Float32Array(nv*3),idx=new Uint32Array(ni),ranges=[];let v=0,i=0;
@@ -95,7 +97,7 @@ Object.values(layers).forEach(g=>scene.add(g));
   }
 }
 // Helper models the game never draws, plus effects that need its particle system.
-const helper=/invisible|cullobject|depth_mask|shared_logic|^fx_|^ls_generic/;
+const helper=/invisible|cullobject|depth_mask|shared_logic|shared_null|frill_killer|sc_occlude|scale_ref|deptmask|^fx_|^ls_generic/;
 const solid=D.objects.filter(o=>o.t==='Physics'&&o.m&&!helper.test(o.n||''));
 const kinds={structure:'Walls, bridges and stairs',rock:'Rock, ice and rubble',pipes:'Pipes',water:'Water',light:'Lamps',props:'Furnishings'};
 const kind=o=>{const n=o.n||'';return /water/.test(n)?'water':/pipe/.test(n)?'pipes':/everbright|torch|lantern|brazier/.test(n)?'light':/_ice|_icc|snow|_ca_|rubble|dirt|moss|debris/.test(n)?'rock':/arch|pillar|beam|platform|bridge|stair|door|wall_[0-9m]|_m_|ladder/.test(n)?'structure':'props';};

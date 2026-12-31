@@ -10,7 +10,9 @@ function open({info,path,hits}){
   close();
   // An outdoor map covers several blocks, which are 160 m wide. Positions count from the corner of their own block.
   const block=parseInt(D.block,16),blocks=new Set((D.area??[D.block]).map(b=>parseInt(b,16)));
-  const place=(b,x,y,z)=>V(x+((b>>8&255)-(block>>8&255))*160,y+((b&255)-(block&255))*160,z);
+  // Sections reached by teleport are drawn beside the first one.
+  const moved=new Map((D.sections??[]).map(s=>[parseInt(s.block,16),s.shift]));
+  const place=(b,x,y,z)=>moved.has(b)?V(x,y,z).add(V(...moved.get(b))):V(x+((b>>8&255)-(block>>8&255))*160,y+((b&255)-(block&255))*160,z);
   const steps=path.steps.filter(s=>blocks.has(s[1])).map(s=>({ms:s[0],room:s[2],p:place(s[1],s[3],s[4],s[5]),h:s[6]}));
   if(!steps.length)throw Error('This run is from another dungeon.');
   let sum=0;const totals=hits.map(([ms,n])=>[ms,sum+=n]);

@@ -20,7 +20,11 @@ commit them either.
 `levels.json` holds every heroic, epic and legendary level: `dotnet run -- --levels levels.json` in `exporter`.
 
 Outdoor maps include the ground and the neighbouring blocks (`exporter/Ground.cs`). The game's ground textures are not
-decoded, so the ground has plain earth and rock colours. Explorer zones are not mapped yet.
+decoded, so the ground has plain earth and rock colours. Most explorer zones are not mapped yet.
+
+Parts of a quest reached by teleport are drawn to the east of the first part. They are found by name: `dread_raid_boss2`
+belongs to `dread_raid`. Parts with unrelated names are missed, and so are all of them when one dungeon is built by name.
+Build those with `dotnet run -- --sections 0/1`.
 
 Chrome can remember the folder. Browsers without the File System Access API use a folder upload box, which reads the
 files locally but has to be used on each visit.

@@ -51,7 +51,21 @@ internal static class MapBuilder
         var isQuest=quest.Objectives.Any(o=>!o.Optional) || title=="The Faithful Departed";
         if(block==null || !(block.Cells?.Count>0) && !(isQuest && Ground.Load(files,did)!=null))throw new OutdoorArea();
         // Small blocks can lack any of these lists.
-        var area=Ground.Area(files,did).Select(a=>(a.Block,a.Shift,a.Ground,Info:a.Block==did?block:files.Cell(did>>16&0xF).HasFile(a.Block)?LandblockInfo.Load(files.Cell(did>>16&0xF),master,a.Block):null)).ToList();
+        List<(uint Block,Vector3 Shift,Ground Ground,LandblockInfo Info)> Load(uint id)=>Ground.Area(files,id).Select(a=>(a.Block,a.Shift,a.Ground,a.Block==did?block:files.Cell(id>>16&0xF).HasFile(a.Block)?LandblockInfo.Load(files.Cell(id>>16&0xF),master,a.Block):null)).ToList();
+        (Vector3 Min,Vector3 Max) Extent(IEnumerable<(uint Block,Vector3 Shift,Ground Ground,LandblockInfo Info)> list)
+        {
+            var points=list.SelectMany(a=>(a.Info?.Cells??[]).Select(c=>(c.Value.Position?.Offset??default)+a.Shift).Concat(a.Ground==null?[]:a.Ground.Points.Select(p=>p+a.Shift))).ToList();
+            return points.Count==0?default:(points.Aggregate(Vector3.Min),points.Aggregate(Vector3.Max));
+        }
+        var area=Load(did);var sections=new List<object>();
+        // Sections reached by teleport have no true position beside the first, so line them up to the east.
+        var main=Extent(area);var east=main.Max.X;
+        foreach(var id in quest.Sections){
+            if(area.Any(a=>a.Block==id))continue;
+            var part=Load(id).Where(p=>!area.Any(a=>a.Block==p.Block)).ToList();if(!part.Any(p=>p.Info?.Cells?.Count>0 || p.Ground!=null))continue;
+            var (lo,hi)=Extent(part);var move=new Vector3(MathF.Round(east+90-lo.X),MathF.Round(main.Min.Y-lo.Y),MathF.Round(main.Min.Z-lo.Z));east+=90+hi.X-lo.X;
+            foreach(var p in part){area.Add((p.Block,p.Shift+move,p.Ground,p.Info));sections.Add(new {block=p.Block.ToString("X8"),shift=new[]{p.Shift.X+move.X,p.Shift.Y+move.Y,move.Z}});}
+        }
         blocks=area.Count>1?area.Select(a=>a.Block.ToString("X8")).ToArray():null;
         var linksInBlock=area.SelectMany(a=>a.Info?.Links??[]).ToList();var weeniesInBlock=area.SelectMany(a=>a.Info?.Weenies??[]).ToList();
         var entitiesInBlock=block.Entities??[];
@@ -172,7 +186,7 @@ internal static class MapBuilder
             models[key]=ground.Triangles.GroupBy(t=>Vector3.Normalize(Vector3.Cross(ground.Points[t[1]]-ground.Points[t[0]],ground.Points[t[2]]-ground.Points[t[0]])).Z>.75f?"1":"2")
                 .Select(g=>new {material=g.Key,position,normal,uv=(string)null,index=B64(g.SelectMany(t=>t).ToArray())}).ToList();
             Collide(key,shift,Quaternion.Identity,Vector3.One);
-            rooms.Add(new {id=0x80000000u|id&0xFFFF,g=0u,m=key,p=new[]{shift.X,shift.Y,0f},q=new[]{0f,0f,0f,1f}});
+            rooms.Add(new {id=0x80000000u|id&0xFFFF,g=0u,m=key,p=new[]{shift.X,shift.Y,shift.Z},q=new[]{0f,0f,0f,1f}});
             var used=ground.Triangles.SelectMany(t=>t).Select(i=>ground.Points[i]).ToList();
             outdoors.Add((used.Aggregate(Vector3.Min)+shift,used.Aggregate(Vector3.Max)+shift+new Vector3(0,0,30)));
         }
@@ -220,7 +234,7 @@ internal static class MapBuilder
         var openings=cellsInArea.SelectMany(c=>(c.Cell.Neighbors??[]).Select(n=>(A:c.Key,B:c.Tag|(uint)n.NeighborIndex))).Where(x=>slot.ContainsKey(x.A) && slot.ContainsKey(x.B)).Select(x=>(slot[x.A],slot[x.B])).Distinct().ToList();
         var nav=Navigation.Build(collision,bounds.Select(b=>(b.Min,b.Max)).ToList(),openings,ladders,begin,log,threads,cancel,outdoors);
         var data=new {title,quest=new {quest.Normal,quest.Hard,quest.Elite,quest.Epic,quest.EpicHard,quest.EpicElite,quest.Objectives},lights,
-            nav=new {nodes=B64(nav.Nodes),links=B64(nav.Links),extra=B64(nav.Extra),nav.Step,origin=new[]{nav.X,nav.Y,nav.Z}},block=did.ToString("X8"),area=blocks,entrance=entranceName,rooms,objects,models,materials=materials.ToDictionary(x=>x.Key.ToString(),x=>x.Value),textures,
+            nav=new {nodes=B64(nav.Nodes),links=B64(nav.Links),extra=B64(nav.Extra),nav.Step,origin=new[]{nav.X,nav.Y,nav.Z}},block=did.ToString("X8"),area=blocks,sections=sections.Count>0?sections:null,entrance=entranceName,rooms,objects,models,materials=materials.ToDictionary(x=>x.Key.ToString(),x=>x.Value),textures,
             names=names.ToDictionary(x=>x.Key.ToString("X"),x=>x.Value),links};
         cancel.ThrowIfCancellationRequested();
         JsonSerializer.Serialize(output,data);

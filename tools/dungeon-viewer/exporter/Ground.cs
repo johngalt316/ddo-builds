@@ -51,10 +51,11 @@ internal sealed class Ground
         return ground;
     }
 
-    // An outdoor area covers neighbouring blocks, up to a border of nearly empty ones. In a wilderness, stop at the nearest ones.
+    // An outdoor area covers neighbouring blocks, up to a border of nearly empty ones. In a wilderness, take the
+    // nearest ones and any beyond them that are joined by blocks with creatures or events.
     public static List<(uint Block,Vector3 Shift,Ground Ground)> Area(GameFiles files,uint block)
     {
-        const int complete=48,scenery=15,near=2;
+        const int complete=60,scenery=15,near=2,far=4,events=10;
         var first=Load(files,block);if(first==null)return [(block,default,null)];
         var found=new List<(uint Block,Vector3 Shift,Ground Ground)>{(block,default,first)};var seen=new HashSet<uint>{block};
         int Column(uint b)=>(int)(b>>8&255);int Row(uint b)=>(int)(b&255);
@@ -67,6 +68,24 @@ internal sealed class Ground
                 if(seen.Add(next) && Load(files,next) is {} g)found.Add((next,new((column-Column(block))*Size,(row-Row(block))*Size,0),g));
             }
         }
-        return found.Count<=complete?found:found.Where(f=>Math.Abs(f.Shift.X)<=near*Size && Math.Abs(f.Shift.Y)<=near*Size).ToList();
+        if(found.Count<=complete)return found;
+        // Blocks from here to the edge of what could be shown, with their distance in blocks.
+        var around=new Dictionary<(int X,int Y),(uint Block,Ground Ground)>();
+        for(int x=-far;x<=far;x++)for(int y=-far;y<=far;y++){
+            int column=Column(block)+x,row=Row(block)+y;if(column is <0 or >255 || row is <0 or >255)continue;
+            var id=block&0xFFFF0000u|(uint)column<<8|(uint)row;if(Load(files,id) is {} g)around[(x,y)]=(id,g);
+        }
+        bool Busy(uint b){
+            if(!files.Cell(b>>16&0xF).HasFile(b))return false;
+            var info=LandblockInfo.Load(files.Cell(b>>16&0xF),files.Master,b);
+            return (info.Links?.Count??0)+(info.Entities?.Count(e=>e.EntityType.ToString()=="PatrolPoint")??0)>=events;
+        }
+        var shown=around.Keys.Where(k=>Math.Abs(k.X)<=near && Math.Abs(k.Y)<=near).ToHashSet();var follow=new Queue<(int X,int Y)>([(0,0)]);var done=new HashSet<(int,int)>{(0,0)};
+        while(follow.TryDequeue(out var k))
+            for(int x=-1;x<=1;x++)for(int y=-1;y<=1;y++){
+                var next=(X:k.X+x,Y:k.Y+y);if(!around.TryGetValue(next,out var a))continue;
+                shown.Add(next);if(done.Add(next) && Busy(a.Block))follow.Enqueue(next);
+            }
+        return shown.OrderBy(k=>k!=(0,0)).ThenBy(k=>k).Select(k=>(around[k].Block,new Vector3(k.X*Size,k.Y*Size,0),around[k].Ground)).ToList();
     }
 }
