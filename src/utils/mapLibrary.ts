@@ -147,7 +147,7 @@ export function mapFor(run:Run,maps:MapEntry[]):MapEntry {
   const spent=(m:MapEntry)=>(m.Area??[m.Block]).reduce((n,b)=>n+(time.get(parseInt(b,16))??0),0);
   const score=(m:MapEntry)=>spent(m)+(m.Title===run.path.quest?.5:0);
   const best=maps.filter(m=>spent(m)>0).sort((a,b)=>score(b)-score(a))[0];
-  if(!best)throw new Error(`No map for ${run.path.quest??run.info.Place}. In Unbalanced, open Utilities and choose Generate this dungeon while you are inside. Outdoor areas are not supported yet.`);
+  if(!best)throw new Error(`No map for ${run.path.quest??run.info.Place}. In Unbalanced, open Utilities and choose Generate this dungeon while you are inside. Explorer zones are not supported yet.`);
   return best;
 }
 

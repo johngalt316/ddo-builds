@@ -1,5 +1,6 @@
 #nullable disable
 using System.Numerics;
+using VoK.Sdk.Common;
 
 namespace DungeonMaps;
 
@@ -50,19 +51,22 @@ internal sealed class Ground
         return ground;
     }
 
-    // An outdoor area covers neighbouring blocks. Small areas are complete. In a wilderness, stop at the nearest ones.
+    // An outdoor area covers neighbouring blocks, up to a border of nearly empty ones. In a wilderness, stop at the nearest ones.
     public static List<(uint Block,Vector3 Shift,Ground Ground)> Area(GameFiles files,uint block)
     {
-        const int complete=32;
+        const int complete=48,scenery=15,near=2;
         var first=Load(files,block);if(first==null)return [(block,default,null)];
         var found=new List<(uint Block,Vector3 Shift,Ground Ground)>{(block,default,first)};var seen=new HashSet<uint>{block};
         int Column(uint b)=>(int)(b>>8&255);int Row(uint b)=>(int)(b&255);
-        for(int i=0;i<found.Count && found.Count<=complete;i++)
+        bool Border(uint b)=>b!=block && !(files.Cell(b>>16&0xF).HasFile(b) && LandblockInfo.Load(files.Cell(b>>16&0xF),files.Master,b).Entities?.Count(e=>e.EntityType.ToString()=="Physics")>=scenery);
+        for(int i=0;i<found.Count && found.Count<=complete;i++){
+            if(Border(found[i].Block))continue;
             for(int x=-1;x<=1;x++)for(int y=-1;y<=1;y++){
                 int column=Column(found[i].Block)+x,row=Row(found[i].Block)+y;if(column is <0 or >255 || row is <0 or >255)continue;
                 var next=block&0xFFFF0000u|(uint)column<<8|(uint)row;
                 if(seen.Add(next) && Load(files,next) is {} g)found.Add((next,new((column-Column(block))*Size,(row-Row(block))*Size,0),g));
             }
-        return found.Count<=complete?found:found.Where(f=>Math.Abs(f.Shift.X)<=Size && Math.Abs(f.Shift.Y)<=Size).ToList();
+        }
+        return found.Count<=complete?found:found.Where(f=>Math.Abs(f.Shift.X)<=near*Size && Math.Abs(f.Shift.Y)<=near*Size).ToList();
     }
 }

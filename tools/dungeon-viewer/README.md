@@ -20,7 +20,7 @@ commit them either.
 `levels.json` holds every heroic, epic and legendary level: `dotnet run -- --levels levels.json` in `exporter`.
 
 Outdoor maps include the ground and the neighbouring blocks (`exporter/Ground.cs`). The game's ground textures are not
-decoded, so the ground has plain earth and rock colours. Quests with no indoor rooms at all are not mapped yet.
+decoded, so the ground has plain earth and rock colours. Explorer zones are not mapped yet.
 
 Chrome can remember the folder. Browsers without the File System Access API use a folder upload box, which reads the
 files locally but has to be used on each visit.

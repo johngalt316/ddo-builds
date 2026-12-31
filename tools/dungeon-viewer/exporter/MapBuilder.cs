@@ -35,8 +35,8 @@ internal sealed class GameFiles
 // Textures repeat across dungeons and are most of a map's size, so a folder of maps stores each one once.
 internal interface ITextureStore { bool Has(string key); void Save(string key,object texture); }
 
-// The block has terrain and no rooms.
-internal sealed class OutdoorArea():Exception("Outdoor areas are not supported yet.");
+// The block has no rooms, and is an explorer zone or has no ground either.
+internal sealed class OutdoorArea():Exception("Explorer zones are not supported yet.");
 
 internal static class MapBuilder
 {
@@ -47,7 +47,9 @@ internal static class MapBuilder
     {
         var (title,entranceName)=(quest.Title,quest.Destination);var (master,logic,general,meshes,surfaces)=(files.Master,files.Logic,files.General,files.Meshes,files.Surfaces);
         var block=LandblockInfo.Load(files.Cell(did>>16&0xF),master,did);
-        if(!(block?.Cells?.Count>0))throw new OutdoorArea();
+        // Explorer zones have no required objectives. One quest does not list any.
+        var isQuest=quest.Objectives.Any(o=>!o.Optional) || title=="The Faithful Departed";
+        if(block==null || !(block.Cells?.Count>0) && !(isQuest && Ground.Load(files,did)!=null))throw new OutdoorArea();
         // Small blocks can lack any of these lists.
         var area=Ground.Area(files,did).Select(a=>(a.Block,a.Shift,a.Ground,Info:a.Block==did?block:files.Cell(did>>16&0xF).HasFile(a.Block)?LandblockInfo.Load(files.Cell(did>>16&0xF),master,a.Block):null)).ToList();
         blocks=area.Count>1?area.Select(a=>a.Block.ToString("X8")).ToArray():null;

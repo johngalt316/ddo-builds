@@ -19,8 +19,9 @@ if(mode=="--outdoor"){
     var share=words[0].Split('/').Select(int.Parse).ToArray();var maps=new MapStore(output,files.Stamp);var failed=0;
     var jobs=Quests.All(files,cache,TextWriter.Null).Where(q=>Ground.Load(files,q.Blocks[0])!=null).DistinctBy(q=>MapStore.Name(q,q.Blocks[0])).ToList();
     for(int i=share[0];i<jobs.Count;i+=share[1]){
+        if(maps.Current(jobs[i],jobs[i].Blocks[0]))continue;
         try{log.WriteLine($"{jobs[i].Title}: {maps.Add(files,jobs[i],jobs[i].Blocks[0],2,default).Bytes/1048576.0:0.0} MB");maps.SaveIndex();}
-        catch(OutdoorArea){log.WriteLine($"{jobs[i].Title}: outdoors only, not supported yet");}
+        catch(OutdoorArea){log.WriteLine($"{jobs[i].Title}: explorer zone, not supported yet");}
         catch(Exception e){failed++;log.WriteLine($"FAILED {jobs[i].Title}: {e.Message}");}
     }
     log.WriteLine("share finished, failed: "+failed);return failed>0?1:0;
