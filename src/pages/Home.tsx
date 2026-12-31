@@ -3,6 +3,8 @@ import { Link } from 'react-router-dom';
 import styles from './Home.module.css';
 
 export function Home() {
+  // Some visitors ask their system for less motion. They can still press play.
+  const [still]=useState(()=>!!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches);
   const [release,setRelease]=useState<{version:string;url:string;bytes:number}>();
   useEffect(()=>{
     const controller=new AbortController();
@@ -76,11 +78,9 @@ export function Home() {
           </>}
           <p className={styles.release}>Record and replay locally without an account. <Link to="/account">Log in via Discord</Link> to publish your character, build and replay.</p>
         </div>
-        <a className={styles.preview} href="/dungeon-replay.jpg"
-          aria-label="Open the dungeon replay screenshot at full size">
-          <img src="/dungeon-replay.jpg" width="1470" height="703"
-            alt="A run replayed in 3D: the player's path through Locked Away, with playback controls and monster deaths" />
-        </a>
+        <video className={styles.preview} src="/videos/the-pit-home.mp4" poster="/videos/the-pit-home.jpg"
+          width="1280" height="720" controls muted loop playsInline autoPlay={!still}
+          aria-label="A run through The Pit replayed in 3D, first on the site's simplified map and then on detailed local map data" />
       </section>
 
       <section className={styles.features}>

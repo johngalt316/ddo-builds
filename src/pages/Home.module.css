@@ -94,21 +94,14 @@
   width: min(100%, 469px);
   justify-self: center;
   border-radius: 6px;
+  height: auto;
   outline: 1px solid var(--color-border);
-  cursor: zoom-in;
 }
 
 .preview:hover,
 .preview:focus-visible {
   outline: 2px solid var(--color-gold);
   outline-offset: 3px;
-}
-
-.preview img {
-  display: block;
-  width: 100%;
-  height: auto;
-  border-radius: inherit;
 }
 
 @media (min-width: 841px) {
