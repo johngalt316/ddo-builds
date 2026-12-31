@@ -131,10 +131,12 @@ function simplify(file){
 // The game also holds developer entries, and some may be unreleased. Leave them out.
 const internal=/^D ?N ?T\b|^qa test$|^Dungeon Test\b/i;
 const list=()=>JSON.parse(readFileSync(join(folder,'index.json'),'utf8')).filter(m=>!internal.test(m.Title));
+// Explorer areas have no required objectives. Neither do arenas, and one quest does not list any.
+const explorer=m=>!m.quest.Objectives.some(o=>!o.Optional)&&!/^(CTF|Death Match):|^Blood Crypt Junction$|^The Faithful Departed$/.test(m.title);
 if(files[0]==='--index'){
   const levels=new Map(files[1]?JSON.parse(readFileSync(files[1],'utf8')).map(({Quest,...rest})=>[Quest,rest]):[]);
   const all=list(),ready=all.filter(m=>existsSync(join(out,m.File)));
-  writeFileSync(join(out,'index.json'),JSON.stringify(ready.map(({File,Title,Quest,Block,Normal,Hard,Elite,Epic,EpicHard,EpicElite,Format})=>({File,Title,Quest,Block,Normal,Hard,Elite,Epic,EpicHard,EpicElite,...levels.get(Quest),Format,Area:read(join(out,File)).area,Bytes:statSync(join(out,File)).size}))));
+  writeFileSync(join(out,'index.json'),JSON.stringify(ready.map(({File,Title,Quest,Block,Normal,Hard,Elite,Epic,EpicHard,EpicElite,Format})=>({File,Title,Quest,Block,Normal,Hard,Elite,Epic,EpicHard,EpicElite,...levels.get(Quest),Format,...(m=>({Area:m.area,Explorer:explorer(m)||undefined}))(read(join(out,File))),Bytes:statSync(join(out,File)).size}))));
   console.log(`${ready.length} of ${all.length} maps, ${(ready.reduce((n,m)=>n+statSync(join(out,m.File)).size,0)/1e9).toFixed(2)} GB`);
 }else if(files[0]==='--part'){
   const [part,of]=files[1].split('/').map(Number);let failed=0;

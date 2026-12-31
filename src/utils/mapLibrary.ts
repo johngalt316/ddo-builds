@@ -1,6 +1,6 @@
 // Reads dungeon maps and saved runs from the visitor's own "Unbalanced" folder, which is never uploaded,
 // and simplified maps from this site.
-export interface MapEntry { File:string; Title:string; Quest:number; Block:string; Normal:number|null; Hard:number|null; Elite:number|null; Format:number; Area?:string[]|null; Epic?:number|null; EpicHard?:number|null; EpicElite?:number|null }
+export interface MapEntry { File:string; Title:string; Quest:number; Block:string; Normal:number|null; Hard:number|null; Elite:number|null; Format:number; Area?:string[]|null; Epic?:number|null; EpicHard?:number|null; EpicElite?:number|null; Explorer?:boolean }
 export type Tier='heroic'|'epic'|'legendary';
 // The game stores epic and legendary quests the same way. Legendary starts at level 30.
 export const levels=(m:MapEntry):{tier:Tier;level:number}[]=>[

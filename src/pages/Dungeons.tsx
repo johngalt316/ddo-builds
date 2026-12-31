@@ -39,7 +39,7 @@ export function Dungeons() {
   const [map,setMap]=useState<{entry:MapEntry;from:Library;data:DungeonMap}>();
   const [ready,setReady]=useState(false);
   const frame=useRef<HTMLIFrameElement>(null),folderInput=useRef<HTMLInputElement>(null),runInput=useRef<HTMLInputElement>(null);
-  const [tier,setTier]=useState<Tier|''>('');
+  const [tier,setTier]=useState<Tier|'explorer'|''>('');
   const [published,setPublished]=useState<{id:string;run:Run}>();
   const wanted=params.get('map'),replay=params.get('replay');
   const useLocal=local && !!library;
@@ -48,7 +48,7 @@ export function Dungeons() {
     const from=new Map<string,{entry:MapEntry;from:Library}>();
     for(const source of useLocal?[library,site]:[site,library])for(const entry of source?.maps??[])if(!from.has(key(entry)))from.set(key(entry),{entry,from:source!});
     // Maps made by older plugin versions do not list every level.
-    for(const known of site?.maps??[]){const x=from.get(key(known));if(x && x.from!==site){const {Normal,Hard,Elite,Epic,EpicHard,EpicElite}=known;x.entry={...x.entry,Normal,Hard,Elite,Epic,EpicHard,EpicElite};}}
+    for(const known of site?.maps??[]){const x=from.get(key(known));if(x && x.from!==site){const {Normal,Hard,Elite,Epic,EpicHard,EpicElite,Explorer}=known;x.entry={...x.entry,Normal,Hard,Elite,Epic,EpicHard,EpicElite,Explorer};}}
     return {from,maps:[...from.values()].map(x=>x.entry).sort((a,b)=>a.Title.localeCompare(b.Title))};
   },[useLocal,library,site]);
   const chosen=wanted?from.get(wanted):undefined,entry=chosen?.entry,source=chosen?.from;
@@ -194,17 +194,17 @@ export function Dungeons() {
 
   const words=search.trim().toLowerCase();
   const found=maps.filter(m=>{
-    const offered=levels(m).filter(l=>!tier || l.tier===tier);
-    return (!tier || offered.length>0) && (!words || m.Title.toLowerCase().includes(words) || offered.some(l=>String(l.level)===words));
+    const any=!tier || tier==='explorer',offered=levels(m).filter(l=>any || l.tier===tier);
+    return (tier==='explorer'?!!m.Explorer:!tier || offered.length>0) && (!words || m.Title.toLowerCase().includes(words) || offered.some(l=>String(l.level)===words));
   });
   const dungeons=<section>
     <h2>Dungeons <span>{found.length}</span></h2>
     <input type="search" aria-label="Find a dungeon" placeholder="Name or level" value={search} onChange={e=>setSearch(e.target.value)} />
-    <label className={s.tier}>Show <select value={tier} onChange={e=>setTier(e.target.value as Tier|'')}>
-      <option value="">All levels</option><option value="heroic">Heroic</option><option value="epic">Epic</option><option value="legendary">Legendary</option>
+    <label className={s.tier}>Show <select value={tier} onChange={e=>setTier(e.target.value as typeof tier)}>
+      <option value="">Everything</option><option value="heroic">Heroic</option><option value="epic">Epic</option><option value="legendary">Legendary</option><option value="explorer">Explorer areas</option>
     </select></label>
     <ul className={s.list}>{found.map(m=><li key={m.File}><button onClick={()=>{setRun(undefined);show(m);}}>
-      <span>{m.Title}</span>{levels(m).length>0 && <small>{levels(m).map(l=>`${tierName[l.tier]} ${l.level}`).join(' · ')}</small>}
+      <span>{m.Title}</span>{(m.Explorer || levels(m).length>0) && <small>{[...m.Explorer?['Explorer area']:[],...levels(m).map(l=>`${tierName[l.tier]} ${l.level}`)].join(' · ')}</small>}
     </button></li>)}</ul>
     {!found.length && <p>{maps.length?'No dungeon matches.':'No maps yet. Generate them in Unbalanced, then choose Refresh.'}</p>}
   </section>;

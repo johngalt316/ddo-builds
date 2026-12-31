@@ -93,11 +93,13 @@ it('switches between local and simplified maps and remembers the choice',async()
 });
 
 it('lists and filters by heroic, epic and legendary level',async()=>{
-  site([{...entry('Vault','80210001'),Normal:10,Epic:22},{...entry('Baked','80210002'),Normal:10,Epic:31},{...entry('Pit','80210003'),Normal:7},{...entry('Chrono','80210004'),Normal:null,Epic:32}]);
-  const v=open('/dungeons'),shown=()=>['Vault','Baked','Pit','Chrono'].filter(t=>v.queryByText(t));
+  site([{...entry('Vault','80210001'),Normal:10,Epic:22},{...entry('Baked','80210002'),Normal:10,Epic:31},{...entry('Pit','80210003'),Normal:7},{...entry('Chrono','80210004'),Normal:null,Epic:32},{...entry('Cove','80210005'),Normal:5,Explorer:true}]);
+  const v=open('/dungeons'),shown=()=>['Vault','Baked','Pit','Chrono','Cove'].filter(t=>v.queryByText(t));
   expect(await v.findByText('Heroic 10 · Epic 22')).toBeTruthy();expect(v.getByText('Legendary 32')).toBeTruthy();
   const search=v.getByLabelText('Find a dungeon'),tier=v.getByLabelText('Show');
   fireEvent.change(search,{target:{value:'22'}});expect(shown()).toEqual(['Vault']);
   fireEvent.change(search,{target:{value:''}});fireEvent.change(tier,{target:{value:'legendary'}});expect(shown()).toEqual(['Baked','Chrono']);
   fireEvent.change(search,{target:{value:'10'}});expect(shown()).toEqual([]);
+  fireEvent.change(search,{target:{value:''}});fireEvent.change(tier,{target:{value:'explorer'}});expect(shown()).toEqual(['Cove']);
+  expect(v.getByText('Explorer area · Heroic 5')).toBeTruthy();
 });
