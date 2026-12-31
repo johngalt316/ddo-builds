@@ -5,7 +5,7 @@ body{margin:0;height:100vh;overflow:hidden;background:#0a0f14;color:var(--ink);f
 #panel{position:fixed;inset:0 auto 0 0;width:320px;padding:16px;overflow:auto;background:var(--panel);border-right:1px solid var(--line)}
 h1{font-size:21px;margin:0 0 2px}h2{font-size:14px;margin:18px 0 6px}
 p{margin:0 0 10px;color:var(--dim)}
-.row{display:flex;gap:6px;margin:0 0 8px}
+.row{display:flex;gap:6px;margin:0 0 8px}.row[hidden]{display:none}
 button{flex:1;padding:7px 6px;color:var(--ink);background:#1b2732;border:1px solid var(--line);border-radius:4px;font:inherit;cursor:pointer}
 button:hover{border-color:var(--accent)}button[aria-pressed=true]{background:#23465c;border-color:var(--accent)}
 :focus-visible{outline:2px solid var(--accent);outline-offset:1px}

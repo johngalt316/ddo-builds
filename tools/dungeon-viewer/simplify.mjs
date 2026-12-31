@@ -6,15 +6,25 @@
 import {existsSync,readFileSync,renameSync,statSync,writeFileSync,mkdirSync} from 'node:fs';
 import {join} from 'node:path';
 import {gunzipSync,gzipSync} from 'node:zlib';
-import {MeshoptSimplifier as Simplifier} from 'meshoptimizer';
+import {MeshoptEncoder as Encoder,MeshoptSimplifier as Simplifier} from 'meshoptimizer';
 
-await Simplifier.ready;
+await Promise.all([Simplifier.ready,Encoder.ready]);
 const [folder,out,...files]=process.argv.slice(2);
-const tile=40,smallest=.5,roomError=.06,objectError=.12;
 const read=f=>JSON.parse(gunzipSync(readFileSync(f)));
+const header=f=>{const b=gunzipSync(readFileSync(f));return JSON.parse(b.subarray(8,8+b.readUInt32LE(4)));};
 const bytes=s=>new Uint8Array(Buffer.from(s,'base64')),floats=s=>new Float32Array(bytes(s).buffer);
-const base64=a=>Buffer.from(a.buffer,a.byteOffset,a.byteLength).toString('base64');
-const hidden=/invisible|cullobject|depth_mask|shared_logic|shared_null|frill_killer|sc_occlude|scale_ref|deptmask|^fx_|^ls_generic/,water=/water_volume/;
+// A finished map is 'DMAP', the length of a JSON header, the header, then the shapes and routes as numbers. The viewer has the
+// matching reader. Numbers are stored as small differences, lowest bytes first and high bytes together, which gzip packs well.
+const sign=v=>v<0?-2*v-1:2*v,planes=(a,size)=>{const o=new Uint8Array(a.length*size);for(let k=0;k<size;k++)for(let i=0;i<a.length;i++)o[k*a.length+i]=Math.floor(a[i]/256**k);return o;};
+const differences=(a,offset,width)=>{const o=[];for(let i=offset,last=0;i<a.length;i+=width){o.push(sign(a[i]-last));last=a[i];}return o;};
+function packRoutes({nodes,links,extra,...rest}){
+  const N=new Int16Array(bytes(nodes).buffer),L=new Int32Array(bytes(links).buffer),X=new Int32Array(bytes(extra).buffer),out=[];
+  for(let k=0;k<3;k++)out.push(planes(differences(N,k,3),3));
+  for(let k=0;k<4;k++)out.push(planes(Array.from({length:N.length/3},(_,i)=>L[i*4+k]<0?0:sign(L[i*4+k]-i)),4)); // A place never links to itself.
+  for(let k=0;k<3;k++)out.push(planes(differences(X,k,3),4));
+  return {header:{...rest,places:N.length/3,extras:X.length/3},data:out};
+}
+const hidden=/invisible|cullobject|depth_mask|shared_logic|shared_null|frill_killer|sc_occlude|scale_ref|deptmask|depth_plane|lightray|^fx_|^ls_generic/,water=/water_volume/;
 const glow={blue:[143,208,255],orange:[255,180,105],purple:[207,166,255],red:[255,138,120],green:[141,240,164],yellow:[255,226,122]};
 
 // Average colour of a texture, in linear light so that dark and bright parts mix as they would to the eye.
@@ -39,7 +49,7 @@ function average(t){
 }
 
 function simplify(file){
-  const m=read(join(folder,file)),colours=new Map(),materials={},ids=new Map();
+  const m=read(join(folder,file)),vast=(m.area?.length??0)>100,[smallest,roomError,objectError]=vast?[1.5,.25,.4]:[.5,.06,.12],colours=new Map(),materials={},ids=new Map();
   const colour=id=>{
     if(!colours.has(id)){
       const x=m.materials[id]||{};let c=null;
@@ -70,63 +80,67 @@ function simplify(file){
   // Simplify each shape once. Room pieces keep their outer edges so that neighbours still meet.
   const shape=(id,room)=>{
     const key=id+room;if(cache.has(key))return cache.get(key);
-    const parts=(m.models[id]||[]).map(p=>{
-      const P=floats(p.position),N=p.normal?floats(p.normal):null,I=new Uint16Array(bytes(p.index).buffer),same=new Map(),pos=[],nor=[],idx=new Uint32Array(I.length);
-      I.forEach((v,i)=>{ // Join points that differed only in texture position.
-        const q=[P[v*3],P[v*3+1],P[v*3+2]],n=N?[N[v*3],N[v*3+1],N[v*3+2]]:[0,0,1],k=[...q.map(x=>x.toFixed(3)),...n.map(x=>x.toFixed(1))].join();
-        let j=same.get(k);if(j===undefined){j=pos.length/3;same.set(k,j);pos.push(...q);nor.push(...n);}idx[i]=j;
-      });
-      const position=new Float32Array(pos),normal=new Float32Array(nor);
-      const [index]=Simplifier.simplifyWithAttributes(idx,position,3,normal,3,[.25,.25,.25],null,Math.min(idx.length,3),room?roomError:objectError,['ErrorAbsolute',...room?['LockBorder']:[]]);
-      return {material:p.material,position,normal,index,before:I.length/3};
+    const lo=[1/0,1/0,1/0],hi=[-1/0,-1/0,-1/0],raw=(m.models[id]||[]).map(p=>({material:p.material,P:floats(p.position),I:new Uint16Array(bytes(p.index).buffer)}));
+    for(const {P} of raw)P.forEach((v,i)=>{lo[i%3]=Math.min(lo[i%3],v);hi[i%3]=Math.max(hi[i%3],v);});
+    const size=hi.map((v,k)=>v-lo[k]),error=room?roomError:Math.min(objectError,Math.max(.01,.01*Math.max(...size)));
+    const parts=raw.map(({material,P,I})=>{
+      const same=new Map(),pos=[],idx=[];
+      const join=Array.from({length:P.length/3},(_,v)=>{ // Join points that differed only in texture position or lighting.
+        const q=[P[v*3],P[v*3+1],P[v*3+2]],k=q.map(x=>x.toFixed(3)).join();let j=same.get(k);if(j===undefined){j=pos.length/3;same.set(k,j);pos.push(...q);}return j;});
+      for(let i=0;i<I.length;i+=3){const [a,b,c]=[join[I[i]],join[I[i+1]],join[I[i+2]]];if(a!==b&&b!==c&&a!==c)idx.push(a,b,c);}
+      const position=new Float32Array(pos);let index=new Uint32Array(idx);
+      if(index.length){
+        [index]=Simplifier.simplify(index,position,3,3,error,['ErrorAbsolute',...room?['LockBorder']:[]]);
+        if(index.length){ // Neighbouring triangles together. This also renumbers the points, so look up the old numbers.
+          const [renumbered]=Encoder.reorderMesh(index,true,true),old=[];renumbered.forEach((n,i)=>{if(n!==0xffffffff)old[n]=i;});index=index.map(n=>old[n]);
+        }
+      }
+      return {material,position,index,before:I.length/3};
     });
-    const lo=[1/0,1/0,1/0],hi=[-1/0,-1/0,-1/0];for(const p of parts)p.position.forEach((v,i)=>{lo[i%3]=Math.min(lo[i%3],v);hi[i%3]=Math.max(hi[i%3],v);});
-    const s={parts,size:hi.map((v,k)=>v-lo[k])};cache.set(key,s);return s;
+    const s={parts,size};cache.set(key,s);return s;
   };
-  // Everything is baked into tiles of the finished map, so no separate object remains.
-  const tiles=new Map();
-  const bake=(id,p,[x,y,z,w],s,name,room)=>{
+  // Everything is baked into one shape per colour, so no separate object remains.
+  const colourParts=new Map(),cm=v=>Math.round(v*100);
+  const bake=({id,p,q:[x,y,z,w],s,name,room})=>{
     const {parts,size}=shape(id,room);if(!room&&Math.max(...size.map((v,k)=>v*Math.abs(s[k])))<smallest)return;
-    const turn=(a,b,c)=>{const u=2*(y*c-z*b),v=2*(z*a-x*c),t=2*(x*b-y*a);return [a+w*u+y*t-z*v,b+w*v+z*u-x*t,c+w*t+x*v-y*u];},flip=s[0]*s[1]*s[2]<0;
-    for(const part of parts){
-      stats.before+=part.before;const mat=surface(part.material,name);if(!mat)continue;
-      const {position:P,normal:N,index:I}=part,at=new Map();stats.after+=I.length/3;
+    const turn=(a,b,c)=>{const u=2*(y*c-z*b),v=2*(z*a-x*c),t=2*(x*b-y*a);return [a+w*u+y*t-z*v,b+w*v+z*u-x*t,c+w*t+x*v-y*u];},flip=s[0]*s[1]*s[2]<0,at=p.map(cm);
+    for(const {material:own,position:P,index:I,before} of parts){
+      stats.before+=before;const mat=surface(own,name);if(!mat)continue;
+      let t=colourParts.get(mat);if(!t)colourParts.set(mat,t={pos:[],idx:[]});const number=new Map();
+      // Rounding before moving keeps copies of a shape identical, so they take almost no space.
+      const place=v=>turn(P[v*3]*s[0],P[v*3+1]*s[1],P[v*3+2]*s[2]).map(cm),spots=new Map();
       for(let i=0;i<I.length;i+=3){
-        const tri=[I[i],I[i+1],I[i+2]].map(v=>{let r=at.get(v);if(!r){const a=turn(P[v*3]*s[0],P[v*3+1]*s[1],P[v*3+2]*s[2]),n=turn(N[v*3]/s[0],N[v*3+1]/s[1],N[v*3+2]/s[2]),l=Math.hypot(...n)||1;r={p:a.map((q,k)=>q+p[k]),n:n.map(q=>q/l)};at.set(v,r);}return r;});
-        if(flip)tri.reverse();
-        const key=[0,1,2].map(k=>Math.floor((tri[0].p[k]+tri[1].p[k]+tri[2].p[k])/3/tile)).join();
-        let t=tiles.get(key);if(!t)tiles.set(key,t=new Map());let list=t.get(mat);if(!list)t.set(mat,list=[]);list.push(tri);
+        const tri=[I[i],I[i+1],I[i+2]];if(flip)tri.reverse();
+        const where=tri.map(v=>{let r=spots.get(v);if(!r)spots.set(v,r=place(v));return r;});if(new Set(where.map(String)).size<3)continue;
+        tri.forEach((v,k)=>{let j=number.get(v);if(j===undefined){j=t.pos.length/3;number.set(v,j);t.pos.push(...where[k].map((c,n)=>c+at[n]));}t.idx.push(j);});stats.after++;
       }
     }
   };
   // An open space with nothing in it holds a single placeholder triangle.
   const empty=id=>(m.models[id]||[]).reduce((n,p)=>n+bytes(p.index).length,0)<=6;
-  for(const r of m.rooms)if(!empty(r.m))bake(r.m,r.p,r.q,[1,1,1],'',true);
-  for(const o of m.objects)if(o.t==='Physics'&&o.m&&!hidden.test(o.n||''))bake(o.m,o.p,o.q,o.s,o.n||'',false);
+  const uses=[...m.rooms.filter(r=>!empty(r.m)).map(r=>({id:r.m,p:r.p,q:r.q,s:[1,1,1],name:'',room:true})),
+    ...m.objects.filter(o=>o.t==='Physics'&&o.m&&!hidden.test(o.n||'')).map(o=>({id:o.m,p:o.p,q:o.q,s:o.s,name:o.n||'',room:false}))];
+  // Copies that face the same way go next to each other.
+  for(const u of uses)u.key=[u.room?0:1,u.id,u.q.map(v=>v.toFixed(4)),u.s].join();
+  uses.sort((a,b)=>a.key<b.key?-1:a.key>b.key?1:a.p[0]-b.p[0]||a.p[1]-b.p[1]||a.p[2]-b.p[2]).forEach(bake);
 
-  const rooms=[],models={};
-  for(const [key,groups] of tiles){
-    const middle=key.split(',').map(v=>(+v+.5)*tile),id='t'+rooms.length,parts=[];
-    for(const [mat,list] of groups){
-      let seen=new Map(),pos=[],nor=[],idx=[];
-      const flush=()=>{if(idx.length)parts.push({material:mat,step:.01,position:base64(new Int16Array(pos)),normal:base64(new Int8Array(nor)),index:base64(new Uint16Array(idx))});seen=new Map();pos=[];nor=[];idx=[];};
-      for(const tri of list){
-        if(pos.length/3>65000)flush();
-        const v=tri.map(({p,n})=>[p.map((q,k)=>Math.max(-32767,Math.min(32767,Math.round((q-middle[k])*100)))),n.map(q=>Math.round(q*127))]);
-        const corner=v.map(([p])=>p.join());if(new Set(corner).size<3)continue;
-        v.forEach(([p,n],k)=>{const s=corner[k]+'|'+n.map(q=>q>>4);let j=seen.get(s);if(j===undefined){j=pos.length/3;seen.set(s,j);pos.push(...p);nor.push(...n);}idx.push(j);});
-      }
-      flush();
-    }
-    models[id]=parts;rooms.push({id:rooms.length,m:id,p:middle,q:[0,0,0,1]});
+  const shapes=[],data=[];
+  for(const [material,{pos,idx}] of colourParts){
+    if(!idx.length)continue;
+    // Points are numbered in the order they are first used, so most corners are a short step back from the newest one.
+    let newest=0;data.push(planes(idx.map(j=>{const back=newest-j;if(!back)newest++;return back;}),3));
+    for(let k=0;k<3;k++)data.push(planes(differences(pos,k,3),3));
+    shapes.push({material,points:pos.length/3,corners:idx.length});
   }
+  const routes=packRoutes(m.nav);data.push(...routes.data);
   const start=m.objects.find(o=>o.n?.toLowerCase()===m.entrance.toLowerCase()); // The game mixes upper and lower case.
   const plain=m.objects.filter(o=>/clim_ladder/.test(o.n||'')).map((o,i)=>({id:'l'+i,t:'Ladder',n:`clim_ladder_${/_(\d+)m/.exec(o.n)?.[1]??0}m`,p:o.p,q:o.q}));
   const {Normal,Hard,Elite,Epic,EpicHard,EpicElite}=m.quest,simple={title:m.title,block:m.block,area:m.area??undefined,sections:m.sections??undefined,simple:true,quest:{Normal,Hard,Elite,Epic,EpicHard,EpicElite,Objectives:m.quest.Objectives.map(({Text,Optional})=>({Text,Optional}))},lights:m.lights,links:[],names:{},entrance:'start',
-    objects:[...start?[{id:'start',t:'Start',n:'start',p:start.p,q:start.q}]:[],...plain],rooms,models,materials,textures:{},nav:m.nav};
-  mkdirSync(out,{recursive:true});const data=gzipSync(JSON.stringify(simple),{level:9});writeFileSync(join(out,file+'.tmp'),data);renameSync(join(out,file+'.tmp'),join(out,file));
-  const nav=gzipSync(JSON.stringify(m.nav),{level:9}).length;
-  console.log(`${m.title}: ${stats.before.toLocaleString()} -> ${stats.after.toLocaleString()} triangles, ${ids.size} colours, ${tiles.size} tiles, ${(data.length/1e6).toFixed(2)} MB (routes ${(nav/1e6).toFixed(2)} MB)`);
+    objects:[...start?[{id:'start',t:'Start',n:'start',p:start.p,q:start.q}]:[],...plain],rooms:[],models:{},materials,textures:{},shapes,nav:routes.header};
+  mkdirSync(out,{recursive:true});
+  const head=Buffer.from(JSON.stringify(simple)),length=Buffer.alloc(4),pack=b=>gzipSync(Buffer.concat(b),{level:9});length.writeUInt32LE(head.length);
+  const packed=pack([Buffer.from('DMAP'),length,head,...data]);writeFileSync(join(out,file+'.tmp'),packed);renameSync(join(out,file+'.tmp'),join(out,file));
+  console.log(`${m.title}: ${stats.before.toLocaleString()} -> ${stats.after.toLocaleString()} triangles, ${ids.size} colours, ${(packed.length/1e6).toFixed(2)} MB (routes ${(pack(routes.data).length/1e6).toFixed(2)} MB)`);
 }
 // The game also holds developer entries, and some may be unreleased. Leave them out.
 const internal=/^D ?N ?T\b|^qa test$|^Dungeon Test\b/i;
@@ -136,7 +150,7 @@ const explorer=m=>!m.quest.Objectives.some(o=>!o.Optional)&&!/^(CTF|Death Match)
 if(files[0]==='--index'){
   const levels=new Map(files[1]?JSON.parse(readFileSync(files[1],'utf8')).map(({Quest,...rest})=>[Quest,rest]):[]);
   const all=list(),ready=all.filter(m=>existsSync(join(out,m.File)));
-  writeFileSync(join(out,'index.json'),JSON.stringify(ready.map(({File,Title,Quest,Block,Normal,Hard,Elite,Epic,EpicHard,EpicElite,Format})=>({File,Title,Quest,Block,Normal,Hard,Elite,Epic,EpicHard,EpicElite,...levels.get(Quest),Format,...(m=>({Area:m.area,Explorer:explorer(m)||undefined}))(read(join(out,File))),Bytes:statSync(join(out,File)).size}))));
+  writeFileSync(join(out,'index.json'),JSON.stringify(ready.map(({File,Title,Quest,Block,Normal,Hard,Elite,Epic,EpicHard,EpicElite,Format})=>({File,Title,Quest,Block,Normal,Hard,Elite,Epic,EpicHard,EpicElite,...levels.get(Quest),Format,...(m=>({Area:m.area,Explorer:explorer(m)||undefined}))(header(join(out,File))),Bytes:statSync(join(out,File)).size}))));
   console.log(`${ready.length} of ${all.length} maps, ${(ready.reduce((n,m)=>n+statSync(join(out,m.File)).size,0)/1e9).toFixed(2)} GB`);
 }else if(files[0]==='--part'){
   const [part,of]=files[1].split('/').map(Number);let failed=0;

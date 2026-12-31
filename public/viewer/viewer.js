@@ -14,6 +14,27 @@ const lamp=new T.PointLight(0xfff0d8,.45,45,1.3);scene.add(lamp);
 const cut=new T.Plane(V([0,0,-1]),0),floor=new T.Plane(V([0,0,1]),0);renderer.clippingPlanes=[cut,floor];
 const bytes=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),floats=s=>new Float32Array(bytes(s).buffer);
 
+// Simplified maps keep shapes and routes as packed numbers after the map's text. tools/dungeon-viewer/simplify.mjs writes them.
+let at=0;
+const planes=(n,size)=>{const o=new Uint32Array(n),d=D.data;for(let k=0;k<size;k++,at+=n)for(let i=0;i<n;i++)o[i]|=d[at+i]<<8*k;return o;};
+const sign=v=>v&1?-(v>>>1)-1:v>>>1;
+const columns=(o,width,size)=>{for(let k=0;k<width;k++){const d=planes(o.length/width,size);for(let i=0,v=0;i<d.length;i++)o[i*width+k]=v+=sign(d[i]);}return o;};
+// Work out which way each surface faces. Corners sharper than about 45 degrees stay sharp.
+function facing(P,I){
+  const n=I.length,first=new Int32Array(P.length/3).fill(-1),next=[],pos=[],nor=[],face=[],idx=new Uint32Array(n);
+  for(let i=0;i<n;i+=3){
+    const a=I[i]*3,b=I[i+1]*3,c=I[i+2]*3,ux=P[b]-P[a],uy=P[b+1]-P[a+1],uz=P[b+2]-P[a+2],vx=P[c]-P[a],vy=P[c+1]-P[a+1],vz=P[c+2]-P[a+2];
+    const x=uy*vz-uz*vy,y=uz*vx-ux*vz,z=ux*vy-uy*vx,l=Math.hypot(x,y,z)||1;
+    for(let k=0;k<3;k++){
+      const v=I[i+k];let j=first[v];while(j>=0&&(face[j*3]*x+face[j*3+1]*y+face[j*3+2]*z)/l<.7)j=next[j];
+      if(j<0){j=next.length;next.push(first[v]);first[v]=j;pos.push(P[v*3],P[v*3+1],P[v*3+2]);nor.push(0,0,0);face.push(x/l,y/l,z/l);}
+      nor[j*3]+=x;nor[j*3+1]+=y;nor[j*3+2]+=z;idx[i+k]=j;
+    }
+  }
+  for(let i=0;i<nor.length;i+=3){const l=Math.hypot(nor[i],nor[i+1],nor[i+2])||1;nor[i]/=l;nor[i+1]/=l;nor[i+2]/=l;}
+  const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(new Float32Array(pos),3));g.setAttribute('normal',new T.BufferAttribute(new Float32Array(nor),3));g.setIndex(new T.BufferAttribute(idx,1));return g;
+}
+
 // Materials. The shader ids are the game's own: cut-out, moving water, and light rays.
 const textures={};
 for(const [id,t] of Object.entries(D.textures)){
@@ -54,6 +75,13 @@ const parts=model=>geometry[model]??=(D.models[model]||[]).map(p=>{
   if(p.normal)set('normal',p.step?Float32Array.from(new Int8Array(bytes(p.normal).buffer),v=>v/127):floats(p.normal),3);else g.computeVertexNormals();
   return {g,material:p.material};
 });
+if(D.shapes){
+  geometry.all=D.shapes.map(({material,points,corners})=>{
+    const I=planes(corners,3);let newest=0;for(let i=0;i<corners;i++){I[i]=newest-I[i];if(I[i]===newest)newest++;}
+    return {material,g:facing(columns(new Int32Array(points*3),3,3).reduce((o,v,i)=>(o[i]=v/100,o),new Float32Array(points*3)),I)};
+  });
+  D.rooms=[{id:0,m:'all',p:[0,0,0],q:[0,0,0,1]}];
+}
 
 // The dungeon's own lights, worked out once per surface point so that hundreds of them cost nothing to draw.
 const cell=20,lightGrid=new Map(),lights=D.lights.map(l=>{const c=new T.Color(l.c[0]/255,l.c[1]/255,l.c[2]/255).convertSRGBToLinear();return {p:l.p,r:l.r,c:[c.r,c.g,c.b],i:Math.min(Math.max(l.i,.3),3)};});
@@ -97,7 +125,7 @@ Object.values(layers).forEach(g=>scene.add(g));
   }
 }
 // Helper models the game never draws, plus effects that need its particle system.
-const helper=/invisible|cullobject|depth_mask|shared_logic|shared_null|frill_killer|sc_occlude|scale_ref|deptmask|^fx_|^ls_generic/;
+const helper=/invisible|cullobject|depth_mask|shared_logic|shared_null|frill_killer|sc_occlude|scale_ref|deptmask|depth_plane|lightray|^fx_|^ls_generic/;
 const solid=D.objects.filter(o=>o.t==='Physics'&&o.m&&!helper.test(o.n||''));
 const kinds={structure:'Walls, bridges and stairs',rock:'Rock, ice and rubble',pipes:'Pipes',water:'Water',light:'Lamps',props:'Furnishings'};
 const kind=o=>{const n=o.n||'';return /water/.test(n)?'water':/pipe/.test(n)?'pipes':/everbright|torch|lantern|brazier/.test(n)?'light':/_ice|_icc|snow|_ca_|rubble|dirt|moss|debris/.test(n)?'rock':/arch|pillar|beam|platform|bridge|stair|door|wall_[0-9m]|_m_|ladder/.test(n)?'structure':'props';};
@@ -119,7 +147,7 @@ function lighting(on){
   for(const [a,col] of lit){on?a.array.set(col):a.array.fill(1);a.needsUpdate=true;}
   sky.intensity=on?1.05:.95;sun.intensity=on?0:.35;lamp.intensity=on?.18:.45;
 }
-const bounds=new T.Box3();D.rooms.forEach(r=>bounds.expandByPoint(V(r.p)));if(D.area)for(const m of layers.rooms.children)bounds.expandByObject(m);bounds.expandByScalar(25);
+const bounds=new T.Box3();if(!D.simple)D.rooms.forEach(r=>bounds.expandByPoint(V(r.p)));if(D.area||D.simple)for(const m of layers.rooms.children)bounds.expandByObject(m);bounds.expandByScalar(25);
 
 // Markers. Creature positions come from the patrol points their script links to.
 const pretty=s=>{if(s!==D.entrance&&s.startsWith(D.entrance+'_'))s=s.slice(D.entrance.length+1);s=s.replace(/\(.*?\)/g,'').replace(/\.(wc|entity)\b/,'').replace(/^(mn|st|int|it|ls|sc)_/,'').replace(/^(sqst|shd|swr|fd|ca|icc|shared|stat)_/,'').replace(/the_pit_|npe_|dragon_dungeon_|_npe\b|crystal_shroud_/g,'').replace(/_/g,' ').replace(/juibless/g,'juiblex').trim();return (s[0]||'').toUpperCase()+s.slice(1);};
@@ -165,8 +193,13 @@ for(const type of Object.keys(title)){
 }
 
 // Routes. Kinds: 0 drop, 1 ladder, 2 an opening whose ladder or door the client does not place.
+function packedRoutes(n,extras){
+  const N=columns(new Int16Array(n*3),3,3),L=new Int32Array(n*4);
+  for(let k=0;k<4;k++){const d=planes(n,4);for(let i=0;i<n;i++)L[i*4+k]=d[i]?i+sign(d[i]):-1;}
+  return {N,L,X:columns(new Int32Array(extras*3),3,4)};
+}
 const nav=(()=>{
-  const N=new Int16Array(bytes(D.nav.nodes).buffer),L=new Int32Array(bytes(D.nav.links).buffer),X=new Int32Array(bytes(D.nav.extra).buffer),o=D.nav.origin,s=D.nav.Step,n=N.length/3,extra=new Map(),walkable=new Uint8Array(n);
+  const {N,L,X}=D.shapes?packedRoutes(D.nav.places,D.nav.extras):{N:new Int16Array(bytes(D.nav.nodes).buffer),L:new Int32Array(bytes(D.nav.links).buffer),X:new Int32Array(bytes(D.nav.extra).buffer)},o=D.nav.origin,s=D.nav.Step,n=N.length/3,extra=new Map(),walkable=new Uint8Array(n);
   const at=i=>new T.Vector3(N[i*3]*s+o[0],N[i*3+1]*s+o[1],N[i*3+2]/20+o[2]);
   for(let i=0;i<L.length;i++)if(L[i]>=0)walkable[i>>2]=1;
   for(let i=0;i<X.length;i+=3){if(!extra.has(X[i]))extra.set(X[i],[]);extra.get(X[i]).push([X[i+1],X[i+2]]);}
@@ -187,7 +220,7 @@ const nav=(()=>{
     if(a!==b&&from[b]<0)return null;
     const path=[];for(let i=b;i>=0;i=from[i])path.unshift({p:at(i),how:how[i]});return path;
   }
-  return {near,route};
+  return {near,route,count:n};
 })();
 // From outside, routes and markers show through walls. From inside, walls hide them.
 function inside(){for(const g of [routeGroup,layers.markers])g.traverse(o=>{if(o.material)o.material.depthTest=flying;});}
@@ -233,6 +266,8 @@ $('find').onclick=showRoute;$('clear').onclick=clearRoute;$('walk').onclick=star
 
 // Panel
 document.title=D.title+' – Dungeon viewer';$('title').textContent=D.title;const Q=D.quest;
+// Very large areas come without routes.
+if(!nav.count)$('routes').hidden=$('routeFrom').parentElement.hidden=true;
 $('summary').textContent=`${Q.Normal?`Level ${Q.Normal} normal, ${Q.Hard} hard, ${Q.Elite} elite. `:''}${Q.Epic?`${Q.Epic<30?'Epic':'Legendary'} ${Q.Epic} normal, ${Q.EpicHard} hard, ${Q.EpicElite} elite. `:''}${D.simple?'Simplified map.':`${D.rooms.length} rooms, ${solid.length.toLocaleString()} objects.`}`;
 if(D.simple)$('unplaced').closest('details').hidden=true;
 const guess={'Power up the backup generators':'Floor puzzle','Reset the power breakers':'Lever puzzle'};

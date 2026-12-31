@@ -11,7 +11,7 @@ export interface RunInfo { Id:string; At:string; Type:string; Place:string; Dura
 export interface RunPath { schema:string; quest:string|null; durationMs:number; steps:number[][]; deaths:{ms:number;block:number;room:number;x:number;y:number;z:number;name:string;damagedByYou:boolean}[] }
 export interface Run { info:RunInfo; path:RunPath; hits:[number,number][] }
 export interface SavedRun { info:RunInfo; hasPath:boolean; file:File }
-export interface DungeonMap { block:string; quest?:object; textures:Record<string,unknown> }
+export interface DungeonMap { block:string; quest?:object; textures:Record<string,unknown>; data?:Uint8Array }
 export interface Folder { name:string; open(path:string):Promise<File>; list(dir:string):Promise<string[]> }
 export interface Library { folder:Folder; maps:MapEntry[]; root:string }
 
@@ -88,7 +88,11 @@ const unpack=(blob:Blob,format:CompressionFormat)=>new Response(blob.stream().pi
 export async function loadMap({folder,root}:Library,entry:MapEntry):Promise<DungeonMap> {
   if(entry.Format!==1)throw new Error('This map needs a newer version of the website. Reload the page and try again.');
   const read=async(name:string)=>unpack(await folder.open(root+name),'gzip').json();
-  const map=await read(entry.File) as DungeonMap;
+  const file=await unpack(await folder.open(root+entry.File),'gzip').arrayBuffer(),text=(from:number,to?:number)=>new TextDecoder().decode(new Uint8Array(file).subarray(from,to));
+  // Simplified maps are a short text header, then packed shapes and routes for the viewer to read.
+  const packed=text(0,4)==='DMAP',end=packed?8+new DataView(file).getUint32(4,true):undefined;
+  const map=JSON.parse(text(packed?8:0,end)) as DungeonMap;
+  if(packed)map.data=new Uint8Array(file,end);
   if(map.quest){const {Normal,Hard,Elite,Epic,EpicHard,EpicElite}=entry;Object.assign(map.quest,{Normal,Hard,Elite,Epic,EpicHard,EpicElite});}
   // Maps share textures. A missing one leaves a plain surface.
   await Promise.all(Object.keys(map.textures).filter(k=>map.textures[k]===null).map(async key=>{

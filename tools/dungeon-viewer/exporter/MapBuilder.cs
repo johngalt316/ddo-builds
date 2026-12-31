@@ -42,16 +42,16 @@ internal static class MapBuilder
 {
     // Raise when the file format or the contents change, so older maps are built again.
     public const int Format=1;
+    // Set to map explorer zones too, each one whole. Holds the areas that have maps of their own.
+    public static IReadOnlySet<int> Zones;
     public static string Slug(string title)=>Regex.Replace(title.ToLowerInvariant().Replace("'",""),"[^a-z0-9]+","-").Trim('-');
     public static string Build(GameFiles files,Quest quest,uint did,Stream output,TextWriter log,int threads,CancellationToken cancel,ITextureStore store,Vector3? standing,out string[] blocks)
     {
         var (title,entranceName)=(quest.Title,quest.Destination);var (master,logic,general,meshes,surfaces)=(files.Master,files.Logic,files.General,files.Meshes,files.Surfaces);
         var block=LandblockInfo.Load(files.Cell(did>>16&0xF),master,did);
-        // Explorer zones have no required objectives. One quest does not list any.
-        var isQuest=quest.Objectives.Any(o=>!o.Optional) || title=="The Faithful Departed";
-        if(block==null || !(block.Cells?.Count>0) && !(isQuest && Ground.Load(files,did)!=null))throw new OutdoorArea();
+        if(block==null || !(block.Cells?.Count>0) && !((!quest.Zone || Zones!=null) && Ground.Load(files,did)!=null))throw new OutdoorArea();
         // Small blocks can lack any of these lists.
-        List<(uint Block,Vector3 Shift,Ground Ground,LandblockInfo Info)> Load(uint id)=>Ground.Area(files,id).Select(a=>(a.Block,a.Shift,a.Ground,a.Block==did?block:files.Cell(id>>16&0xF).HasFile(a.Block)?LandblockInfo.Load(files.Cell(id>>16&0xF),master,a.Block):null)).ToList();
+        List<(uint Block,Vector3 Shift,Ground Ground,LandblockInfo Info)> Load(uint id)=>Ground.Area(files,id,quest.Zone?Zones:null).Select(a=>(a.Block,a.Shift,a.Ground,a.Block==did?block:files.Cell(id>>16&0xF).HasFile(a.Block)?LandblockInfo.Load(files.Cell(id>>16&0xF),master,a.Block):null)).ToList();
         (Vector3 Min,Vector3 Max) Extent(IEnumerable<(uint Block,Vector3 Shift,Ground Ground,LandblockInfo Info)> list)
         {
             var points=list.SelectMany(a=>(a.Info?.Cells??[]).Select(c=>(c.Value.Position?.Offset??default)+a.Shift).Concat(a.Ground==null?[]:a.Ground.Points.Select(p=>p+a.Shift))).ToList();
@@ -232,7 +232,8 @@ internal static class MapBuilder
         var begin=entitiesInBlock.FirstOrDefault(e=>e.Name!=null && e.Name.Equals(entranceName,StringComparison.OrdinalIgnoreCase))?.Offset??standing??throw new InvalidDataException("No entrance in this block");
         var slot=roomIds.Select((k,n)=>(k,n)).ToDictionary(x=>x.k,x=>x.n);
         var openings=cellsInArea.SelectMany(c=>(c.Cell.Neighbors??[]).Select(n=>(A:c.Key,B:c.Tag|(uint)n.NeighborIndex))).Where(x=>slot.ContainsKey(x.A) && slot.ContainsKey(x.B)).Select(x=>(slot[x.A],slot[x.B])).Distinct().ToList();
-        var nav=Navigation.Build(collision,bounds.Select(b=>(b.Min,b.Max)).ToList(),openings,ladders,begin,log,threads,cancel,outdoors);
+        // Routes across a very large area would be most of the file.
+        var nav=area.Count>100?new NavGraph([],[],[],1,0,0,0):Navigation.Build(collision,bounds.Select(b=>(b.Min,b.Max)).ToList(),openings,ladders,begin,log,threads,cancel,outdoors);
         var data=new {title,quest=new {quest.Normal,quest.Hard,quest.Elite,quest.Epic,quest.EpicHard,quest.EpicElite,quest.Objectives},lights,
             nav=new {nodes=B64(nav.Nodes),links=B64(nav.Links),extra=B64(nav.Extra),nav.Step,origin=new[]{nav.X,nav.Y,nav.Z}},block=did.ToString("X8"),area=blocks,sections=sections.Count>0?sections:null,entrance=entranceName,rooms,objects,models,materials=materials.ToDictionary(x=>x.Key.ToString(),x=>x.Value),textures,
             names=names.ToDictionary(x=>x.Key.ToString("X"),x=>x.Value),links};

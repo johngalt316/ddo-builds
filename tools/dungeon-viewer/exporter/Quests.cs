@@ -14,6 +14,8 @@ internal record Quest(uint Id,string Title,string Destination,uint[] Blocks,int?
 {
     // Blocks that hold the rest of the quest, reached by teleport.
     public uint[] Sections {get;init;}=[];
+    // Explorer zones and arenas have no required objectives. One quest does not list any.
+    public bool Zone=>!Objectives.Any(o=>!o.Optional) && Title!="The Faithful Departed";
 }
 
 // Finds quests by name and the block that holds each quest's arrival point.

@@ -14,13 +14,20 @@ fewer triangles, one plain colour per surface, and no textures, object names or 
 out. The Worker serves them from R2 under `maps/` (`worker/maps.ts`). They are derived from the game's shapes, so do not
 commit them either.
 
+A simplified map is a short JSON header followed by packed numbers, all gzipped. Most of a dungeon is copies of a few
+shapes, so copies are stored side by side, where they compress to almost nothing. The viewer unpacks them (`facing` and
+`planes` in `viewer.js`).
+
     node simplify.mjs <Maps folder> <output folder> --part 0/1
     node simplify.mjs <Maps folder> <output folder> --index levels.json
 
 `levels.json` holds every heroic, epic and legendary level: `dotnet run -- --levels levels.json` in `exporter`.
 
 Outdoor maps include the ground and the neighbouring blocks (`exporter/Ground.cs`). The game's ground textures are not
-decoded, so the ground has plain earth and rock colours. Most explorer zones are not mapped yet.
+decoded, so the ground has plain earth and rock colours.
+
+Explorer zones are left out unless asked for: `dotnet run -- --zones 0/1`. Each is mapped whole, without the land of
+other quests beside it, which the game marks with an area name. The largest have no routes.
 
 Parts of a quest reached by teleport are drawn to the east of the first part. They are found by name: `dread_raid_boss2`
 belongs to `dread_raid`. Parts with unrelated names are missed, and so are all of them when one dungeon is built by name.
@@ -47,5 +54,4 @@ Creature markers show the first patrol point a creature is linked to, not its ex
 does not appear to store positions for spawned creatures, chests, levers or shrines.
 
 Runs from Unbalanced 0.19 or later include where the player moved and where monsters died. Switch between **Orbit**,
-**FPV** and **Free** while one plays, or press V. FPV shows where the character faced, not the game camera. Outdoor
-quests span several blocks and are not supported yet.
+**FPV** and **Free** while one plays, or press V. FPV shows where the character faced, not the game camera.

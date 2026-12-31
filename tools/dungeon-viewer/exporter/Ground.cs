@@ -1,6 +1,7 @@
 #nullable disable
 using System.Numerics;
 using VoK.Sdk.Common;
+using VoK.Sdk.Properties;
 
 namespace DungeonMaps;
 
@@ -51,16 +52,34 @@ internal sealed class Ground
         return ground;
     }
 
-    // An outdoor area covers neighbouring blocks, up to a border of nearly empty ones. In a wilderness, take the
-    // nearest ones and any beyond them that are joined by blocks with creatures or events.
-    public static List<(uint Block,Vector3 Shift,Ground Ground)> Area(GameFiles files,uint block)
+    // The game names the area of most blocks. Zero when it does not.
+    public static int Name(GameFiles files,uint block)=>
+        files.Cell(block>>16&0xF).HasFile(block) && LandblockInfo.Load(files.Cell(block>>16&0xF),files.Master,block).Properties?.GetProperty(1601) is IInt32Property p?p.Int32Value??0:0;
+    // Separate areas can lie side by side with no visible border. Blocks without a useful name go with the nearest area.
+    static List<(uint Block,Vector3 Shift,Ground Ground)> Own(GameFiles files,uint block,List<(uint Block,Vector3 Shift,Ground Ground)> found,IReadOnlySet<int> others)
     {
+        var own=Name(files,block);var names=found.ToDictionary(a=>a.Block,a=>Name(files,a.Block));var mine=new Dictionary<uint,bool>();
+        foreach(var (b,name) in names)if(b==block || name!=0 && name==own)mine[b]=true;else if(others.Contains(name))mine[b]=false;
+        IEnumerable<uint> Around(uint b){for(int x=-1;x<=1;x++)for(int y=-1;y<=1;y++)if((x,y)!=(0,0))yield return (uint)(b+x*256+y);}
+        var next=new Queue<uint>(mine.OrderByDescending(m=>m.Value).Select(m=>m.Key));
+        while(next.TryDequeue(out var b))foreach(var n in Around(b))if(names.ContainsKey(n) && mine.TryAdd(n,mine[b]))next.Enqueue(n);
+        var joined=new HashSet<uint>{block};next.Enqueue(block);
+        while(next.TryDequeue(out var b))foreach(var n in Around(b))if(mine.GetValueOrDefault(n) && joined.Add(n))next.Enqueue(n);
+        return found.Where(a=>joined.Contains(a.Block)).ToList();
+    }
+
+    // An outdoor area covers neighbouring blocks, up to a border of nearly empty ones. In a wilderness, take the
+    // nearest ones and any beyond them that are joined by blocks with creatures or events, unless the whole area is asked for,
+    // which leaves out what belongs to the other areas given.
+    public static List<(uint Block,Vector3 Shift,Ground Ground)> Area(GameFiles files,uint block,IReadOnlySet<int> others=null)
+    {
+        var whole=others!=null;
         const int complete=60,scenery=15,near=2,far=4,events=10;
         var first=Load(files,block);if(first==null)return [(block,default,null)];
         var found=new List<(uint Block,Vector3 Shift,Ground Ground)>{(block,default,first)};var seen=new HashSet<uint>{block};
         int Column(uint b)=>(int)(b>>8&255);int Row(uint b)=>(int)(b&255);
         bool Border(uint b)=>b!=block && !(files.Cell(b>>16&0xF).HasFile(b) && LandblockInfo.Load(files.Cell(b>>16&0xF),files.Master,b).Entities?.Count(e=>e.EntityType.ToString()=="Physics")>=scenery);
-        for(int i=0;i<found.Count && found.Count<=complete;i++){
+        for(int i=0;i<found.Count && (whole || found.Count<=complete);i++){
             if(Border(found[i].Block))continue;
             for(int x=-1;x<=1;x++)for(int y=-1;y<=1;y++){
                 int column=Column(found[i].Block)+x,row=Row(found[i].Block)+y;if(column is <0 or >255 || row is <0 or >255)continue;
@@ -68,6 +87,7 @@ internal sealed class Ground
                 if(seen.Add(next) && Load(files,next) is {} g)found.Add((next,new((column-Column(block))*Size,(row-Row(block))*Size,0),g));
             }
         }
+        if(whole)return Own(files,block,found,others);
         if(found.Count<=complete)return found;
         // Blocks from here to the edge of what could be shown, with their distance in blocks.
         var around=new Dictionary<(int X,int Y),(uint Block,Ground Ground)>();

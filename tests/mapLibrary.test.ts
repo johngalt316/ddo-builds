@@ -36,6 +36,15 @@ it('opens the folder, fills in shared textures and tolerates a missing one', asy
   await expect(openLibrary(fromFiles([file('Music/a.mp3','')]))).rejects.toThrow('No maps or runs in "Music"');
 });
 
+it('splits a simplified map into its text and its packed shapes', async()=>{
+  const text=Buffer.from(JSON.stringify({block:'80210001',title:'Pït',textures:{},shapes:[]})),length=Buffer.alloc(4);length.writeUInt32LE(text.length);
+  const map=gzipSync(Buffer.concat([Buffer.from('DMAP'),length,text,Buffer.from([1,2,250])]));
+  const library=await openLibrary(fromFiles([file('Maps/index.json',JSON.stringify([entry('Pit','80210001')])),file('Maps/Pit.json.gz',map)]));
+  const loaded=await loadMap(library,library.maps[0]!);
+  expect(loaded).toMatchObject({title:'Pït',shapes:[]});
+  expect([...loaded.data!]).toEqual([1,2,250]);
+});
+
 it('lists runs newest first, marks runs without movement and skips other files', async()=>{
   const library=await openLibrary(fromFiles([
     file('U/Runs/a.zip',zip({'info.json':info,'path.json':path})),
