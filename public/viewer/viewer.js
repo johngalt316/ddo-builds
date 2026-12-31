@@ -1,6 +1,8 @@
 'use strict';
 (()=>{
 const D=window.DUNGEON,$=id=>document.getElementById(id),T=THREE,V=(a=[0,0,0])=>new T.Vector3(...a);
+// The game mixes upper and lower case between a quest and its arrival point.
+D.entrance=D.objects.find(o=>o.n?.toLowerCase()===D.entrance.toLowerCase())?.n??D.entrance;
 const canvas=$('view'),renderer=new T.WebGLRenderer({canvas,antialias:true});
 renderer.outputEncoding=T.sRGBEncoding;renderer.setPixelRatio(Math.min(devicePixelRatio,2));
 const s3tc=renderer.extensions.get('WEBGL_compressed_texture_s3tc');
@@ -30,19 +32,26 @@ const materials={},glow={blue:0x8fd0ff,orange:0xffb469,purple:0xcfa6ff,red:0xff8
 function material(id,name,vertex){
   const shine=/everbright|plaque_door/.test(name)?(/blue|orange|purple|red|green|yellow/.exec(name)||['orange'])[0]:'',water=/water_volume/.test(name);
   const key=[id,shine,water,vertex].join();if(materials[key])return materials[key];
-  const m=D.materials[id]||{},map=textures[m.texture]||null,side=m.twoSided?T.DoubleSide:T.FrontSide;
+  const m=D.materials[id]||{};
+  // Simplified maps have one plain colour per surface and no textures.
+  if(m.tint!==undefined){
+    const look={color:new T.Color(m.tint).convertSRGBToLinear(),side:m.twoSided?T.DoubleSide:T.FrontSide,transparent:m.opacity<1,opacity:m.opacity,depthWrite:m.opacity===1};
+    return materials[key]=m.bright?new T.MeshBasicMaterial(look):new T.MeshLambertMaterial({...look,vertexColors:!!vertex});
+  }
+  const map=textures[m.texture]||null,side=m.twoSided?T.DoubleSide:T.FrontSide;
   if(water)return materials[key]=new T.MeshLambertMaterial({color:0x2f7fa6,transparent:true,opacity:.5,side:T.DoubleSide,depthWrite:false});
   if(shine)return materials[key]=new T.MeshBasicMaterial({map,color:glow[shine]});
   if(/2B000305|2B000332|2B00031C/.test(m.shader))return materials[key]=new T.MeshLambertMaterial({map,color:map?0xffffff:0x9cc8dc,transparent:true,opacity:map?.75:.3,side:T.DoubleSide,depthWrite:false});
+  if(m.shader==='2B000322'&&map)return materials[key]=new T.MeshLambertMaterial({map,transparent:true,alphaTest:.03,side:T.DoubleSide,depthWrite:false}); // Cobwebs and rugs.
   if(/2B0002E6|2B000357/.test(m.shader))return materials[key]=new T.MeshBasicMaterial({map,color:map?0xffffff:0xbfd4dc,transparent:true,opacity:map?.35:.08,side:T.DoubleSide,depthWrite:false,blending:T.AdditiveBlending});
   return materials[key]=new T.MeshLambertMaterial({map,color:map?0xffffff:0x8795a1,side,alphaTest:m.shader==='2B0002D7'?.35:0,vertexColors:!!vertex});
 }
 const geometry={};
 const parts=model=>geometry[model]??=(D.models[model]||[]).map(p=>{
   const g=new T.BufferGeometry(),set=(n,a,s)=>g.setAttribute(n,new T.BufferAttribute(a,s));
-  set('position',floats(p.position),3);if(p.uv)set('uv',floats(p.uv),2);
+  set('position',p.step?Float32Array.from(new Int16Array(bytes(p.position).buffer),v=>v*p.step):floats(p.position),3);if(p.uv)set('uv',floats(p.uv),2);
   g.setIndex(new T.BufferAttribute(new Uint16Array(bytes(p.index).buffer),1));
-  if(p.normal)set('normal',floats(p.normal),3);else g.computeVertexNormals();
+  if(p.normal)set('normal',p.step?Float32Array.from(new Int8Array(bytes(p.normal).buffer),v=>v/127):floats(p.normal),3);else g.computeVertexNormals();
   return {g,material:p.material};
 });
 
@@ -57,6 +66,8 @@ function shade(x,y,z,nx,ny,nz,out,o){
     const face=nx===null?.7:.35+.65*Math.max(0,(dx*nx+dy*ny+dz*nz)/(d||1)),k=(1-d/l.r)**1.5*face*l.i*1.7;
     r+=l.c[0]*k;g+=l.c[1]*k;b+=l.c[2]*k;
   }
+  // Plain colours need more light, and a different shade for each direction, to tell floors from walls.
+  if(D.simple&&nx!==null){const side=.62+.38*Math.max(0,nz)+.16*nx+.09*ny;r=(r+.38)*side;g=(g+.38)*side;b=(b+.38)*side;}
   const m=Math.max(1,r/1.5,g/1.5,b/1.5);out[o]=r/m;out[o+1]=g/m;out[o+2]=b/m;
 }
 const lit=[],layers={rooms:new T.Group(),objects:new T.Group(),markers:new T.Group()},picks=[];
@@ -195,7 +206,8 @@ function ribbon(points,c){
   const m=new T.Mesh(new T.TubeGeometry(curve,Math.min(4000,points.length*2),.28,5),new T.MeshBasicMaterial({color:c,depthTest:false,transparent:true,opacity:.9}));m.renderOrder=6;m.frustumCulled=false;routeGroup.add(m);inside();
 }
 function showRoute(){
-  clearRoute();const A=spots.get($('from').value),B=spots.get($('to').value),a=nav.near(A.p),b=nav.near(B.p),raw=nav.route(a.i,b.i);
+  clearRoute();const A=spots.get($('from').value),B=spots.get($('to').value);if(!A||!B){$('routeText').textContent='Choose where to go.';return;}
+  const a=nav.near(A.p),b=nav.near(B.p),raw=nav.route(a.i,b.i);
   if(!raw||a.off>15||b.off>15){$('routeText').textContent='No route found between these places.';return;}
   // Round the grid corners on walked stretches only.
   const lift=V([0,0,.5]),pts=raw.map((n,i)=>{const p=n.p.clone();if(i>1&&i<raw.length-2&&[i-1,i,i+1,i+2].every(k=>raw[k].how<0)){p.set(0,0,0);for(let k=i-2;k<=i+2;k++)p.addScaledVector(raw[k].p,.2);}return p.add(lift);});
@@ -219,7 +231,8 @@ $('find').onclick=showRoute;$('clear').onclick=clearRoute;$('walk').onclick=star
 
 // Panel
 document.title=D.title+' – Dungeon viewer';$('title').textContent=D.title;const Q=D.quest;
-$('summary').textContent=`${Q.Normal?`Level ${Q.Normal} normal, ${Q.Hard} hard, ${Q.Elite} elite. `:''}${D.rooms.length} rooms, ${solid.length.toLocaleString()} objects.`;
+$('summary').textContent=`${Q.Normal?`Level ${Q.Normal} normal, ${Q.Hard} hard, ${Q.Elite} elite. `:''}${D.simple?'Simplified map.':`${D.rooms.length} rooms, ${solid.length.toLocaleString()} objects.`}`;
+if(D.simple)$('unplaced').closest('details').hidden=true;
 const guess={'Power up the backup generators':'Floor puzzle','Reset the power breakers':'Lever puzzle'};
 for(const o of Q.Objectives){
   const li=document.createElement('li'),spot=D.title==='The Pit'&&markers.findIndex(m=>m.name===guess[o.Text]);
@@ -231,7 +244,7 @@ function toggle(label,count,set,on=true,dot,id){
   row.append(box);if(dot){const i=document.createElement('i');i.style.background=dot;row.append(i);}row.append(label,n);$('layers').append(row);if(!id)set(on);
 }
 toggle("Dungeon's own lighting",null,on=>lighting(on),false,null,'lighting');
-toggle('Rooms and tunnels',D.rooms.length,on=>layers.rooms.visible=on);
+toggle(D.simple?'Dungeon':'Rooms and tunnels',D.simple?null:D.rooms.length,on=>layers.rooms.visible=on);
 for(const k of Object.keys(kinds)){const n=solid.filter(o=>kind(o)===k).length;if(n)toggle(kinds[k],n,on=>kindGroup[k].visible=on);}
 for(const t of Object.keys(title)){const n=markers.filter(m=>m.type===t).length;if(n)toggle(title[t],n,on=>markerGroup[t].visible=on,t!=='waypoint',color[t]);}
 const counts={};for(const [id,n] of Object.entries(D.names))if(!seen.has(id)&&!/Generator|^Invisible|VolumeTrigger|^PatrolPoint/.test(n)){const p=pretty(n)+(/\((.*breaker.*)\)/.exec(n)?`: ${/\((.*)\)/.exec(n)[1]}`:'');counts[p]=(counts[p]||0)+1;}
@@ -257,7 +270,7 @@ function frame(dir){mode(false);lighting(false);const across=Math.max(size.x,siz
 const overview=()=>frame(long?V([1,0,.95]):V([0,-1,.95])),topDown=()=>frame(long?V([.001,0,1]):V([0,-.001,1]));
 function goTo(p){mode(false);orbit.target.copy(p);camera.position.copy(p).add(V([18,-10,22]));orbit.update();}
 function enter(){const e=D.objects.find(o=>o.n===D.entrance),f=V([0,1,0]).applyQuaternion(new T.Quaternion(...e.q));mode(false);mode(true);lighting(true);camera.position.set(e.p[0],e.p[1],e.p[2]+2);yaw=Math.atan2(f.y,f.x);pitch=0;look();canvas.focus();}
-$('overview').onclick=overview;$('top').onclick=topDown;$('orbit').onclick=()=>mode(false);$('fly').onclick=()=>{mode(true);canvas.focus();};$('enter').onclick=enter;
+$('overview').onclick=overview;$('top').onclick=topDown;$('orbit').onclick=()=>mode(false);$('fly').onclick=()=>{mode(true);canvas.focus();};$('enter').onclick=enter;$('enter').hidden=!D.objects.some(o=>o.n===D.entrance);
 addEventListener('keydown',e=>{if(!/INPUT|SELECT/.test(e.target.tagName))keys.add(e.code);});
 addEventListener('keyup',e=>keys.delete(e.code));addEventListener('blur',()=>keys.clear());
 
@@ -276,7 +289,7 @@ canvas.addEventListener('pointerup',e=>{
   const hits=ray.intersectObjects(picks.filter(visible),false).filter(h=>h.point.z<=cut.constant&&h.point.z>=-floor.constant),h=hits.find(x=>x.object.userData.markers)||hits[0];
   if(!h){$('info').hidden=true;return;}
   const u=h.object.userData,m=u.markers?.[h.instanceId],o=u.items?.[h.instanceId];
-  if(m)show(m.label,m.p,m.detail,m.key||'m'+markers.indexOf(m));else if(o)show(pretty(o.n||'Unnamed object'),h.point,o.n?'Game name: '+o.n:'');else show(`Room ${u.room(h.faceIndex)?.id??''}`,h.point,'');
+  if(m)show(m.label,m.p,m.detail,m.key||'m'+markers.indexOf(m));else if(o)show(pretty(o.n||'Unnamed object'),h.point,o.n?'Game name: '+o.n:'');else show(D.simple?'Dungeon':`Room ${u.room(h.faceIndex)?.id??''}`,h.point,'');
 });
 function results(){
   const q=$('search').value.trim().toLowerCase(),list=markers.filter(m=>q?(m.label+' '+title[m.type]).toLowerCase().includes(q):m.type==='entrance'||m.type==='place'||/dragon/i.test(m.name));

@@ -7,8 +7,15 @@
 - `src/utils/uploadedRun.ts` turns a published leaderboard run into the same form.
 - `exporter/` builds maps. The Unbalanced plugin runs it through [UnbalancedMaps](../unbalanced-maps/).
 
-Maps hold geometry and textures from the game. Do not commit, deploy or share them. The site hosts none: visitors
-need their own, so a leaderboard replay asks for the folder first. `data/` is ignored by git.
+Detailed maps hold geometry and textures from the game. Do not commit, deploy or share them. `data/` is ignored by git.
+
+The site uses simplified maps instead, and visitors can switch to their own detailed ones. `simplify.mjs` makes them:
+fewer triangles, one plain colour per surface, and no textures, object names or story text. Developer entries are left
+out. The Worker serves them from R2 under `maps/` (`worker/maps.ts`). They are derived from the game's shapes, so do not
+commit them either.
+
+    node simplify.mjs <Maps folder> <output folder> --part 0/1
+    node simplify.mjs <Maps folder> <output folder> --index
 
 Chrome can remember the folder. Browsers without the File System Access API use a folder upload box, which reads the
 files locally but has to be used on each visit.

@@ -1,4 +1,5 @@
-// Reads dungeon maps and saved runs from the visitor's own "Unbalanced" folder. Nothing here uses the network.
+// Reads dungeon maps and saved runs from the visitor's own "Unbalanced" folder, which is never uploaded,
+// and simplified maps from this site.
 export interface MapEntry { File:string; Title:string; Quest:number; Block:string; Normal:number|null; Hard:number|null; Elite:number|null; Format:number }
 export interface RunInfo { Id:string; At:string; Type:string; Place:string; Duration:number; CharacterName?:string|null }
 export interface RunPath { schema:string; quest:string|null; durationMs:number; steps:number[][]; deaths:{ms:number;block:number;room:number;x:number;y:number;z:number;name:string;damagedByYou:boolean}[] }
@@ -60,6 +61,21 @@ export async function openLibrary(folder:Folder):Promise<Library> {
   // Runs can be saved before any map is built.
   if((await folder.list('Runs').catch(()=>[])).length)return {folder,root:'Maps/',maps:[]};
   throw new Error(`No maps or runs in "${folder.name}". Choose the Unbalanced folder, which is usually in Documents.`);
+}
+
+// The site's simplified maps, in the same form as a folder. Undefined when they are not available.
+export async function siteLibrary(signal?:AbortSignal):Promise<Library|undefined> {
+  const get=async(path:string)=>{
+    const r=await fetch('/api/maps/'+path,{signal}).catch(()=>undefined);
+    if(!r?.ok)throw new Error('The simplified map could not be loaded. Check your connection and try again.');
+    return r;
+  };
+  try{
+    const maps:unknown=await (await get('index.json')).json();
+    if(!Array.isArray(maps) || !maps.length)return undefined;
+    signal=undefined; // Only the list is canceled with the page. Maps load later.
+    return {root:'',maps:maps as MapEntry[],folder:{name:'site',list:async()=>[],open:async path=>new File([await (await get(path)).blob()],path)}};
+  }catch{return undefined;}
 }
 
 const unpack=(blob:Blob,format:CompressionFormat)=>new Response(blob.stream().pipeThrough(new DecompressionStream(format)));

@@ -11,6 +11,7 @@
 // POSTs are rate-limited per client IP (10/minute) using the Workers
 // Rate Limiting binding. Static assets are served via the ASSETS binding.
 
+import { handleMaps } from './maps';
 import { publicRuns } from './public-runs';
 import { cleanExpired, handleRuns } from './runs';
 import { handleAuth, type AuthBindings } from './auth';
@@ -111,6 +112,7 @@ export default {
       } });
     }
     if (url.pathname==='/api/leaderboard' || url.pathname.startsWith('/api/leaderboard/')) return publicRuns(req,env,url);
+    if (url.pathname.startsWith('/api/maps/')) return handleMaps(req, env.RUN_FILES, url);
     if (url.pathname.startsWith('/api/auth/')) return handleAuth(req,env,url);
     if (url.pathname === '/api/runs' || url.pathname.startsWith('/api/runs/')) {
       return handleRuns(req, env, url);

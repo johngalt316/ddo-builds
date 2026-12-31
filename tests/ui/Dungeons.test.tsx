@@ -1,12 +1,14 @@
 // @vitest-environment happy-dom
+import { gzipSync } from 'node:zlib';
 import { afterEach, expect, it, vi } from 'vitest';
-import { cleanup, fireEvent, render } from '@testing-library/react';
+import { cleanup, fireEvent, render, waitFor } from '@testing-library/react';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { Dungeons } from '@/pages/Dungeons';
 import { Leaderboards } from '@/pages/Leaderboards';
+import { siteLibrary, loadMap } from '@/utils/mapLibrary';
 import { hasMovement, uploadedRun } from '@/utils/uploadedRun';
 
-afterEach(()=>{cleanup();vi.unstubAllGlobals();});
+afterEach(()=>{cleanup();vi.unstubAllGlobals();localStorage.clear();});
 const row={id:'abc',characterName:'Testhero',world:'Thrane',buildUrl:'/b/abc',quest_did:1,area_did:null,target_did:null,upload_type:'instance',meter_version:'0.19.0',
   duration_ms:60000,tier:'heroic',difficulty:'reaper',skulls:1,personal_dps:4321,self_estimate:9876,started_at:'2026-12-29T00:00:00Z',
   classes:JSON.stringify([{base:'fighter',levels:8}]),character_level:8,participation:'solo',abilities:[]};
@@ -41,4 +43,51 @@ it('opens the viewer from a leaderboard row, fastest first and without DPS',asyn
   fireEvent.click(link.closest('tr')!);
   expect(await v.findByText('Testhero · The Pit · Heroic R1')).toBeTruthy();
   expect(await v.findByText('Connect folder')).toBeTruthy();
+});
+
+const entry=(Title:string,Block:string)=>({File:`${Title.toLowerCase().replace(/ /g,'-')}-${Block}.json.gz`,Title,Quest:1,Block,Normal:3,Hard:4,Elite:5,Format:1});
+const site=(maps:unknown,asked:string[]=[])=>vi.stubGlobal('fetch',async(url:string)=>{
+  asked.push(url);
+  return url==='/api/maps/index.json'?maps?Response.json(maps):new Response('',{status:404}):
+    url.startsWith('/api/maps/')?new Response(new Uint8Array(gzipSync(JSON.stringify({block:'80210001',textures:{},simple:true})))):
+    Response.json(url.includes('monsters')?{}:url.includes('/data/')?{quests:{1:'The Pit'},areas:{},abilities:{}}:url.endsWith('/replay')?{events}:url.endsWith('/summary')?row:[]);
+});
+const open=(path:string)=>render(<MemoryRouter initialEntries={[path]}><Routes><Route path="/dungeons" element={<Dungeons/>}/></Routes></MemoryRouter>);
+const folder=(maps:ReturnType<typeof entry>[])=>[['index.json',JSON.stringify(maps)],...maps.map(m=>[m.File,new Uint8Array(gzipSync(JSON.stringify({block:m.Block,textures:{}})))])]
+  .map(([name,data])=>{const f=new File([data as string],name as string);Object.defineProperty(f,'webkitRelativePath',{value:'Unbalanced/Maps/'+name});return f;});
+
+it('reads simplified maps from the site and copes when there are none',async()=>{
+  site([entry('The Pit','80210001')]);
+  const library=await siteLibrary();
+  expect(await loadMap(library!,library!.maps[0]!)).toMatchObject({simple:true});
+  site(null);
+  expect(await siteLibrary()).toBeUndefined();
+});
+
+it('plays a leaderboard run on the site map without a folder',async()=>{
+  const asked:string[]=[];site([entry('Other','80210009'),entry('The Pit','80210001')],asked);
+  const v=open('/dungeons?replay=abc');
+  expect(await v.findByTitle('The Pit 3D map')).toBeTruthy();
+  expect(asked).toContain('/api/maps/the-pit-80210001.json.gz');
+  expect((v.getByLabelText('Use my local map data') as HTMLInputElement).checked).toBe(false);
+});
+
+it('switches between local and simplified maps and remembers the choice',async()=>{
+  const asked:string[]=[];site([entry('Only Here','80210002'),entry('The Pit','80210001')],asked);
+  const v=open('/dungeons');
+  expect(await v.findByText('Only Here')).toBeTruthy();
+  fireEvent.change(v.getByLabelText('Unbalanced folder'),{target:{files:folder([entry('The Pit','80210001')])}});
+  const box=()=>v.getByLabelText('Use my local map data') as HTMLInputElement;
+  await waitFor(()=>expect(box().checked).toBe(true));
+  fireEvent.click(v.getByText('The Pit'));
+  expect(await v.findByTitle('The Pit 3D map')).toBeTruthy();
+  expect(asked.filter(u=>u.endsWith('.gz'))).toEqual([]);
+  fireEvent.click(box());
+  await waitFor(()=>expect(asked).toContain('/api/maps/the-pit-80210001.json.gz'));
+  expect(await v.findByTitle('The Pit 3D map')).toBeTruthy();
+  expect(localStorage.getItem('dungeon-local-maps')).toBe('no');
+  fireEvent.click(box());
+  fireEvent.click(await v.findByText('All dungeons'));
+  fireEvent.click(v.getByText('Only Here'));
+  expect(await v.findByText(/Your folder has no map of this dungeon/)).toBeTruthy();
 });

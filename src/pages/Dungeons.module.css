@@ -34,3 +34,5 @@
 .bar select { max-width:17rem; height:2rem; padding:0 .4rem; color:var(--color-text); background:var(--color-bg); border:1px solid #414155; border-radius:4px; font:inherit; }
 .frame { flex:1; min-height:0; width:100%; border:0; background:#0a0f14; }
 @media(max-width:760px) { .columns { grid-template-columns:1fr; } .page { padding:1.4rem .9rem 2rem; } }
+.local { display:inline-flex; align-items:center; gap:.4rem; color:var(--color-text); cursor:pointer; }
+.connect .actions { margin:1rem 0 0; }
