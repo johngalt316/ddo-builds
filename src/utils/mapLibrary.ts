@@ -86,7 +86,7 @@ export async function siteLibrary(signal?:AbortSignal):Promise<Library|undefined
 
 const unpack=(blob:Blob,format:CompressionFormat)=>new Response(blob.stream().pipeThrough(new DecompressionStream(format)));
 export async function loadMap({folder,root}:Library,entry:MapEntry):Promise<DungeonMap> {
-  if(entry.Format!==1)throw new Error('This map needs a newer version of the website. Reload the page and try again.');
+  if(entry.Format>2)throw new Error('This map needs a newer version of the website. Reload the page and try again.');
   const read=async(name:string)=>unpack(await folder.open(root+name),'gzip').json();
   const file=await unpack(await folder.open(root+entry.File),'gzip').arrayBuffer(),text=(from:number,to?:number)=>new TextDecoder().decode(new Uint8Array(file).subarray(from,to));
   // Simplified maps are a short text header, then packed shapes and routes for the viewer to read.
@@ -151,7 +151,7 @@ export function mapFor(run:Run,maps:MapEntry[]):MapEntry {
   const spent=(m:MapEntry)=>(m.Area??[m.Block]).reduce((n,b)=>n+(time.get(parseInt(b,16))??0),0);
   const score=(m:MapEntry)=>spent(m)+(m.Title===run.path.quest?.5:0);
   const best=maps.filter(m=>spent(m)>0).sort((a,b)=>score(b)-score(a))[0];
-  if(!best)throw new Error(`No map for ${run.path.quest??run.info.Place}. In Unbalanced, open Utilities and choose Generate this dungeon while you are inside. Explorer zones are not supported yet.`);
+  if(!best)throw new Error(`No map for ${run.path.quest??run.info.Place}. In Unbalanced, open Utilities and choose Generate this dungeon while you are inside.`);
   return best;
 }
 

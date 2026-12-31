@@ -31,7 +31,7 @@ it('opens the folder, fills in shared textures and tolerates a missing one', asy
   for(const root of ['Unbalanced/Maps/','Maps/']){
     const library=await openLibrary(fromFiles(maps(root)));
     expect((await loadMap(library,library.maps[0]!)).textures).toEqual({A:{format:'DXT1'},C:{own:1}});
-    await expect(loadMap(library,entry('Pit','80210001',2))).rejects.toThrow('newer version');
+    await expect(loadMap(library,entry('Pit','80210001',3))).rejects.toThrow('newer version');
   }
   await expect(openLibrary(fromFiles([file('Music/a.mp3','')]))).rejects.toThrow('No maps or runs in "Music"');
 });

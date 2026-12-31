@@ -41,7 +41,7 @@ internal sealed class OutdoorArea():Exception("Explorer zones are not supported 
 internal static class MapBuilder
 {
     // Raise when the file format or the contents change, so older maps are built again.
-    public const int Format=1;
+    public const int Format=2;
     // Set to map explorer zones too, each one whole. Holds the areas that have maps of their own.
     public static IReadOnlySet<int> Zones;
     public static string Slug(string title)=>Regex.Replace(title.ToLowerInvariant().Replace("'",""),"[^a-z0-9]+","-").Trim('-');

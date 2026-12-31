@@ -55,6 +55,9 @@ internal sealed class Ground
     // The game names the area of most blocks. Zero when it does not.
     public static int Name(GameFiles files,uint block)=>
         files.Cell(block>>16&0xF).HasFile(block) && LandblockInfo.Load(files.Cell(block>>16&0xF),files.Master,block).Properties?.GetProperty(1601) is IInt32Property p?p.Int32Value??0:0;
+    // The areas that quests and explorer zones start in.
+    public static IReadOnlySet<int> Names(GameFiles files,IEnumerable<Quest> quests)=>
+        quests.Where(q=>q.Blocks.Length>0 && Load(files,q.Blocks[0])!=null).Select(q=>Name(files,q.Blocks[0])).Where(n=>n!=0).ToHashSet();
     // Separate areas can lie side by side with no visible border. Blocks without a useful name go with the nearest area.
     static List<(uint Block,Vector3 Shift,Ground Ground)> Own(GameFiles files,uint block,List<(uint Block,Vector3 Shift,Ground Ground)> found,IReadOnlySet<int> others)
     {

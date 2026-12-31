@@ -36,11 +36,17 @@ static class Work
             if(args.Length==9){
                 var quest=Quests.Read(files,uint.Parse(args[4]),null);
                 if(quest==null){Say("error","This area has no quest map.");return 1;}
+                // The player may be in a later part of the quest. Start from where the quest does, when that is known.
+                if(quest.Destination!=null && Quests.All(files,args[2],TextWriter.Null).Find(q=>q.Destination.Equals(quest.Destination,StringComparison.OrdinalIgnoreCase)) is {} known)
+                    quest=quest with {Blocks=known.Blocks,Sections=known.Sections};
+                var at=uint.Parse(args[5]);if(quest.Blocks.Length>0 && !quest.Blocks.Contains(at))at=quest.Blocks[0];
                 float F(int i)=>float.Parse(args[i],CultureInfo.InvariantCulture);
-                standing=new(F(6),F(7),F(8));jobs=[(quest,uint.Parse(args[5]))];
+                if(at==uint.Parse(args[5]))standing=new(F(6),F(7),F(8));
+                jobs=[(quest,at)];
             }else{
                 Say("status","Finding dungeons");
-                jobs=Quests.All(files,args[2],TextWriter.Null).Select(q=>(q,q.Blocks[0])).DistinctBy(j=>MapStore.Name(j.q,j.Item2)).ToList();
+                var all=Quests.All(files,args[2],TextWriter.Null);MapBuilder.Zones=Ground.Names(files,all);
+                jobs=all.Select(q=>(q,q.Blocks[0])).DistinctBy(j=>MapStore.Name(j.q,j.Item2)).ToList();
             }
             int built=0,kept=0,outdoor=0,failed=0;
             for(int i=0;i<jobs.Count;i++){

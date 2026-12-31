@@ -21,7 +21,7 @@ if(mode is "--outdoor" or "--sections" or "--zones"){
 
     var share=words[0].Split('/').Select(int.Parse).ToArray();var maps=new MapStore(output,files.Stamp);var failed=0;
     var jobs=Quests.All(files,cache,TextWriter.Null).Where(q=>mode=="--sections"?q.Sections.Length>0:(mode!="--zones" || q.Zone) && Ground.Load(files,q.Blocks[0])!=null).DistinctBy(q=>MapStore.Name(q,q.Blocks[0])).ToList();
-    if(mode=="--zones")MapBuilder.Zones=Quests.All(files,cache,TextWriter.Null).Where(q=>q.Blocks.Length>0 && Ground.Load(files,q.Blocks[0])!=null).Select(q=>Ground.Name(files,q.Blocks[0])).Where(n=>n!=0).ToHashSet();
+    if(mode=="--zones")MapBuilder.Zones=Ground.Names(files,Quests.All(files,cache,TextWriter.Null));
     for(int i=share[0];i<jobs.Count;i+=share[1]){
         if(maps.Current(jobs[i],jobs[i].Blocks[0]))continue;
         try{log.WriteLine($"{jobs[i].Title}: {maps.Add(files,jobs[i],jobs[i].Blocks[0],2,default).Bytes/1048576.0:0.0} MB");maps.SaveIndex();}

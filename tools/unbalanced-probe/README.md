@@ -1,6 +1,6 @@
 # Unbalanced for Dungeon Helper 5
 
-Unbalanced 0.22.1 uses SDK 5.4.1. Local Reload activates the signed replacement.
+Unbalanced 0.23.0 uses SDK 5.4.1. Local Reload activates the signed replacement.
 Build `Unbalanced.csproj` from this directory in a full checkout. It also
 compiles shared code from [ddo-meter](../ddo-meter/) and embeds the repository's
 gear catalogs and icons. The website and Worker do not need to be running.
@@ -32,7 +32,7 @@ Utilities can build maps for the [dungeon viewer](../dungeon-viewer/) from the i
 one you are in. Maps go to `Documents\Unbalanced\Maps` and saved runs to `Documents\Unbalanced\Runs`; browsers cannot
 open AppData. If Documents is inside OneDrive, both go to `Unbalanced` in the user folder instead. Runs saved by older
 versions move there on the first start. The website's Dungeons page reads this folder.
-Maps contain game geometry and textures, so they stay on the PC and are never uploaded. Finished maps are skipped next time until the game updates. Outdoor areas are not supported.
+Maps contain game geometry and textures, so they stay on the PC and are never uploaded. Finished maps are skipped next time until the game updates. Outdoor quests and explorer zones are included.
 
 The work runs in a separate signed program, [UnbalancedMaps](../unbalanced-maps/), at the lowest priority. Inside the
 game its memory use caused pauses of 50 to 110 ms. It reads the game folder, writes only to the maps folder, makes no
