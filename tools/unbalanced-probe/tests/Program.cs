@@ -723,7 +723,7 @@ Console.WriteLine("PASS older runs move safely and maps stay out of OneDrive");
 var mapJob=new MapJob();
 if(mapJob.Read("map\t4\t673\tThe Pit") || mapJob.Status!="5 of 673 · The Pit" || mapJob.Progress is <=0 or >=.01f ||
    mapJob.Read("map\t0\t1\tThe Pit") || mapJob.Status!="Building The Pit…" || mapJob.Read("unknown") ||
-   !mapJob.Read("done\t2\t3\t1\t0\t2500000000") || !mapJob.Status.StartsWith("2 maps built, 3 already up to date, 1 outdoor not supported. Folder size 2") ||
+   !mapJob.Read("done\t2\t3\t1\t0\t2500000000") || !mapJob.Status.StartsWith("2 maps built, 3 already up to date, 1 without a map. Folder size 2") ||
    !mapJob.Read("error\tDisk full") || mapJob.Status!="Disk full")throw new Exception("Map progress");
 var gameRoot=Directory.CreateTempSubdirectory("maps");
 try{

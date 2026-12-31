@@ -56,7 +56,7 @@ internal sealed class MapJob
                 Progress=1;
                 var parts=new List<string>{N(1)==1?"1 map built":$"{N(1):N0} maps built"};
                 if(N(2)>0)parts.Add($"{N(2):N0} already up to date");
-                if(N(3)>0)parts.Add($"{N(3):N0} outdoor not supported");
+                if(N(3)>0)parts.Add($"{N(3):N0} without a map");
                 if(N(4)>0)parts.Add($"{N(4):N0} failed");
                 Status=string.Join(", ",parts)+$". Folder size {long.Parse(p[5],CultureInfo.InvariantCulture)/1e9:0.0} GB.";
                 return true;
@@ -100,7 +100,7 @@ public sealed partial class Plugin
             if(ImGui.Button("Cancel maps"))maps.Stop();
         }else if(confirmMaps){
             ImGui.PushTextWrapPos(0);
-            Text("Build maps of every dungeon from your game files? This takes about 5 to 10 minutes and 2 GB of disk space. They stay on this PC. You can keep playing or cancel at any time.");
+            Text("Build maps of every dungeon from your game files? This takes about 10 to 15 minutes and 4 GB of disk space. They stay on this PC. You can keep playing or cancel at any time.");
             ImGui.PopTextWrapPos();
             if(ImGui.Button("Build all"))BuildMaps();
             Next();if(ImGui.Button("Not now"))confirmMaps=false;
